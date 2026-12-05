@@ -1,0 +1,66 @@
+name: Atualizar Boletim Econômico Diário
+
+on:
+  schedule:
+    # 10:00 UTC = 07:00 no horário de Brasília (UTC-3), todos os dias
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  gerar-e-publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Gerar edição atualizada do boletim
+        run: python gerar_boletim.py
+
+      - name: Salvar edição e histórico no repositório
+        run: |
+          git config user.name "Boletim Economico Bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html boletim_atual.html historico_edicoes.json edicoes/
+          if ! git diff --staged --quiet; then
+            git commit -m "Boletim econômico atualizado ($(date -u -d '-3 hours' '+%Y-%m-%d'))"
+            git push
+          fi
+
+      - name: Montar pasta pública do site
+        run: |
+          mkdir -p _site/edicoes
+          cp index.html _site/index.html
+          cp edicoes/*.html _site/edicoes/ 2>/dev/null || true
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Enviar artefato do site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
