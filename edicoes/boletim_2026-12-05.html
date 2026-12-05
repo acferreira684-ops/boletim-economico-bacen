@@ -104,17 +104,57 @@
       flex-wrap: wrap;
       gap: 8px;
     }
+    html { scroll-behavior: smooth; }
+    #leitura, #discursiva, #noticias, #vocabulario, #referencias, #arquivo, #status-fontes {
+      scroll-margin-top: 64px;
+    }
     .stats-strip {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
       padding: 10px 0;
       border-bottom: 2px solid var(--rule);
-      margin-bottom: 24px;
+      margin-bottom: 12px;
       font-size: 13px;
       color: var(--ink-soft);
     }
     .stats-strip strong { color: var(--ink); }
+    .stats-strip a { color: var(--accent); }
+    .sumario {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      background: var(--bg);
+      border-bottom: 1px solid var(--rule);
+      padding: 8px 0;
+      margin-bottom: 14px;
+    }
+    .sumario a {
+      flex: 0 0 auto;
+      padding: 6px 12px;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .sumario a:hover, .sumario a:focus-visible { border-color: var(--accent); color: var(--accent); }
+    .como-usar {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+    .como-usar ol { margin: 6px 0 0; padding-left: 20px; }
+    .como-usar a { color: var(--accent); font-weight: 600; }
 
     /* Hero + Laboratório de Discursiva */
     .hero-card {
@@ -476,6 +516,24 @@
       padding: 7px 10px;
       margin: 0 0 8px;
     }
+    .lab-summary {
+      cursor: pointer;
+      list-style: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .lab-summary::-webkit-details-marker { display: none; }
+    .lab-summary::before { content: "▸ "; }
+    .lab-details[open] > .lab-summary::before { content: "▾ "; }
+    .lab-details[open] > .lab-summary { margin-bottom: 16px; }
+    .lab-details[open] .quando-fechado { display: none; }
+    .lab-details:not([open]) .quando-aberto { display: none; }
+    .aviso-local { font-size: 12.5px; color: var(--ink-soft); margin: 6px 0 12px; }
     .solucao-box {
       margin-top: 12px;
       border: 1px solid var(--rule-strong);
@@ -698,10 +756,23 @@
       white-space: nowrap;
     }
     body.dark .source-pill { color: #11151B; }
+    .badge-novo {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid var(--ok);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 1px 6px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
     .axis-label {
       color: var(--burgundy);
       font-weight: 600;
       text-align: right;
+      margin-left: auto;
     }
     .card-title {
       font-family: var(--serif);
@@ -869,7 +940,7 @@
     .st-err { border-color: #b54747; color: #b54747; }
 
     @media print {
-      .masthead-controls, .filter-bar, .btn-read, .btn-mini-read, .disc-scratch { display: none !important; }
+      .masthead-controls, .sumario, .como-usar, .filter-bar, .btn-read, .btn-mini-read, .disc-scratch { display: none !important; }
       body { background: #fff; color: #000; }
     }
   </style>
@@ -887,24 +958,42 @@
       <h1>Boletim Econômico Diário</h1>
       <span class="masthead-role">Auditor do Banco Central &bull; Área de Economia e Finanças &bull; Banca FGV</span>
       <div class="masthead-sub">
-        <span>Sábado, 5 de dezembro de 2026 &bull; Atualizado às 13:16 (BRT)</span>
+        <span>Sábado, 5 de dezembro de 2026 &bull; Atualizado às 16:31 (BRT)</span>
         <span>Política Monetária &bull; Finanças Públicas &bull; Regulação Prudencial &bull; Mercado Financeiro</span>
       </div>
     </header>
 
     <div class="stats-strip">
-      <span>Fontes abertas: <strong>19/19</strong></span>
-      <span>Textos técnicos selecionados: <strong>19</strong></span>
-      <span>Rotina sugerida: <strong>12 min leitura + 5 min esboço discursivo</strong></span>
-      <span>Lidas neste navegador: <strong id="contador-lidas">0</strong></span>
+      <span title="Quantos sites oficiais o boletim conseguiu ler na atualização de hoje">Fontes consultadas hoje: <strong>19 de 19 responderam</strong></span>
+      <span>Textos nesta edição: <strong>19</strong></span>
+      <span>Lidas nesta edição: <strong id="contador-lidas">0</strong></span>
     </div>
 
     
-        <article class="hero-card" data-article-id="https://blogdoibre.fgv.br/posts/evolucao-da-divida-liquida-do-setor-publico-deficit-primario-ou-taxa-de-juros">
+    <nav class="sumario" aria-label="Seções do boletim">
+      <a href="#leitura">1. Leitura do dia</a>
+      <a href="#discursiva">2. Treino de discursiva</a>
+      <a href="#noticias">3. Notícias e documentos</a>
+      <a href="#vocabulario">4. Vocabulário</a>
+      <a href="#referencias">5. Referências</a>
+      <a href="#arquivo">Edições anteriores</a>
+    </nav>
+    <section class="como-usar" aria-label="Como usar este boletim">
+      <strong>Como usar hoje (cerca de 20 minutos):</strong>
+      <ol>
+        <li><a href="#leitura">Leia o texto principal</a> (10 a 12 min) e clique em “Marcar como lida”.</li>
+        <li><a href="#discursiva">Abra o treino de discursiva</a>, escreva seu esboço e só depois veja a resposta modelo.</li>
+        <li><a href="#noticias">Passe pelas notícias</a> e marque as que leu.</li>
+      </ol>
+    </section>
+    
+
+    
+        <article class="hero-card" id="leitura" data-article-id="https://blogdoibre.fgv.br/posts/evolucao-da-divida-liquida-do-setor-publico-deficit-primario-ou-taxa-de-juros">
           <div class="hero-kicker">
             <span class="badge-editorial">LEITURA PRINCIPAL DO DIA</span>
             <span class="badge-axis">Finanças Públicas e Dinâmica da Dívida</span>
-            <span class="hero-meta">FGV IBRE — Blog do IBRE &bull; Destaque FGV IBRE</span>
+            <span class="hero-meta">FGV IBRE — Blog do IBRE &bull; Visto no blog em 05/12/2026</span>
           </div>
           <h2 class="hero-title">
             <a href="https://blogdoibre.fgv.br/posts/evolucao-da-divida-liquida-do-setor-publico-deficit-primario-ou-taxa-de-juros" target="_blank" rel="noopener noreferrer">Evolução da dívida líquida do setor público: déficit primário ou taxa de juros?</a>
@@ -915,9 +1004,7 @@
           <div class="hero-footer">
             <div class="kw-list"><span class="kw">deficit primario</span><span class="kw">divida liquida</span><span class="kw">taxa de juros</span></div>
             <div class="hero-actions">
-              <button class="btn-read" type="button" onclick="toggleLida(this, 'https://blogdoibre.fgv.br/posts/evolucao-da-divida-liquida-do-setor-publico-deficit-primario-ou-taxa-de-juros')">
-                Marcar como lida
-              </button>
+              <button class="btn-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://blogdoibre.fgv.br/posts/evolucao-da-divida-liquida-do-setor-publico-deficit-primario-ou-taxa-de-juros')">Marcar como lida</button>
               <a class="btn-primary" href="https://blogdoibre.fgv.br/posts/evolucao-da-divida-liquida-do-setor-publico-deficit-primario-ou-taxa-de-juros" target="_blank" rel="noopener noreferrer">
                 Ler texto integral na fonte oficial &rarr;
               </a>
@@ -937,15 +1024,15 @@
             <div class="rep-grid">
               <div class="rep-item">
                 <span class="rep-label">1. Dado / Fato Atualizado</span>
-                <p>Os resultados indicam que o crescimento da dívida pública decorreu menos dos juros elevados e mais dos déficits primários recorrentes, que ampliaram o endividamento e elevaram permanentemente o esforço fiscal necessário para evitar uma t…</p>
+                <p>Neste caso, a realização de um superávit primário de 1,7% do PIB seria capaz de reduzir a DLSP de 30,5% para 27,6% do PIB.</p>
               </div>
               <div class="rep-item">
                 <span class="rep-label">2. Autoridade / Fonte Citável</span>
-                <p>FGV IBRE — Blog do IBRE (Destaque FGV IBRE)</p>
+                <p>FGV IBRE — Blog do IBRE</p>
               </div>
               <div class="rep-item">
-                <span class="rep-label">3. Exemplo Prático</span>
-                <p>Caso concreto: “Evolução da dívida líquida do setor público: déficit primário ou taxa de juros?” — aplicável ao eixo Finanças Públicas e Dinâmica da Dívida.</p>
+                <span class="rep-label">3. Exemplo Prático (outro dado do mesmo tema)</span>
+                <p>Depois de três anos praticamente estável em torno de 1,6% do PIB (2023-2025), a arrecadação bruta federal associada ao setor extrativo mineral voltou a subir com força em 2026. (FGV IBRE, 02/12/2026)</p>
               </div>
               <div class="rep-item">
                 <span class="rep-label">4. Base Normativa &amp; Teórica</span>
@@ -954,15 +1041,21 @@
             </div>
           </section>
 
-          <section class="discursiva-box">
+          <section class="discursiva-box" id="discursiva">
             <div class="disc-header">
               <div class="disc-badges">
-                <span class="disc-tag">LABORATÓRIO DE DISCURSIVA &bull; MÉTODO ESTRATÉGIA CONCURSOS + BANCA FGV (ÁREA 2)</span>
+                <span class="disc-tag">LABORATÓRIO DE DISCURSIVA &bull; BANCA FGV (ÁREA 2)</span>
                 <span class="format-pill">Questão Discursiva Fechada — Estrutura Formal Simplificada (25 a 30 linhas)</span>
               </div>
               <h3>Enquadramento Técnico: Finanças Públicas, NFSP (Acima/Abaixo da Linha), Dívida e Interação com o BCB</h3>
               <p class="disc-focus">Combina exatamente o padrão cobrado nos temas fiscais da Área 2 (RAF/IFI e IS-LM) com o estilo FGV/STN: exige diferenciar resultado nominal e primário (acima e abaixo da linha), distinguir DLSP de DBGG e explicitar o efeito crowding-out / prêmio de risco sobre a Selic.</p>
             </div>
+
+            <details class="lab-details" id="lab-details">
+              <summary class="lab-summary">
+                <span class="quando-fechado">Abrir o treino de discursiva de hoje (passos 1 a 6, cerca de 25 min)</span>
+                <span class="quando-aberto">Recolher o treino de discursiva</span>
+              </summary>
 
             <div class="disc-step-box">
               <span class="step-kicker">PASSO 1 &bull; COMO CONDUZIR ANTES DE ESCREVER (PROTOCOLO DE 4 A 5 MINUTOS)</span>
@@ -1020,7 +1113,7 @@
             <div class="disc-grid">
               <div class="disc-panel">
                 <h4>Arcabouço Teórico, Equações &amp; Normas para Citar</h4>
-                <ul class="disc-list"><li>NFSP (Resultado Nominal vs. Primário) e apuração Acima da Linha (fluxos — STN) vs. Abaixo da Linha (variação da dívida líquida — BCB, oficial)</li><li>DBGG (bruta; governo federal, INSS e subnacionais) vs. DLSP (líquida de ativos/reservas internacionais; inclui BCB e estatais) e equação Δb = (r − g)·b − s</li><li>Regime Fiscal Sustentável (LC nº 200/2023: limite de 70% da receita líquida, banda real de 0,6% a 2,5% a.a., gatilho de 50%) frente a receitas cíclicas/DRU</li><li>Interação fiscal-monetária: deslocamento da IS, efeito crowding-out, prêmio na ETTJ, elevação do juro neutro e risco de dominância fiscal</li></ul>
+                <ul class="disc-list"><li>NFSP (Resultado Nominal vs. Primário) e apuração Acima da Linha (fluxos — STN) vs. Abaixo da Linha (variação da dívida líquida — BCB, oficial)</li><li>DBGG (bruta; governo federal, INSS e subnacionais) vs. DLSP (líquida de ativos/reservas internacionais; inclui BCB e estatais) e equação Δb = (r − g)·b − s</li><li>Regime Fiscal Sustentável (LC nº 200/2023: despesa primária cresce até 70% da variação real da receita primária líquida, ou 50% se a meta for descumprida, dentro da banda real de 0,6% a 2,5% a.a.) frente a receitas cíclicas/DRU</li><li>Interação fiscal-monetária: deslocamento da IS, efeito crowding-out, prêmio na ETTJ, elevação do juro neutro e risco de dominância fiscal</li></ul>
               </div>
 
               <div class="disc-panel">
@@ -1043,6 +1136,10 @@
                 <strong>Disciplina de folha definitiva:</strong> ao treinar no papel pautado (caneta preta transparente), meça o recuo de parágrafo de <strong>1,5 a 2,5 cm</strong> pela tampa da caneta, corrija erro eventual com <strong>1 traço simples</strong> (sem parênteses) e faça pausas de <strong>10 segundos nas linhas 15 e 25</strong> para manter a caligrafia legível até a linha 30.
               </p>
               <textarea id="rascunho-discursiva" rows="6" placeholder="Redija texto dissertativo contínuo: sem pular linhas, sem escrever a)/b)/1., abrindo cada parágrafo com conectivo + tópico frasal direto e iniciando o último parágrafo com conectivo conclusivo ('Por fim, ...')..."></textarea>
+              <p class="aviso-local">
+                Seu rascunho, o checklist e as marcações de leitura ficam guardados só neste navegador, neste aparelho.
+                Em outro celular ou computador eles não aparecem. O rascunho vale para a edição deste dia.
+              </p>
 
               <details class="solucao-box">
                 <summary>PASSO 5 &bull; Ver Proposta de Solução Modelo (abra somente após redigir seu texto para comparar cláusula por cláusula)</summary>
@@ -1078,16 +1175,17 @@
                 </div>
               </div>
             </div>
+            </details>
           </section>
         </article>
-        <script>const FICHA_REPERTORIO_TEXTO = "FICHA DE REPERTÓRIO & CONDUÇÃO — FINANÇAS PÚBLICAS E DINÂMICA DA DÍVIDA\nLeitura: Evolução da dívida líquida do setor público: déficit primário ou taxa de juros?\n1) Dado/Fato atualizado: Os resultados indicam que o crescimento da dívida pública decorreu menos dos juros elevados e mais dos déficits primários recorrentes, que ampliaram o endividamento e elevaram permanentemente o esforço fiscal necessário para evitar uma t…\n2) Autoridade/Fonte primária: FGV IBRE — Blog do IBRE (Destaque FGV IBRE)\n3) Exemplo prático: Caso concreto: “Evolução da dívida líquida do setor público: déficit primário ou taxa de juros?” — aplicável ao eixo Finanças Públicas e Dinâmica da Dívida.\n4) Base normativa/teórica: CF/1988 (arts. 165–169), Lei de Responsabilidade Fiscal (LC nº 101/2000), Regime Fiscal Sustentável (LC nº 200/2023), Lei nº 14.185/2021 (depósitos voluntários no BCB) e Equação Δb = (r − g)·b − s.\n5) Ideia-guia p/ Discursiva: Pressuposto orientador: Em contexto de juro real superior ao crescimento do produto (r > g) e alta indexação à Selic, a estabilização da razão dívida/PIB depende de resultados primários estruturais recorrentes, cuja ausência pressiona a curva de juros e restringe os graus de liberdade do Banco Central.\nLink oficial: https://blogdoibre.fgv.br/posts/evolucao-da-divida-liquida-do-setor-publico-deficit-primario-ou-taxa-de-juros";</script>
+        <script>const FICHA_REPERTORIO_TEXTO = "FICHA DE REPERTÓRIO & CONDUÇÃO — FINANÇAS PÚBLICAS E DINÂMICA DA DÍVIDA\nLeitura: Evolução da dívida líquida do setor público: déficit primário ou taxa de juros?\n1) Dado / Fato Atualizado: Neste caso, a realização de um superávit primário de 1,7% do PIB seria capaz de reduzir a DLSP de 30,5% para 27,6% do PIB.\n2) Autoridade/Fonte primária: FGV IBRE — Blog do IBRE\n3) Exemplo prático: Depois de três anos praticamente estável em torno de 1,6% do PIB (2023-2025), a arrecadação bruta federal associada ao setor extrativo mineral voltou a subir com força em 2026. (FGV IBRE, 02/12/2026)\n4) Base normativa/teórica: CF/1988 (arts. 165–169), Lei de Responsabilidade Fiscal (LC nº 101/2000), Regime Fiscal Sustentável (LC nº 200/2023), Lei nº 14.185/2021 (depósitos voluntários no BCB) e Equação Δb = (r − g)·b − s.\n5) Ideia-guia p/ Discursiva: Pressuposto orientador: Em contexto de juro real superior ao crescimento do produto (r > g) e alta indexação à Selic, a estabilização da razão dívida/PIB depende de resultados primários estruturais recorrentes, cuja ausência pressiona a curva de juros e restringe os graus de liberdade do Banco Central.\nLink oficial: https://blogdoibre.fgv.br/posts/evolucao-da-divida-liquida-do-setor-publico-deficit-primario-ou-taxa-de-juros";</script>
         
 
     <div class="main-grid">
-      <section>
+      <section id="noticias">
         <div class="section-header">
           <h2>Análises Técnicas &amp; Documentos Oficiais</h2>
-          <span class="section-note">BCB &bull; FGV IBRE &bull; IBGE &bull; IPEA &bull; IFI &bull; BIS &amp; Fed</span>
+          <span class="section-note">BCB &bull; BIS &bull; COPOM &bull; IPEA &bull; REF / BCB &bull; FGV IBRE &bull; COMEF &bull; FOCUS &bull; IBGE</span>
         </div>
         <div class="filter-bar">
           <button class="filter-btn active" type="button" onclick="filtrarEixo('TODOS', this)">Todos os eixos</button>
@@ -1097,9 +1195,30 @@
         </div>
         <div class="analysis-grid" id="grid-analises">
           
+            <article class="analysis-card" data-eixo="Macroeconomia e Política Monetária" data-article-id="https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/indicador-ipea-de-consumo-aparente-de-bens-industriais-setembro-de-2026/">
+              <div class="card-top">
+                <span class="source-pill">IPEA</span>
+                <span class="badge-novo">Novo</span>
+                <span class="axis-label">Macroeconomia e Política Monetária</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/indicador-ipea-de-consumo-aparente-de-bens-industriais-setembro-de-2026/" target="_blank" rel="noopener noreferrer">Indicador Ipea de consumo aparente de bens industriais: setembro de 2026</a>
+              </h3>
+              <p class="card-summary">Por Leonardo Mello de Carvalho O Indicador Ipea Mensal de Consumo Aparente de Bens Industriais recuou 1,7% na comparação entre setembro e agosto na série com ajuste sazonal. O indicador é uma proxy da demanda interna por bens industriais – definido como a parcela da produção industrial doméstica destinada ao mercado interno, acrescida das importações.</p>
+              <div class="card-footer">
+                <span class="card-date">04/12/2026 · ontem</span>
+                <div class="card-links">
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/indicador-ipea-de-consumo-aparente-de-bens-industriais-setembro-de-2026/')">Marcar como lida</button>
+                  <a class="read-link" href="https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/indicador-ipea-de-consumo-aparente-de-bens-industriais-setembro-de-2026/" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
+                </div>
+              </div>
+            </article>
+            
+
             <article class="analysis-card" data-eixo="Regulação Prudencial, SFN e Cosif" data-article-id="https://www.bcb.gov.br/detalhenoticia/21343/nota">
               <div class="card-top">
                 <span class="source-pill">BCB</span>
+                <span class="badge-novo">Novo</span>
                 <span class="axis-label">Regulação Prudencial, SFN e Cosif</span>
               </div>
               <h3 class="card-title">
@@ -1107,9 +1226,9 @@
               </h3>
               <p class="card-summary">O Banco Central decretou hoje, 4 de dezembro de 2026, a liquidação extrajudicial da Conta Pronta Instituição de Pagamento Ltda. Na data-base de setembro de 2026, a Instituição detinha menos de 0,00015% ativo total do Sistema Financeiro Nacional.</p>
               <div class="card-footer">
-                <span class="card-date">04/12/2026</span>
+                <span class="card-date">04/12/2026 · ontem</span>
                 <div class="card-links">
-                  <button class="btn-mini-read" type="button" onclick="toggleLida(this, 'https://www.bcb.gov.br/detalhenoticia/21343/nota')">Lida</button>
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://www.bcb.gov.br/detalhenoticia/21343/nota')">Marcar como lida</button>
                   <a class="read-link" href="https://www.bcb.gov.br/detalhenoticia/21343/nota" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
                 </div>
               </div>
@@ -1119,6 +1238,7 @@
             <article class="analysis-card" data-eixo="Regulação Prudencial, SFN e Cosif" data-article-id="https://www.bcb.gov.br/detalhenoticia/21344/nota">
               <div class="card-top">
                 <span class="source-pill">BCB</span>
+                <span class="badge-novo">Novo</span>
                 <span class="axis-label">Regulação Prudencial, SFN e Cosif</span>
               </div>
               <h3 class="card-title">
@@ -1126,9 +1246,9 @@
               </h3>
               <p class="card-summary">O Banco Central decretou hoje, 4 de dezembro de 2026, a liquidação extrajudicial das duas entidades que compunham o conglomerado prudencial BMP: a BMP Sociedade de Crédito ao Microempreendedor e à Empresa de Pequeno Porte Ltda (SCMEPP) e a BMP Sociedade de Crédito Direto (SCD), ambas com sede em São Paulo (SP).</p>
               <div class="card-footer">
-                <span class="card-date">04/12/2026</span>
+                <span class="card-date">04/12/2026 · ontem</span>
                 <div class="card-links">
-                  <button class="btn-mini-read" type="button" onclick="toggleLida(this, 'https://www.bcb.gov.br/detalhenoticia/21344/nota')">Lida</button>
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://www.bcb.gov.br/detalhenoticia/21344/nota')">Marcar como lida</button>
                   <a class="read-link" href="https://www.bcb.gov.br/detalhenoticia/21344/nota" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
                 </div>
               </div>
@@ -1138,6 +1258,7 @@
             <article class="analysis-card" data-eixo="Regulação Prudencial, SFN e Cosif" data-article-id="https://www.bis.org/media-releases/20261203-basel-committee-review-prudential-standard-banks-cryptoasset-exposures">
               <div class="card-top">
                 <span class="source-pill">BIS [EN]</span>
+                
                 <span class="axis-label">Regulação Prudencial, SFN e Cosif</span>
               </div>
               <h3 class="card-title">
@@ -1145,67 +1266,10 @@
               </h3>
               <p class="card-summary">The Basel Committee is continuing its review of targeted elements of its prudential standard for banks’ exposures to cryptoassets. An update on this work will be provided in the first quarter of 2027.</p>
               <div class="card-footer">
-                <span class="card-date">02/12/2026</span>
+                <span class="card-date">03/12/2026 · há 2 dias</span>
                 <div class="card-links">
-                  <button class="btn-mini-read" type="button" onclick="toggleLida(this, 'https://www.bis.org/media-releases/20261203-basel-committee-review-prudential-standard-banks-cryptoasset-exposures')">Lida</button>
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://www.bis.org/media-releases/20261203-basel-committee-review-prudential-standard-banks-cryptoasset-exposures')">Marcar como lida</button>
                   <a class="read-link" href="https://www.bis.org/media-releases/20261203-basel-committee-review-prudential-standard-banks-cryptoasset-exposures" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
-                </div>
-              </div>
-            </article>
-            
-
-            <article class="analysis-card" data-eixo="Macroeconomia e Política Monetária" data-article-id="https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21309">
-              <div class="card-top">
-                <span class="source-pill">COPOM</span>
-                <span class="axis-label">Macroeconomia e Política Monetária</span>
-              </div>
-              <h3 class="card-title">
-                <a href="https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21309" target="_blank" rel="noopener noreferrer">BC - Copom Comunicado - 282ª Reunião - Copom mantém a taxa Selic em 13,75% a.a.</a>
-              </h3>
-              <p class="card-summary">O ambiente externo tornou-se mais adverso em função do prolongamento dos conflitos armados no Oriente Médio, com impactos altistas sobre o preço do petróleo e derivados, e da política monetária mais restritiva nas economias avançadas. Tal cenário exige cautela por parte de países emergentes em ambiente marcado por elevação da volatilidade de preços de ativos e commodities .</p>
-              <div class="card-footer">
-                <span class="card-date">04/11/2026</span>
-                <div class="card-links">
-                  <button class="btn-mini-read" type="button" onclick="toggleLida(this, 'https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21309')">Lida</button>
-                  <a class="read-link" href="https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21309" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
-                </div>
-              </div>
-            </article>
-            
-
-            <article class="analysis-card" data-eixo="Finanças Públicas e Dinâmica da Dívida" data-article-id="https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/11/estimativa-preliminar-do-resultado-primario-do-governo-central-em-outubro-de-2026/">
-              <div class="card-top">
-                <span class="source-pill">IPEA</span>
-                <span class="axis-label">Finanças Públicas e Dinâmica da Dívida</span>
-              </div>
-              <h3 class="card-title">
-                <a href="https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/11/estimativa-preliminar-do-resultado-primario-do-governo-central-em-outubro-de-2026/" target="_blank" rel="noopener noreferrer">Estimativa preliminar do resultado primário do governo central em outubro de 2026</a>
-              </h3>
-              <p class="card-summary">Por Sérgio Fonseca Ferreira Com base nos dados da execução orçamentária registrados no Sistema Integrado de Administração Financeira (Siafi), que constituem uma boa aproximação dos dados oficiais a serem divulgados pela Secretaria do Tesouro Nacional (STN), estima-se que o governo central tenha registrado superávit primário de R$ 51,9 bilhões em outubro de 2026, ante superávit…</p>
-              <div class="card-footer">
-                <span class="card-date">17/11/2026</span>
-                <div class="card-links">
-                  <button class="btn-mini-read" type="button" onclick="toggleLida(this, 'https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/11/estimativa-preliminar-do-resultado-primario-do-governo-central-em-outubro-de-2026/')">Lida</button>
-                  <a class="read-link" href="https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/11/estimativa-preliminar-do-resultado-primario-do-governo-central-em-outubro-de-2026/" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
-                </div>
-              </div>
-            </article>
-            
-
-            <article class="analysis-card" data-eixo="Regulação Prudencial, SFN e Cosif" data-article-id="https://www.bcb.gov.br/publicacoes/ref/202610">
-              <div class="card-top">
-                <span class="source-pill">REF / BCB</span>
-                <span class="axis-label">Regulação Prudencial, SFN e Cosif</span>
-              </div>
-              <h3 class="card-title">
-                <a href="https://www.bcb.gov.br/publicacoes/ref/202610" target="_blank" rel="noopener noreferrer">BC - REF: outubro/2026</a>
-              </h3>
-              <p class="card-summary">O Relatório de Estabilidade Financeira (REF) é uma publicação semestral do Banco Central do Brasil (BC) que apresenta o panorama da evolução recente e as perspectivas para a estabilidade financeira no Brasil, com foco nos principais riscos e na resiliência do Sistema Financeiro Nacional (SFN), bem como comunica a visão do Comitê de Estabilidade Financeira (Comef) sobre a…</p>
-              <div class="card-footer">
-                <span class="card-date">30/10/2026</span>
-                <div class="card-links">
-                  <button class="btn-mini-read" type="button" onclick="toggleLida(this, 'https://www.bcb.gov.br/publicacoes/ref/202610')">Lida</button>
-                  <a class="read-link" href="https://www.bcb.gov.br/publicacoes/ref/202610" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
                 </div>
               </div>
             </article>
@@ -1214,6 +1278,7 @@
             <article class="analysis-card" data-eixo="Finanças Públicas e Dinâmica da Dívida" data-article-id="https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/receitas-fiscais-do-setor-extrativo-recorde-em-2026-e-projecoes-atualizadas-ate">
               <div class="card-top">
                 <span class="source-pill">FGV IBRE</span>
+                
                 <span class="axis-label">Finanças Públicas e Dinâmica da Dívida</span>
               </div>
               <h3 class="card-title">
@@ -1221,29 +1286,10 @@
               </h3>
               <p class="card-summary">Depois de três anos praticamente estável em torno de 1,6% do PIB (2023-2025), a arrecadação bruta federal associada ao setor extrativo mineral voltou a subir com força em 2026. No acumulado em 12 meses até setembro, ela somou R$ 300,8 bilhões, ou 2,24% do PIB, contra 1,60% do PIB no fechamento de 2025.</p>
               <div class="card-footer">
-                <span class="card-date">02/12/2026</span>
+                <span class="card-date">02/12/2026 · há 3 dias</span>
                 <div class="card-links">
-                  <button class="btn-mini-read" type="button" onclick="toggleLida(this, 'https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/receitas-fiscais-do-setor-extrativo-recorde-em-2026-e-projecoes-atualizadas-ate')">Lida</button>
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/receitas-fiscais-do-setor-extrativo-recorde-em-2026-e-projecoes-atualizadas-ate')">Marcar como lida</button>
                   <a class="read-link" href="https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/receitas-fiscais-do-setor-extrativo-recorde-em-2026-e-projecoes-atualizadas-ate" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
-                </div>
-              </div>
-            </article>
-            
-
-            <article class="analysis-card" data-eixo="Macroeconomia e Política Monetária" data-article-id="https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/indicador-ipea-de-consumo-aparente-de-bens-industriais-setembro-de-2026/">
-              <div class="card-top">
-                <span class="source-pill">IPEA</span>
-                <span class="axis-label">Macroeconomia e Política Monetária</span>
-              </div>
-              <h3 class="card-title">
-                <a href="https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/indicador-ipea-de-consumo-aparente-de-bens-industriais-setembro-de-2026/" target="_blank" rel="noopener noreferrer">Indicador Ipea de consumo aparente de bens industriais: setembro de 2026</a>
-              </h3>
-              <p class="card-summary">Por Leonardo Mello de Carvalho O Indicador Ipea Mensal de Consumo Aparente de Bens Industriais recuou 1,7% na comparação entre setembro e agosto na série com ajuste sazonal. O indicador é uma proxy da demanda interna por bens industriais – definido como a parcela da produção industrial doméstica destinada ao mercado interno, acrescida das importações.</p>
-              <div class="card-footer">
-                <span class="card-date">04/12/2026</span>
-                <div class="card-links">
-                  <button class="btn-mini-read" type="button" onclick="toggleLida(this, 'https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/indicador-ipea-de-consumo-aparente-de-bens-industriais-setembro-de-2026/')">Lida</button>
-                  <a class="read-link" href="https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/indicador-ipea-de-consumo-aparente-de-bens-industriais-setembro-de-2026/" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
                 </div>
               </div>
             </article>
@@ -1252,6 +1298,7 @@
             <article class="analysis-card" data-eixo="Regulação Prudencial, SFN e Cosif" data-article-id="https://www.bcb.gov.br/publicacoes/atascomef/202612">
               <div class="card-top">
                 <span class="source-pill">COMEF</span>
+                
                 <span class="axis-label">Regulação Prudencial, SFN e Cosif</span>
               </div>
               <h3 class="card-title">
@@ -1259,29 +1306,10 @@
               </h3>
               <p class="card-summary">A ata do Comef traz uma análise da evolução recente e as perspectivas para a estabilidade financeira no Brasil e na economia internacional tendo em vista o objetivo de assegurar um sistema financeiro sólido, eficiente e competitivo.</p>
               <div class="card-footer">
-                <span class="card-date">02/12/2026</span>
+                <span class="card-date">02/12/2026 · há 3 dias</span>
                 <div class="card-links">
-                  <button class="btn-mini-read" type="button" onclick="toggleLida(this, 'https://www.bcb.gov.br/publicacoes/atascomef/202612')">Lida</button>
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://www.bcb.gov.br/publicacoes/atascomef/202612')">Marcar como lida</button>
                   <a class="read-link" href="https://www.bcb.gov.br/publicacoes/atascomef/202612" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
-                </div>
-              </div>
-            </article>
-            
-
-            <article class="analysis-card" data-eixo="Macroeconomia e Política Monetária" data-article-id="https://www.bcb.gov.br/publicacoes/atascopom/04112026">
-              <div class="card-top">
-                <span class="source-pill">COPOM</span>
-                <span class="axis-label">Macroeconomia e Política Monetária</span>
-              </div>
-              <h3 class="card-title">
-                <a href="https://www.bcb.gov.br/publicacoes/atascopom/04112026" target="_blank" rel="noopener noreferrer">BC - Copom Ata - 282ª Reunião - 3-4 novembro, 2026</a>
-              </h3>
-              <p class="card-summary">A) Atualização da conjuntura econômica e do cenário do Copom 1 1. O ambiente externo tornou-se mais adverso em função do prolongamento dos conflitos armados no Oriente Médio, com impactos altistas sobre o preço do petróleo e derivados, e da política monetária mais restritiva nas economias avançadas.</p>
-              <div class="card-footer">
-                <span class="card-date">10/11/2026</span>
-                <div class="card-links">
-                  <button class="btn-mini-read" type="button" onclick="toggleLida(this, 'https://www.bcb.gov.br/publicacoes/atascopom/04112026')">Lida</button>
-                  <a class="read-link" href="https://www.bcb.gov.br/publicacoes/atascopom/04112026" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
                 </div>
               </div>
             </article>
@@ -1290,6 +1318,7 @@
             <article class="analysis-card" data-eixo="Macroeconomia e Política Monetária" data-article-id="https://www.bcb.gov.br/publicacoes/focus/27112026">
               <div class="card-top">
                 <span class="source-pill">FOCUS</span>
+                
                 <span class="axis-label">Macroeconomia e Política Monetária</span>
               </div>
               <h3 class="card-title">
@@ -1297,10 +1326,30 @@
               </h3>
               <p class="card-summary">O Relatório Focus resume as estatísticas calculadas considerando as expectativas de mercado coletadas até a sexta-feira anterior à sua divulgação. Ele é divulgado toda segunda-feira. O relatório traz a evolução gráfica e o comportamento semanal das projeções para índices de preços, atividade econômica, câmbio, taxa Selic, entre outros indicadores.</p>
               <div class="card-footer">
-                <span class="card-date">27/11/2026</span>
+                <span class="card-date">27/11/2026 · há 8 dias</span>
                 <div class="card-links">
-                  <button class="btn-mini-read" type="button" onclick="toggleLida(this, 'https://www.bcb.gov.br/publicacoes/focus/27112026')">Lida</button>
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://www.bcb.gov.br/publicacoes/focus/27112026')">Marcar como lida</button>
                   <a class="read-link" href="https://www.bcb.gov.br/publicacoes/focus/27112026" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="analysis-card" data-eixo="Macroeconomia e Política Monetária" data-article-id="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48778-pnad-continua-taxa-de-desocupacao-e-de-5-1-e-taxa-de-subutilizacao-e-de-12-7-no-trimestre-encerrado-em-outubro.html">
+              <div class="card-top">
+                <span class="source-pill">IBGE</span>
+                
+                <span class="axis-label">Macroeconomia e Política Monetária</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48778-pnad-continua-taxa-de-desocupacao-e-de-5-1-e-taxa-de-subutilizacao-e-de-12-7-no-trimestre-encerrado-em-outubro.html" target="_blank" rel="noopener noreferrer">Taxa de desocupação é de 5,1% e taxa de subutilização é de 12,7% no trimestre encerrado em outubro</a>
+              </h3>
+              <p class="card-summary">A taxa de desocupação (5,1%) no trimestre encerrado em outubro caiu 0,2 p.p. (ponto percentual) frente ao trimestre terminado em julho (5,3%) e recuou 0,4 p.p. ante o trimestre de agosto a outubro de 2025 (5,4%). Indicador/Período Ago-Set-Out 2026...</p>
+              <div class="card-footer">
+                <span class="card-date">27/11/2026 · há 8 dias</span>
+                <div class="card-links">
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48778-pnad-continua-taxa-de-desocupacao-e-de-5-1-e-taxa-de-subutilizacao-e-de-12-7-no-trimestre-encerrado-em-outubro.html')">Marcar como lida</button>
+                  <a class="read-link" href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48778-pnad-continua-taxa-de-desocupacao-e-de-5-1-e-taxa-de-subutilizacao-e-de-12-7-no-trimestre-encerrado-em-outubro.html" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
                 </div>
               </div>
             </article>
@@ -1309,6 +1358,7 @@
             <article class="analysis-card" data-eixo="Finanças Públicas e Dinâmica da Dívida" data-article-id="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48745-conta-intermediaria-2025.html">
               <div class="card-top">
                 <span class="source-pill">IBGE</span>
+                
                 <span class="axis-label">Finanças Públicas e Dinâmica da Dívida</span>
               </div>
               <h3 class="card-title">
@@ -1316,10 +1366,110 @@
               </h3>
               <p class="card-summary">Em 2025, a necessidade de financiamento líquida do Governo Geral foi de R$ 936,2 bilhões, apresentando aumento de 27,1% em relação a 2024. Esse resultado ocorreu, principalmente, em virtude do crescimento de 11,4% da despesa total, em contraposição ao...</p>
               <div class="card-footer">
-                <span class="card-date">26/11/2026</span>
+                <span class="card-date">26/11/2026 · há 9 dias</span>
                 <div class="card-links">
-                  <button class="btn-mini-read" type="button" onclick="toggleLida(this, 'https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48745-conta-intermediaria-2025.html')">Lida</button>
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48745-conta-intermediaria-2025.html')">Marcar como lida</button>
                   <a class="read-link" href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48745-conta-intermediaria-2025.html" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="analysis-card" data-eixo="Finanças Públicas e Dinâmica da Dívida" data-article-id="https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/11/estimativa-preliminar-do-resultado-primario-do-governo-central-em-outubro-de-2026/">
+              <div class="card-top">
+                <span class="source-pill">IPEA</span>
+                
+                <span class="axis-label">Finanças Públicas e Dinâmica da Dívida</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/11/estimativa-preliminar-do-resultado-primario-do-governo-central-em-outubro-de-2026/" target="_blank" rel="noopener noreferrer">Estimativa preliminar do resultado primário do governo central em outubro de 2026</a>
+              </h3>
+              <p class="card-summary">Por Sérgio Fonseca Ferreira Com base nos dados da execução orçamentária registrados no Sistema Integrado de Administração Financeira (Siafi), que constituem uma boa aproximação dos dados oficiais a serem divulgados pela Secretaria do Tesouro Nacional (STN), estima-se que o governo central tenha registrado superávit primário de R$ 51,9 bilhões em outubro de 2026, ante superávit…</p>
+              <div class="card-footer">
+                <span class="card-date">17/11/2026 · há 18 dias</span>
+                <div class="card-links">
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/11/estimativa-preliminar-do-resultado-primario-do-governo-central-em-outubro-de-2026/')">Marcar como lida</button>
+                  <a class="read-link" href="https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/11/estimativa-preliminar-do-resultado-primario-do-governo-central-em-outubro-de-2026/" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="analysis-card" data-eixo="Macroeconomia e Política Monetária" data-article-id="https://www.bcb.gov.br/publicacoes/atascopom/04112026">
+              <div class="card-top">
+                <span class="source-pill">COPOM</span>
+                
+                <span class="axis-label">Macroeconomia e Política Monetária</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://www.bcb.gov.br/publicacoes/atascopom/04112026" target="_blank" rel="noopener noreferrer">BC - Copom Ata - 282ª Reunião - 3-4 novembro, 2026</a>
+              </h3>
+              <p class="card-summary">A) Atualização da conjuntura econômica e do cenário do Copom 1 1. O ambiente externo tornou-se mais adverso em função do prolongamento dos conflitos armados no Oriente Médio, com impactos altistas sobre o preço do petróleo e derivados, e da política monetária mais restritiva nas economias avançadas.</p>
+              <div class="card-footer">
+                <span class="card-date">10/11/2026 · há 25 dias</span>
+                <div class="card-links">
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://www.bcb.gov.br/publicacoes/atascopom/04112026')">Marcar como lida</button>
+                  <a class="read-link" href="https://www.bcb.gov.br/publicacoes/atascopom/04112026" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="analysis-card" data-eixo="Regulação Prudencial, SFN e Cosif" data-article-id="https://www.bcb.gov.br/detalhenoticia/21313/noticia">
+              <div class="card-top">
+                <span class="source-pill">BCB</span>
+                
+                <span class="axis-label">Regulação Prudencial, SFN e Cosif</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://www.bcb.gov.br/detalhenoticia/21313/noticia" target="_blank" rel="noopener noreferrer">Novas regras reforçam segurança e ampliam uso do Open Finance por clientes pessoas jurídicas</a>
+              </h3>
+              <p class="card-summary">O Conselho Monetário Nacional (CMN) e o Banco Central (BC) aprovaram, no último dia 22/10, novas regras para os contratos de parceria no Open Finance e mudanças voltadas a facilitar o compartilhamento de dados por clientes pessoas jurídicas.</p>
+              <div class="card-footer">
+                <span class="card-date">10/11/2026 · há 25 dias</span>
+                <div class="card-links">
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://www.bcb.gov.br/detalhenoticia/21313/noticia')">Marcar como lida</button>
+                  <a class="read-link" href="https://www.bcb.gov.br/detalhenoticia/21313/noticia" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="analysis-card" data-eixo="Macroeconomia e Política Monetária" data-article-id="https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21309">
+              <div class="card-top">
+                <span class="source-pill">COPOM</span>
+                
+                <span class="axis-label">Macroeconomia e Política Monetária</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21309" target="_blank" rel="noopener noreferrer">BC - Copom Comunicado - 282ª Reunião - Copom mantém a taxa Selic em 13,75% a.a.</a>
+              </h3>
+              <p class="card-summary">O ambiente externo tornou-se mais adverso em função do prolongamento dos conflitos armados no Oriente Médio, com impactos altistas sobre o preço do petróleo e derivados, e da política monetária mais restritiva nas economias avançadas. Tal cenário exige cautela por parte de países emergentes em ambiente marcado por elevação da volatilidade de preços de ativos e commodities .</p>
+              <div class="card-footer">
+                <span class="card-date">04/11/2026 · há 31 dias</span>
+                <div class="card-links">
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21309')">Marcar como lida</button>
+                  <a class="read-link" href="https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21309" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="analysis-card" data-eixo="Regulação Prudencial, SFN e Cosif" data-article-id="https://www.bcb.gov.br/publicacoes/ref/202610">
+              <div class="card-top">
+                <span class="source-pill">REF / BCB</span>
+                
+                <span class="axis-label">Regulação Prudencial, SFN e Cosif</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://www.bcb.gov.br/publicacoes/ref/202610" target="_blank" rel="noopener noreferrer">BC - REF: outubro/2026</a>
+              </h3>
+              <p class="card-summary">O Relatório de Estabilidade Financeira (REF) é uma publicação semestral do Banco Central do Brasil (BC) que apresenta o panorama da evolução recente e as perspectivas para a estabilidade financeira no Brasil, com foco nos principais riscos e na resiliência do Sistema Financeiro Nacional (SFN), bem como comunica a visão do Comitê de Estabilidade Financeira (Comef) sobre a…</p>
+              <div class="card-footer">
+                <span class="card-date">30/10/2026 · há 36 dias</span>
+                <div class="card-links">
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://www.bcb.gov.br/publicacoes/ref/202610')">Marcar como lida</button>
+                  <a class="read-link" href="https://www.bcb.gov.br/publicacoes/ref/202610" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
                 </div>
               </div>
             </article>
@@ -1328,6 +1478,7 @@
             <article class="analysis-card" data-eixo="Finanças Públicas e Dinâmica da Dívida" data-article-id="https://blogdoibre.fgv.br/posts/uma-dru-do-petroleo-para-ajudar-no-ajuste-fiscal">
               <div class="card-top">
                 <span class="source-pill">FGV IBRE</span>
+                
                 <span class="axis-label">Finanças Públicas e Dinâmica da Dívida</span>
               </div>
               <h3 class="card-title">
@@ -1335,9 +1486,9 @@
               </h3>
               <p class="card-summary">Receita da União com óleo-lucro, royalties, participações especiais, CFEM e IS deve passar de R$ 64,9 bilhões em 2025 para R$ 100-110 bilhões/ano em 2027-30. Destinar aumento ao primário cobriria cerca de um quinto do ajuste de 2 p.p. do PIB previsto até 2030.</p>
               <div class="card-footer">
-                <span class="card-date">Destaque FGV IBRE</span>
+                <span class="card-date">Visto no blog em 05/12/2026</span>
                 <div class="card-links">
-                  <button class="btn-mini-read" type="button" onclick="toggleLida(this, 'https://blogdoibre.fgv.br/posts/uma-dru-do-petroleo-para-ajudar-no-ajuste-fiscal')">Lida</button>
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://blogdoibre.fgv.br/posts/uma-dru-do-petroleo-para-ajudar-no-ajuste-fiscal')">Marcar como lida</button>
                   <a class="read-link" href="https://blogdoibre.fgv.br/posts/uma-dru-do-petroleo-para-ajudar-no-ajuste-fiscal" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
                 </div>
               </div>
@@ -1347,6 +1498,7 @@
             <article class="analysis-card" data-eixo="Macroeconomia e Política Monetária" data-article-id="https://blogdoibre.fgv.br/posts/com-nova-cesta-inflacao-simulada-ficaria-abaixo-do-teto-da-meta">
               <div class="card-top">
                 <span class="source-pill">FGV IBRE</span>
+                
                 <span class="axis-label">Macroeconomia e Política Monetária</span>
               </div>
               <h3 class="card-title">
@@ -1354,48 +1506,10 @@
               </h3>
               <p class="card-summary">Simulação com novos pesos do IPCA indica que inflação em 12 meses até outubro seria de 4,42%, e não de 4,63%, abaixo do teto de tolerância da meta, de 4,5%. Diferença é pequena, mas muda leitura sobre a distância do indicador em relação ao limite de tolerância.</p>
               <div class="card-footer">
-                <span class="card-date">Destaque FGV IBRE</span>
+                <span class="card-date">Visto no blog em 05/12/2026</span>
                 <div class="card-links">
-                  <button class="btn-mini-read" type="button" onclick="toggleLida(this, 'https://blogdoibre.fgv.br/posts/com-nova-cesta-inflacao-simulada-ficaria-abaixo-do-teto-da-meta')">Lida</button>
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://blogdoibre.fgv.br/posts/com-nova-cesta-inflacao-simulada-ficaria-abaixo-do-teto-da-meta')">Marcar como lida</button>
                   <a class="read-link" href="https://blogdoibre.fgv.br/posts/com-nova-cesta-inflacao-simulada-ficaria-abaixo-do-teto-da-meta" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
-                </div>
-              </div>
-            </article>
-            
-
-            <article class="analysis-card" data-eixo="Regulação Prudencial, SFN e Cosif" data-article-id="https://www.bcb.gov.br/detalhenoticia/21313/noticia">
-              <div class="card-top">
-                <span class="source-pill">BCB</span>
-                <span class="axis-label">Regulação Prudencial, SFN e Cosif</span>
-              </div>
-              <h3 class="card-title">
-                <a href="https://www.bcb.gov.br/detalhenoticia/21313/noticia" target="_blank" rel="noopener noreferrer">Novas regras reforçam segurança e ampliam uso do Open Finance por clientes pessoas jurídicas</a>
-              </h3>
-              <p class="card-summary">O Conselho Monetário Nacional (CMN) e o Banco Central (BC) aprovaram, no último dia 22/10, novas regras para os contratos de parceria no Open Finance e mudanças voltadas a facilitar o compartilhamento de dados por clientes pessoas jurídicas.</p>
-              <div class="card-footer">
-                <span class="card-date">10/11/2026</span>
-                <div class="card-links">
-                  <button class="btn-mini-read" type="button" onclick="toggleLida(this, 'https://www.bcb.gov.br/detalhenoticia/21313/noticia')">Lida</button>
-                  <a class="read-link" href="https://www.bcb.gov.br/detalhenoticia/21313/noticia" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
-                </div>
-              </div>
-            </article>
-            
-
-            <article class="analysis-card" data-eixo="Macroeconomia e Política Monetária" data-article-id="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48778-pnad-continua-taxa-de-desocupacao-e-de-5-1-e-taxa-de-subutilizacao-e-de-12-7-no-trimestre-encerrado-em-outubro.html">
-              <div class="card-top">
-                <span class="source-pill">IBGE</span>
-                <span class="axis-label">Macroeconomia e Política Monetária</span>
-              </div>
-              <h3 class="card-title">
-                <a href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48778-pnad-continua-taxa-de-desocupacao-e-de-5-1-e-taxa-de-subutilizacao-e-de-12-7-no-trimestre-encerrado-em-outubro.html" target="_blank" rel="noopener noreferrer">Taxa de desocupação é de 5,1% e taxa de subutilização é de 12,7% no trimestre encerrado em outubro</a>
-              </h3>
-              <p class="card-summary">A taxa de desocupação (5,1%) no trimestre encerrado em outubro caiu 0,2 p.p. (ponto percentual) frente ao trimestre terminado em julho (5,3%) e recuou 0,4 p.p. ante o trimestre de agosto a outubro de 2025 (5,4%). Indicador/Período Ago-Set-Out 2026...</p>
-              <div class="card-footer">
-                <span class="card-date">27/11/2026</span>
-                <div class="card-links">
-                  <button class="btn-mini-read" type="button" onclick="toggleLida(this, 'https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48778-pnad-continua-taxa-de-desocupacao-e-de-5-1-e-taxa-de-subutilizacao-e-de-12-7-no-trimestre-encerrado-em-outubro.html')">Lida</button>
-                  <a class="read-link" href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48778-pnad-continua-taxa-de-desocupacao-e-de-5-1-e-taxa-de-subutilizacao-e-de-12-7-no-trimestre-encerrado-em-outubro.html" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
                 </div>
               </div>
             </article>
@@ -1413,7 +1527,7 @@
                 <li class="pulse-item">
                   <div class="pulse-meta">
                     <span class="pulse-source">Ag. Brasil</span>
-                    <span>04/12/2026</span>
+                    <span>04/12/2026 · ontem</span>
                   </div>
                   <a class="pulse-title" href="https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/balanca-comercial-tem-segundo-maior-superavit-para-meses-de-novembro" target="_blank" rel="noopener noreferrer">Balança comercial tem segundo maior superávit para meses de novembro</a>
                   <p class="pulse-desc">A balança comercial brasileira registrou superávit de US$ 7,66 bilhões em novembro, 33% a mais do que o verificado no mesmo mês de 2025 (US$ 5,76 bilhões).</p>
@@ -1423,7 +1537,7 @@
                 <li class="pulse-item">
                   <div class="pulse-meta">
                     <span class="pulse-source">Ag. Brasil</span>
-                    <span>04/12/2026</span>
+                    <span>04/12/2026 · ontem</span>
                   </div>
                   <a class="pulse-title" href="https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/cibercrime-provoca-perdas-de-ate-r-578-bilhoes-no-pib-brasileiro" target="_blank" rel="noopener noreferrer">Cibercrime provoca perdas de até R$ 57,8 bilhões no PIB brasileiro</a>
                   <p class="pulse-desc">O mau uso da tecnologia provoca prejuízo considerável na economia real. Os crimes digitais provocaram perdas de até R$ 57,8 bilhões à economia brasileira em 12…</p>
@@ -1433,7 +1547,7 @@
       </aside>
     </div>
 
-    <section class="block-section">
+    <section class="block-section" id="vocabulario">
       <div class="section-header">
         <h2>Vocabulário de Rigor Técnico &amp; Frases para Discursiva</h2>
         <span class="section-note">Conceitos presentes nos textos desta edição</span>
@@ -1484,7 +1598,7 @@
       </div>
     </section>
 
-    <section class="block-section">
+    <section class="block-section" id="referencias">
       <div class="section-header">
         <h2>Research Aberto de Bancos &amp; Publicações de Referência</h2>
         <span class="section-note">Acesso direto gratuito</span>
@@ -1543,13 +1657,13 @@
             <a class="ref-card" href="https://www.itau.com.br/itaubba-pt/analises-economicas" target="_blank" rel="noopener noreferrer">
               <span class="ref-tag">Research Bancário</span>
               <strong>Itaú BBA — Análises Econômicas</strong>
-              <span>Revisões mensais de cenário, projeções de Selic/IPCA/PIB/Câmbio e notas técnicas abertas.</span>
+              <span>Página do Itaú BBA; parte das análises fica na plataforma Itaú BBA Smart e pode pedir cadastro.</span>
             </a>
             
       </div>
     </section>
 
-    <section class="block-section">
+    <section class="block-section" id="arquivo">
       <div class="section-header">
         <h2>Arquivo de Edições</h2>
         <span class="section-note">Últimas edições geradas</span>
@@ -1559,7 +1673,7 @@
       </div>
     </section>
 
-    <footer class="edition-footer">
+    <footer class="edition-footer" id="status-fontes">
       <div><strong>Transparência da coleta:</strong> todos os itens provêm exclusivamente de feeds RSS/Atom oficiais e páginas abertas ao público, sem contornar paywalls.</div>
       <div class="status-list"><span class="st-pill st-ok" title="">Agência Brasil — Economia: 10 itens</span> <span class="st-pill st-ok" title="">BIS — Bank for International Settlements / Basileia [EN]: 4 itens</span> <span class="st-pill st-ok" title="">Banco Central — Atas do Comef: 1 itens</span> <span class="st-pill st-ok" title="">Banco Central — Atas do Copom: 1 itens</span> <span class="st-pill st-ok" title="">Banco Central — Comunicados do Copom: 1 itens</span> <span class="st-pill st-ok" title="">Banco Central — Notas Técnicas: 2 itens</span> <span class="st-pill st-ok" title="">Banco Central — Notas à Imprensa: 6 itens</span> <span class="st-pill st-ok" title="">Banco Central — Notícias Oficiais: 6 itens</span> <span class="st-pill st-ok" title="">Banco Central — Relatório Focus: 1 itens</span> <span class="st-pill st-ok" title="">Banco Central — Relatório de Estabilidade Financeira: 1 itens</span> <span class="st-pill st-ok" title="">Banco Central — Relatório de Política Monetária: 1 itens</span> <span class="st-pill st-ok" title="">FGV IBRE — Blog do IBRE: 5 itens</span> <span class="st-pill st-ok" title="">FGV IBRE — Observatório de Política Fiscal: 8 itens</span> <span class="st-pill st-ok" title="">Federal Reserve — Discursos &amp; Supervisão Bancária [EN]: 3 itens</span> <span class="st-pill st-ok" title="">Federal Reserve — Política Monetária / FOMC [EN]: 3 itens</span> <span class="st-pill st-ok" title="">IBGE — Releases Oficiais (IPCA, PIB, PNAD e Atividade): 6 itens</span> <span class="st-pill st-ok" title="">IFI — Instituição Fiscal Independente (Senado): 3 itens</span> <span class="st-pill st-ok" title="">IPEA — Carta de Conjuntura: 8 itens</span> <span class="st-pill st-ok" title="">Poder360 — Macro &amp; Governo: 10 itens</span></div>
     </footer>
@@ -1621,18 +1735,24 @@
     }
     function atualizarEstadoLidas() {
       const lidas = new Set(carregarLidas());
-      document.getElementById("contador-lidas").textContent = lidas.size;
+      const idsPagina = new Set(
+        [...document.querySelectorAll("[data-article-id]")].map(el => el.getAttribute("data-article-id"))
+      );
+      const lidasNaPagina = [...lidas].filter(id => idsPagina.has(id)).length;
+      document.getElementById("contador-lidas").textContent = lidasNaPagina + " de " + idsPagina.size;
       document.querySelectorAll("[data-article-id]").forEach(el => {
         const id = el.getAttribute("data-article-id");
         const marcada = lidas.has(id);
         el.classList.toggle("is-read", marcada);
-        const btn = el.querySelector(".btn-read, .btn-mini-read");
+        const btn = el.querySelector(".btn-marcar-lida");
         if (btn) {
           btn.classList.toggle("done", marcada);
+          btn.setAttribute("aria-pressed", marcada ? "true" : "false");
+          btn.title = marcada ? "Clique para desmarcar" : "";
           if (btn.classList.contains("btn-read")) {
-            btn.textContent = marcada ? "✓ Marcada como lida" : "Marcar como lida";
+            btn.textContent = marcada ? "✓ Lida (clique para desmarcar)" : "Marcar como lida";
           } else {
-            btn.textContent = marcada ? "✓ Lida" : "Lida";
+            btn.textContent = marcada ? "✓ Lida" : "Marcar como lida";
           }
         }
       });
@@ -1657,6 +1777,24 @@
     }
     if (localStorage.getItem(STORAGE_TEMA) === "dark") {
       document.body.classList.add("dark");
+    }
+
+    const STORAGE_LAB = "boletim_bacen_lab_aberto_v1";
+    const lab = document.getElementById("lab-details");
+    if (lab) {
+      if (localStorage.getItem(STORAGE_LAB) === "1") lab.open = true;
+      lab.addEventListener("toggle", () => {
+        localStorage.setItem(STORAGE_LAB, lab.open ? "1" : "0");
+      });
+      const abrirLabPelaAncora = () => {
+        if (location.hash === "#discursiva") lab.open = true;
+      };
+      window.addEventListener("hashchange", abrirLabPelaAncora);
+      document.querySelectorAll('a[href="#discursiva"]').forEach(a => {
+        a.addEventListener("click", () => { lab.open = true; });
+      });
+      abrirLabPelaAncora();
+      window.addEventListener("beforeprint", () => { lab.open = true; });
     }
 
     const areaRascunho = document.getElementById("rascunho-discursiva");

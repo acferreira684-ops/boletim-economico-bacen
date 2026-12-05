@@ -3,7 +3,7 @@
     {
       "numero": 1,
       "data": "2026-12-05",
-      "atualizado_em": "2026-12-05T13:16:33.316100-03:00",
+      "atualizado_em": "2026-12-05T16:31:07.138277-03:00",
       "principal_link": "https://blogdoibre.fgv.br/posts/evolucao-da-divida-liquida-do-setor-publico-deficit-primario-ou-taxa-de-juros",
       "principal_titulo": "Evolução da dívida líquida do setor público: déficit primário ou taxa de juros?"
     }
@@ -14,5 +14,12 @@
       "link": "https://blogdoibre.fgv.br/posts/evolucao-da-divida-liquida-do-setor-publico-deficit-primario-ou-taxa-de-juros",
       "titulo": "Evolução da dívida líquida do setor público: déficit primário ou taxa de juros?"
     }
-  ]
+  ],
+  "vistos_pela_primeira_vez": {
+    "https://blogdoibre.fgv.br/posts/evolucao-da-divida-liquida-do-setor-publico-deficit-primario-ou-taxa-de-juros": "2026-12-05",
+    "https://blogdoibre.fgv.br/posts/uma-dru-do-petroleo-para-ajudar-no-ajuste-fiscal": "2026-12-05",
+    "https://blogdoibre.fgv.br/posts/brasil-e-estados-unidos-o-que-o-saldo-comercial-nao-revela": "2026-12-05",
+    "https://blogdoibre.fgv.br/posts/de-cada-r-100-de-producao-gerada-pela-demanda-nordestina-r-26-ficam-fora-da-regiao": "2026-12-05",
+    "https://blogdoibre.fgv.br/posts/com-nova-cesta-inflacao-simulada-ficaria-abaixo-do-teto-da-meta": "2026-12-05"
+  }
 }
