@@ -792,19 +792,19 @@ def renderizar_html(
                 <div class="checklist-dual">
                   <div class="check-col">
                     <span class="check-subtitle">A. Apresentação &amp; Macroestrutura ("É Proibido Errar")</span>
-                    <label><input type="checkbox" class="disc-check" data-chk="c1"> Texto contínuo: zero linhas puladas e zero numeração/alíneas (<code>1.</code>, <code>a)</code>, <code>b)</code>) nos parágrafos?</label>
-                    <label><input type="checkbox" class="disc-check" data-chk="c2"> Períodos curtos (2–3 linhas; troquei vírgulas longas por ponto) e parágrafos de 5–10 linhas com recuo de 1,5–2,5 cm?</label>
-                    <label><input type="checkbox" class="disc-check" data-chk="c3"> 3ª pessoa impessoal (sem superlativos) e zero cópia literal do enunciado ou dos textos motivadores?</label>
-                    <label><input type="checkbox" class="disc-check" data-chk="c4"> Siglas por extenso na 1ª menção, leis pela LC 95/1998 (<code>art. 9º</code>, <code>art. 10</code>) e rasura só com 1 traço simples?</label>
-                    <label><input type="checkbox" class="disc-check" data-chk="c5"> Todos os quesitos respondidos na ordem dada, faixa de {min_l}–{max_l} linhas e conectivo conclusivo abrindo o último parágrafo?</label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c1"><span>Texto contínuo: zero linhas puladas e zero numeração/alíneas (<code>1.</code>, <code>a)</code>, <code>b)</code>) nos parágrafos?</span></label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c2"><span>Períodos curtos (2–3 linhas; troquei vírgulas longas por ponto) e parágrafos de 5–10 linhas com recuo de 1,5–2,5 cm?</span></label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c3"><span>3ª pessoa impessoal (sem superlativos) e zero cópia literal do enunciado ou dos textos motivadores?</span></label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c4"><span>Siglas por extenso na 1ª menção, leis pela LC 95/1998 (<code>art. 9º</code>, <code>art. 10</code>) e rasura só com 1 traço simples?</span></label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c5"><span>Todos os quesitos respondidos na ordem dada, faixa de {min_l}–{max_l} linhas e conectivo conclusivo abrindo o último parágrafo?</span></label>
                   </div>
                   <div class="check-col">
                     <span class="check-subtitle">B. Microestrutura Gramatical ("Os Erros Campeões")</span>
-                    <label><input type="checkbox" class="disc-check" data-chk="c6"> Pontuação: nenhuma vírgula separando sujeito de verbo nem verbo de complemento?</label>
-                    <label><input type="checkbox" class="disc-check" data-chk="c7"> Concordância: <code>haver</code> (existir) e <code>fazer</code> (tempo) no singular; <code>se</code> apassivador concordando no plural?</label>
-                    <label><input type="checkbox" class="disc-check" data-chk="c8"> Regência e crase: <code>implicar</code> direto (sem <em>em</em>), <code>preferir X a Y</code>, <code>visar/obedecer a</code> e zero crase antes de masculino/verbo/plural sem artigo?</label>
-                    <label><input type="checkbox" class="disc-check" data-chk="c9"> Pronomes: zero frase iniciada por pronome átono (<code>Trata-se</code>, nunca <em>Se trata</em>), <code>cujo</code> sem artigo e zero uso de <code>o mesmo</code> como pronome?</label>
-                    <label><input type="checkbox" class="disc-check" data-chk="c10"> Coesão e léxico: <code>em que</code> (não <code>onde</code>) para situações abstratas, sem repetir conectivo e paralelismo sintático preservado?</label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c6"><span>Pontuação: nenhuma vírgula separando sujeito de verbo nem verbo de complemento?</span></label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c7"><span>Concordância: <code>haver</code> (existir) e <code>fazer</code> (tempo) no singular; <code>se</code> apassivador concordando no plural?</span></label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c8"><span>Regência e crase: <code>implicar</code> direto (sem <em>em</em>), <code>preferir X a Y</code>, <code>visar/obedecer a</code> e zero crase antes de masculino/verbo/plural sem artigo?</span></label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c9"><span>Pronomes: zero frase iniciada por pronome átono (<code>Trata-se</code>, nunca <em>Se trata</em>), <code>cujo</code> sem artigo e zero uso de <code>o mesmo</code> como pronome?</span></label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c10"><span>Coesão e léxico: <code>em que</code> (não <code>onde</code>) para situações abstratas, sem repetir conectivo e paralelismo sintático preservado?</span></label>
                   </div>
                 </div>
               </div>
@@ -1269,9 +1269,27 @@ def renderizar_html(
     .checklist-box label {{
       display: flex;
       align-items: flex-start;
-      gap: 8px;
+      gap: 9px;
       cursor: pointer;
-      line-height: 1.45;
+      line-height: 1.5;
+    }}
+    .checklist-box input[type="checkbox"] {{
+      flex-shrink: 0;
+      margin: 3px 0 0;
+    }}
+    .checklist-box label > span {{
+      flex: 1;
+      min-width: 0;
+      display: inline;
+    }}
+    .discursiva-box code {{
+      font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      font-size: 0.91em;
+      background: var(--surface-alt);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      padding: 0 4px;
+      color: var(--ink);
     }}
     .check-title {{
       font-weight: 700;
@@ -1426,9 +1444,9 @@ def renderizar_html(
       color: var(--ink);
     }}
     .solucao-p {{
-      margin: 0 0 8px;
-      text-indent: 2.2em;
-      text-align: justify;
+      margin: 0 0 10px;
+      text-indent: 2em;
+      text-align: left;
     }}
     .solucao-p:last-child {{ margin-bottom: 0; }}
     .disc-tag {{
