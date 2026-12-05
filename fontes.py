@@ -319,7 +319,7 @@ LINKS_REFERENCIA_ABERTA = [
     },
     {
         "nome": "Itaú BBA — Análises Econômicas",
-        "descricao": "Revisões mensais de cenário, projeções de Selic/IPCA/PIB/Câmbio e notas técnicas abertas.",
+        "descricao": "Página do Itaú BBA; parte das análises fica na plataforma Itaú BBA Smart e pode pedir cadastro.",
         "url": "https://www.itau.com.br/itaubba-pt/analises-economicas",
         "tag": "Research Bancário",
     },

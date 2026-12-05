@@ -1,6 +1,6 @@
 """
 Classificador e Laboratório Completo de Prova Discursiva — Auditor do Banco Central
-(Área 2 — Economia e Finanças • Método Estratégia Concursos + Banca FGV).
+(Área 2 — Economia e Finanças • Banca FGV).
 
 Construído a partir da metodologia integral de produção textual aplicada à Área 2:
 1. Pirâmide Semântica (Assunto -> Tema -> Tese ou Pressuposto Orientador / Ideia-Guia);
@@ -381,7 +381,7 @@ CENARIOS_DISCURSIVOS = [
         "arcabouco": [
             "NFSP (Resultado Nominal vs. Primário) e apuração Acima da Linha (fluxos — STN) vs. Abaixo da Linha (variação da dívida líquida — BCB, oficial)",
             "DBGG (bruta; governo federal, INSS e subnacionais) vs. DLSP (líquida de ativos/reservas internacionais; inclui BCB e estatais) e equação Δb = (r − g)·b − s",
-            "Regime Fiscal Sustentável (LC nº 200/2023: limite de 70% da receita líquida, banda real de 0,6% a 2,5% a.a., gatilho de 50%) frente a receitas cíclicas/DRU",
+            "Regime Fiscal Sustentável (LC nº 200/2023: despesa primária cresce até 70% da variação real da receita primária líquida, ou 50% se a meta for descumprida, dentro da banda real de 0,6% a 2,5% a.a.) frente a receitas cíclicas/DRU",
             "Interação fiscal-monetária: deslocamento da IS, efeito crowding-out, prêmio na ETTJ, elevação do juro neutro e risco de dominância fiscal",
         ],
         "questao_enunciado": "Considerando a evolução recente do endividamento público brasileiro e os mecanismos institucionais de apuração e controle fiscal, redija um texto dissertativo contínuo (25 a 30 linhas, sem numerar parágrafos) abordando, necessariamente:",
@@ -731,9 +731,47 @@ def gerar_enquadramento_discursivo(item: dict | None) -> dict:
     return mapa_eixo.get(eixo, CENARIO_PADRAO)
 
 
-def construir_ficha_repertorio(item: dict | None, enquadramento: dict) -> dict:
+RE_DADO_NUMERICO = re.compile(
+    r"(R\$|US\$)\s?\d"
+    r"|\d[\d.,]*\s?(%|p\.p\.|pontos? percentua(l|is)|bilh(ão|ões)|milh(ão|ões)|trilh(ão|ões)|a\.a\.)",
+    re.IGNORECASE,
+)
+
+
+def _sentencas(texto: str) -> list[str]:
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+", texto or "") if len(s.strip()) > 35]
+
+
+def _encurtar_sem_cortar(frase: str, limite: int = 320) -> str:
+    """Encurta sem cortar palavra no meio; prefere terminar em ';' ou ','."""
+    if len(frase) <= limite:
+        return frase
+    corte = frase[:limite]
+    for sep in ("; ", ", "):
+        pos = corte.rfind(sep)
+        if pos > limite * 0.6:
+            return corte[:pos].rstrip() + "."
+    pos = corte.rfind(" ")
+    return corte[: pos if pos > 0 else limite].rstrip(" ,;:-") + "…"
+
+
+def _primeiro_dado(item: dict) -> str:
+    texto = f"{item.get('texto_apoio', '')} {item.get('previa', '')} {item.get('resumo', '')}"
+    return next((s for s in _sentencas(texto) if RE_DADO_NUMERICO.search(s)), "")
+
+
+def _fonte_e_data(item: dict) -> str:
+    if item.get("tem_data", True) and item.get("data_legivel"):
+        return f"{item.get('fonte_sigla', '')}, {item['data_legivel']}"
+    return item.get("fonte_sigla", "")
+
+
+def construir_ficha_repertorio(
+    item: dict | None, enquadramento: dict, itens_apoio: list | None = None
+) -> dict:
     if not item:
         return {
+            "rotulo_dado": "1. Dado / Fato Atualizado",
             "dado": "Sem dado coletado nesta execução.",
             "autoridade": "Banco Central do Brasil / FGV IBRE / IBGE / IPEA / BIS",
             "exemplo": "Aguardando leitura principal.",
@@ -741,23 +779,44 @@ def construir_ficha_repertorio(item: dict | None, enquadramento: dict) -> dict:
             "texto_copiar": "",
         }
 
-    texto_fonte = f"{item.get('previa', '')} {item.get('resumo', '')}".strip()
-    sentencas = [s.strip() for s in re.split(r"(?<=[.!?])\s+", texto_fonte) if len(s.strip()) > 35]
-    dado_estatistico = next((s for s in sentencas if re.search(r"\d", s)), "")
-    if not dado_estatistico:
-        dado_estatistico = sentencas[0] if sentencas else item.get("titulo", "")
-    if len(dado_estatistico) > 240:
-        dado_estatistico = dado_estatistico[:237].rstrip(" ,;:-") + "…"
+    # 1) Dado: frase com número e unidade (%, R$, bilhões, p.p.) da própria leitura principal
+    dado = _primeiro_dado(item)
+    if dado:
+        rotulo_dado = "1. Dado / Fato Atualizado"
+        dado_fmt = _encurtar_sem_cortar(dado)
+    else:
+        sentencas = _sentencas(f"{item.get('previa', '')} {item.get('resumo', '')}")
+        rotulo_dado = "1. Ideia Central do Texto"
+        dado_fmt = _encurtar_sem_cortar(sentencas[0] if sentencas else item.get("titulo", ""))
 
-    autoridade = f"{item.get('fonte_nome', 'Fonte oficial')} ({item.get('data_legivel', 'Recente')})"
-    exemplo = f"Caso concreto: “{item.get('titulo', '')}” — aplicável ao eixo {item.get('eixo_bacen', '')}."
+    # 2) Autoridade: sem sufixo artificial quando a fonte não informa data de publicação
+    autoridade = item.get("fonte_nome", "Fonte oficial")
+    if item.get("tem_data", True) and item.get("data_legivel"):
+        autoridade += f" ({item['data_legivel']})"
+
+    # 3) Exemplo prático: número de OUTRO texto da edição, do mesmo eixo, o mais recente
+    apoio = [
+        it for it in (itens_apoio or [])
+        if it.get("link") != item.get("link") and it.get("eixo_bacen") == item.get("eixo_bacen")
+    ]
+    apoio.sort(key=lambda it: (1 if it.get("tem_data", True) else 0, it.get("data_ts", 0.0)), reverse=True)
+    exemplo = ""
+    for it in apoio:
+        frase = _primeiro_dado(it)
+        if frase:
+            exemplo = f"{_encurtar_sem_cortar(frase, 260)} ({_fonte_e_data(it)})"
+            break
+    if not exemplo:
+        exemplo = f"Caso concreto: “{item.get('titulo', '')}”, aplicável ao eixo {item.get('eixo_bacen', '')}."
+
     base_legal = enquadramento.get("base_normativa", "")
     piramide = enquadramento.get("piramide", {})
+    rotulo_sem_numero = rotulo_dado.split(". ", 1)[-1]
 
     texto_copiar = (
         f"FICHA DE REPERTÓRIO & CONDUÇÃO — {item.get('eixo_bacen', '').upper()}\n"
         f"Leitura: {item.get('titulo', '')}\n"
-        f"1) Dado/Fato atualizado: {dado_estatistico}\n"
+        f"1) {rotulo_sem_numero}: {dado_fmt}\n"
         f"2) Autoridade/Fonte primária: {autoridade}\n"
         f"3) Exemplo prático: {exemplo}\n"
         f"4) Base normativa/teórica: {base_legal}\n"
@@ -765,7 +824,8 @@ def construir_ficha_repertorio(item: dict | None, enquadramento: dict) -> dict:
         f"Link oficial: {item.get('link', '')}"
     )
     return {
-        "dado": dado_estatistico,
+        "rotulo_dado": rotulo_dado,
+        "dado": dado_fmt,
         "autoridade": autoridade,
         "exemplo": exemplo,
         "base_legal": base_legal,
@@ -782,7 +842,7 @@ def extrair_glossario_da_edicao(itens: list, limite: int = 6) -> list:
         hits = 0
         for g in gatilhos:
             if len(g) <= 4:
-                if re.search(rf"\b{re.escape(g)}\b", texto := corpus):
+                if re.search(rf"\b{re.escape(g)}\b", corpus):
                     hits += 1
             elif g in corpus:
                 hits += 1

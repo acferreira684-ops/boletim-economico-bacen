@@ -103,23 +103,26 @@ def resumir_texto(texto: str, limite: int = 340) -> str:
     return corte.rstrip(" ,;:-") + "…"
 
 
+def _para_brt(dt: datetime) -> datetime:
+    """Converte para Brasília sem mudar o dia de publicações que só informam a data."""
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=FUSO_BRT)
+    if (dt.hour, dt.minute, dt.second) == (0, 0, 0):
+        # Ex.: BIS "2026-12-03T00:00:00Z" deve continuar 03/12, não virar 02/12 21:00.
+        return datetime(dt.year, dt.month, dt.day, 12, 0, tzinfo=FUSO_BRT)
+    return dt.astimezone(FUSO_BRT)
+
+
 def parse_data(texto: str) -> datetime | None:
     if not texto:
         return None
     bruto = texto.strip()
     try:
-        iso = bruto.replace("Z", "+00:00")
-        dt = datetime.fromisoformat(iso)
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=FUSO_BRT)
-        return dt.astimezone(FUSO_BRT)
+        return _para_brt(datetime.fromisoformat(bruto.replace("Z", "+00:00")))
     except Exception:
         pass
     try:
-        dt = parsedate_to_datetime(bruto)
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=FUSO_BRT)
-        return dt.astimezone(FUSO_BRT)
+        return _para_brt(parsedate_to_datetime(bruto))
     except Exception:
         pass
     m = re.search(r"(\d{2})/(\d{2})/(\d{4})", bruto)
@@ -256,63 +259,13 @@ def coletar_rss(fonte: dict) -> tuple[list[dict], dict]:
                 "link": link,
                 "resumo": resumo,
                 "previa": "",
+                "tem_data": dt is not None,
                 "data_iso": dt.isoformat() if dt else "",
                 "data_ts": dt.timestamp() if dt else 0.0,
-                "data_legivel": dt.strftime("%d/%m/%Y") if dt else "Recente",
+                "data_legivel": dt.strftime("%d/%m/%Y") if dt else "Sem data na fonte",
             }
             itens.append(item)
 
-        status["ok"] = True
-        status["qtd"] = len(itens)
-    except Exception as exc:
-        status["erro"] = str(exc)[:120]
-    return itens, status
-
-
-def coletar_ibge_api(fonte: dict) -> tuple[list[dict], dict]:
-    """Coleta releases técnicos oficiais da API pública do IBGE (IPCA, PIB, PNAD, Indústria, Serviços, Finanças Públicas)."""
-    itens = []
-    status = {"id": fonte["id"], "nome": fonte["nome"], "ok": False, "qtd": 0, "erro": ""}
-    try:
-        dados = json.loads(baixar_url(fonte["url"], timeout=14, tentativas=2).decode("utf-8", "ignore"))
-        for reg in dados.get("items", []):
-            editoria = (reg.get("editorias") or "").lower()
-            titulo = limpar_html(reg.get("titulo") or "")
-            intro = resumir_texto(reg.get("introducao") or "", limite=380)
-            t_low = titulo.lower()
-            eh_economico = ("economica" in editoria) or any(
-                termo in t_low for termo in ("pnad", "desocup", "subutiliz", "renda", "emprego", "ipca", "inpc", "pib")
-            )
-            if not titulo or not eh_economico:
-                continue
-            link_raw = (reg.get("link") or "").strip()
-            if link_raw.startswith("http://"):
-                link_raw = "https://" + link_raw[len("http://") :]
-            link = normalizar_url(link_raw)
-            dt = parse_data(reg.get("data_publicacao") or "")
-            itens.append(
-                {
-                    "fonte_id": fonte["id"],
-                    "fonte_nome": fonte["nome"],
-                    "fonte_sigla": fonte["sigla"],
-                    "camada": fonte["camada"],
-                    "peso_fonte": fonte["peso_fonte"],
-                    "eixo_padrao": fonte["eixo_padrao"],
-                    "exigir_filtro_bacen": False,
-                    "max_na_edicao": fonte.get("max_na_edicao", 2),
-                    "formato_longo": True,
-                    "idioma": "pt",
-                    "titulo": titulo,
-                    "link": link,
-                    "resumo": intro,
-                    "previa": "",
-                    "data_iso": dt.isoformat() if dt else "",
-                    "data_ts": dt.timestamp() if dt else 0.0,
-                    "data_legivel": dt.strftime("%d/%m/%Y") if dt else "Recente",
-                }
-            )
-            if len(itens) >= fonte.get("max_itens", 6):
-                break
         status["ok"] = True
         status["qtd"] = len(itens)
     except Exception as exc:
@@ -353,9 +306,10 @@ def coletar_blog_ibre(fonte: dict) -> tuple[list[dict], dict]:
                     "link": url_completa,
                     "resumo": "Análise econômica publicada por pesquisadores do FGV IBRE (acesso aberto).",
                     "previa": "",
+                    "tem_data": False,
                     "data_iso": hoje.isoformat(),
                     "data_ts": hoje.timestamp() - len(itens) * 3600,
-                    "data_legivel": "Destaque FGV IBRE",
+                    "data_legivel": "Sem data na fonte",
                 }
             )
             if len(itens) >= fonte.get("max_itens", 6):
@@ -405,9 +359,10 @@ def coletar_ibge_api(fonte: dict) -> tuple[list[dict], dict]:
                     "link": link,
                     "resumo": intro,
                     "previa": "",
+                    "tem_data": dt is not None,
                     "data_iso": dt.isoformat() if dt else "",
                     "data_ts": dt.timestamp() if dt else 0.0,
-                    "data_legivel": dt.strftime("%d/%m/%Y") if dt else "Recente",
+                    "data_legivel": dt.strftime("%d/%m/%Y") if dt else "Sem data na fonte",
                 }
             )
             if len(itens) >= fonte.get("max_itens", 6):
@@ -457,11 +412,12 @@ def enriquecer_previa_aberta(item: dict) -> dict:
                 continue
             if p not in paragrafos:
                 paragrafos.append(p)
-            if len(paragrafos) >= 3:
+            if len(paragrafos) >= 8:
                 break
 
         if paragrafos:
-            item["previa"] = "\n\n".join(paragrafos)
+            item["previa"] = "\n\n".join(paragrafos[:3])
+            item["texto_apoio"] = " ".join(paragrafos)
             if (not item.get("resumo")) or item["resumo"].startswith("Análise econômica publicada"):
                 item["resumo"] = resumir_texto(paragrafos[0], limite=360)
         elif meta_desc and (not item.get("resumo") or item["resumo"].startswith("Análise econômica publicada")):
@@ -477,7 +433,7 @@ def carregar_historico() -> dict:
             return json.loads(HISTORICO_PATH.read_text(encoding="utf-8"))
         except Exception:
             pass
-    return {"edicoes": [], "principais_usadas": []}
+    return {"edicoes": [], "principais_usadas": [], "vistos_pela_primeira_vez": {}}
 
 
 def salvar_historico(hist: dict) -> None:
@@ -572,6 +528,30 @@ def selecionar_conteudo(
     return principal, analises_tecnicas, notas_diarias
 
 
+def _formatar_iso_curta(iso_curta: str) -> str:
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", (iso_curta or "").strip())
+    if m:
+        return f"{m.group(3)}/{m.group(2)}/{m.group(1)}"
+    return ""
+
+
+def dias_desde(it: dict, agora: datetime) -> int | None:
+    if not it.get("tem_data", True) or not it.get("data_ts"):
+        return None
+    data_item = datetime.fromtimestamp(it["data_ts"], FUSO_BRT).date()
+    return max(0, (agora.date() - data_item).days)
+
+
+def rotulo_data(it: dict, agora: datetime) -> str:
+    dias = dias_desde(it, agora)
+    if dias is None:
+        if it.get("visto_em"):
+            return f"Visto no blog em {it['visto_em']}"
+        return "Sem data na fonte"
+    quando = "hoje" if dias == 0 else "ontem" if dias == 1 else f"há {dias} dias"
+    return f"{it.get('data_legivel', '')} · {quando}"
+
+
 def formatar_data_extenso(dt: datetime) -> str:
     dia_sem = DIAS_SEMANA_PT[dt.weekday()].capitalize()
     mes = MESES_PT[dt.month]
@@ -603,6 +583,38 @@ def renderizar_html(
 
     eixos_presentes = sorted({it["eixo_bacen"] for it in analises})
 
+    falhas = total_fontes - fontes_ok
+    txt_fontes = f"{fontes_ok} de {total_fontes} responderam"
+    if falhas:
+        txt_fontes += ' (<a href="#status-fontes">ver quais falharam</a>)'
+
+    siglas_presentes: list[str] = []
+    for it in analises:
+        sigla = it["fonte_sigla"].replace(" [EN]", "")
+        if sigla not in siglas_presentes:
+            siglas_presentes.append(sigla)
+    nota_fontes = " &bull; ".join(e(s) for s in siglas_presentes) or "Fontes oficiais"
+
+    link_treino = '<a href="#discursiva">2. Treino de discursiva</a>' if principal else ""
+    html_sumario = f"""
+    <nav class="sumario" aria-label="Seções do boletim">
+      <a href="#leitura">1. Leitura do dia</a>
+      {link_treino}
+      <a href="#noticias">3. Notícias e documentos</a>
+      <a href="#vocabulario">4. Vocabulário</a>
+      <a href="#referencias">5. Referências</a>
+      <a href="#arquivo">Edições anteriores</a>
+    </nav>
+    <section class="como-usar" aria-label="Como usar este boletim">
+      <strong>Como usar hoje (cerca de 20 minutos):</strong>
+      <ol>
+        <li><a href="#leitura">Leia o texto principal</a> (10 a 12 min) e clique em “Marcar como lida”.</li>
+        <li><a href="#discursiva">Abra o treino de discursiva</a>, escreva seu esboço e só depois veja a resposta modelo.</li>
+        <li><a href="#noticias">Passe pelas notícias</a> e marque as que leu.</li>
+      </ol>
+    </section>
+    """
+
     # Bloco da Leitura Principal + Laboratório de Prova Discursiva
     if principal:
         if principal.get("previa"):
@@ -631,11 +643,11 @@ def renderizar_html(
         repertorio_js = json.dumps(ficha_repertorio.get("texto_copiar", ""), ensure_ascii=False)
 
         bloco_principal = f"""
-        <article class="hero-card" data-article-id="{e(principal['link'])}">
+        <article class="hero-card" id="leitura" data-article-id="{e(principal['link'])}">
           <div class="hero-kicker">
             <span class="badge-editorial">LEITURA PRINCIPAL DO DIA</span>
             <span class="badge-axis">{e(principal['eixo_bacen'])}</span>
-            <span class="hero-meta">{e(principal['fonte_nome'])} &bull; {e(principal['data_legivel'])}</span>
+            <span class="hero-meta">{e(principal['fonte_nome'])} &bull; {e(rotulo_data(principal, agora))}</span>
           </div>
           <h2 class="hero-title">
             <a href="{e(principal['link'])}" target="_blank" rel="noopener noreferrer">{e(principal['titulo'])}</a>
@@ -646,9 +658,7 @@ def renderizar_html(
           <div class="hero-footer">
             <div class="kw-list">{tags_html}</div>
             <div class="hero-actions">
-              <button class="btn-read" type="button" onclick="toggleLida(this, '{e(principal['link'])}')">
-                Marcar como lida
-              </button>
+              <button class="btn-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, '{e(principal['link'])}')">Marcar como lida</button>
               <a class="btn-primary" href="{e(principal['link'])}" target="_blank" rel="noopener noreferrer">
                 Ler texto integral na fonte oficial &rarr;
               </a>
@@ -667,7 +677,7 @@ def renderizar_html(
             </div>
             <div class="rep-grid">
               <div class="rep-item">
-                <span class="rep-label">1. Dado / Fato Atualizado</span>
+                <span class="rep-label">{e(ficha_repertorio.get('rotulo_dado', '1. Dado / Fato Atualizado'))}</span>
                 <p>{e(ficha_repertorio['dado'])}</p>
               </div>
               <div class="rep-item">
@@ -675,7 +685,7 @@ def renderizar_html(
                 <p>{e(ficha_repertorio['autoridade'])}</p>
               </div>
               <div class="rep-item">
-                <span class="rep-label">3. Exemplo Prático</span>
+                <span class="rep-label">3. Exemplo Prático (outro dado do mesmo tema)</span>
                 <p>{e(ficha_repertorio['exemplo'])}</p>
               </div>
               <div class="rep-item">
@@ -685,15 +695,21 @@ def renderizar_html(
             </div>
           </section>
 
-          <section class="discursiva-box">
+          <section class="discursiva-box" id="discursiva">
             <div class="disc-header">
               <div class="disc-badges">
-                <span class="disc-tag">LABORATÓRIO DE DISCURSIVA &bull; MÉTODO ESTRATÉGIA CONCURSOS + BANCA FGV (ÁREA 2)</span>
+                <span class="disc-tag">LABORATÓRIO DE DISCURSIVA &bull; BANCA FGV (ÁREA 2)</span>
                 <span class="format-pill">{e(formato_prova)}</span>
               </div>
               <h3>Enquadramento Técnico: {e(enquadramento['nome'])}</h3>
               <p class="disc-focus">{e(enquadramento['foco_banca'])}</p>
             </div>
+
+            <details class="lab-details" id="lab-details">
+              <summary class="lab-summary">
+                <span class="quando-fechado">Abrir o treino de discursiva de hoje (passos 1 a 6, cerca de 25 min)</span>
+                <span class="quando-aberto">Recolher o treino de discursiva</span>
+              </summary>
 
             <div class="disc-step-box">
               <span class="step-kicker">PASSO 1 &bull; COMO CONDUZIR ANTES DE ESCREVER (PROTOCOLO DE 4 A 5 MINUTOS)</span>
@@ -774,6 +790,10 @@ def renderizar_html(
                 <strong>Disciplina de folha definitiva:</strong> ao treinar no papel pautado (caneta preta transparente), meça o recuo de parágrafo de <strong>1,5 a 2,5 cm</strong> pela tampa da caneta, corrija erro eventual com <strong>1 traço simples</strong> (sem parênteses) e faça pausas de <strong>10 segundos nas linhas 15 e 25</strong> para manter a caligrafia legível até a linha 30.
               </p>
               <textarea id="rascunho-discursiva" rows="6" placeholder="Redija texto dissertativo contínuo: sem pular linhas, sem escrever a)/b)/1., abrindo cada parágrafo com conectivo + tópico frasal direto e iniciando o último parágrafo com conectivo conclusivo ('Por fim, ...')..."></textarea>
+              <p class="aviso-local">
+                Seu rascunho, o checklist e as marcações de leitura ficam guardados só neste navegador, neste aparelho.
+                Em outro celular ou computador eles não aparecem. O rascunho vale para a edição deste dia.
+              </p>
 
               <details class="solucao-box">
                 <summary>PASSO 5 &bull; Ver Proposta de Solução Modelo (abra somente após redigir seu texto para comparar cláusula por cláusula)</summary>
@@ -809,27 +829,36 @@ def renderizar_html(
                 </div>
               </div>
             </div>
+            </details>
           </section>
         </article>
         <script>const FICHA_REPERTORIO_TEXTO = {repertorio_js};</script>
         """
     else:
         bloco_principal = """
-        <article class="hero-card">
+        <article class="hero-card" id="leitura">
           <h2 class="hero-title">Não foi possível coletar publicações neste momento</h2>
           <p>Verifique sua conexão com a internet e execute novamente o atalho <strong>Abrir_Boletim_de_Hoje.bat</strong>.</p>
         </article>
         """
 
-    # Cards de Análises Técnicas
+    # Cards de Análises Técnicas (ordenados do mais recente ao mais antigo; sem data no fim)
+    analises_exib = sorted(
+        analises,
+        key=lambda it: (1 if it.get("tem_data", True) else 0, it.get("data_ts", 0.0)),
+        reverse=True,
+    )
     cards_analises = []
-    for it in analises:
+    for it in analises_exib:
         resumo_exib = it.get("resumo") or "Publicação técnica aberta disponível na fonte oficial."
+        dias_it = dias_desde(it, agora)
+        selo_novo = '<span class="badge-novo">Novo</span>' if (dias_it is not None and dias_it <= 1) else ""
         cards_analises.append(
             f"""
             <article class="analysis-card" data-eixo="{e(it['eixo_bacen'])}" data-article-id="{e(it['link'])}">
               <div class="card-top">
                 <span class="source-pill">{e(it['fonte_sigla'])}</span>
+                {selo_novo}
                 <span class="axis-label">{e(it['eixo_bacen'])}</span>
               </div>
               <h3 class="card-title">
@@ -837,9 +866,9 @@ def renderizar_html(
               </h3>
               <p class="card-summary">{e(resumo_exib)}</p>
               <div class="card-footer">
-                <span class="card-date">{e(it['data_legivel'])}</span>
+                <span class="card-date">{e(rotulo_data(it, agora))}</span>
                 <div class="card-links">
-                  <button class="btn-mini-read" type="button" onclick="toggleLida(this, '{e(it['link'])}')">Lida</button>
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, '{e(it['link'])}')">Marcar como lida</button>
                   <a class="read-link" href="{e(it['link'])}" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
                 </div>
               </div>
@@ -866,7 +895,7 @@ def renderizar_html(
                 <li class="pulse-item">
                   <div class="pulse-meta">
                     <span class="pulse-source">{e(it['fonte_sigla'])}</span>
-                    <span>{e(it['data_legivel'])}</span>
+                    <span>{e(rotulo_data(it, agora))}</span>
                   </div>
                   <a class="pulse-title" href="{e(it['link'])}" target="_blank" rel="noopener noreferrer">{e(it['titulo'])}</a>
                   <p class="pulse-desc">{e(resumir_texto(it.get('resumo', ''), 165))}</p>
@@ -1039,17 +1068,57 @@ def renderizar_html(
       flex-wrap: wrap;
       gap: 8px;
     }}
+    html {{ scroll-behavior: smooth; }}
+    #leitura, #discursiva, #noticias, #vocabulario, #referencias, #arquivo, #status-fontes {{
+      scroll-margin-top: 64px;
+    }}
     .stats-strip {{
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
       padding: 10px 0;
       border-bottom: 2px solid var(--rule);
-      margin-bottom: 24px;
+      margin-bottom: 12px;
       font-size: 13px;
       color: var(--ink-soft);
     }}
     .stats-strip strong {{ color: var(--ink); }}
+    .stats-strip a {{ color: var(--accent); }}
+    .sumario {{
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      background: var(--bg);
+      border-bottom: 1px solid var(--rule);
+      padding: 8px 0;
+      margin-bottom: 14px;
+    }}
+    .sumario a {{
+      flex: 0 0 auto;
+      padding: 6px 12px;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      text-decoration: none;
+    }}
+    .sumario a:hover, .sumario a:focus-visible {{ border-color: var(--accent); color: var(--accent); }}
+    .como-usar {{
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }}
+    .como-usar ol {{ margin: 6px 0 0; padding-left: 20px; }}
+    .como-usar a {{ color: var(--accent); font-weight: 600; }}
 
     /* Hero + Laboratório de Discursiva */
     .hero-card {{
@@ -1411,6 +1480,24 @@ def renderizar_html(
       padding: 7px 10px;
       margin: 0 0 8px;
     }}
+    .lab-summary {{
+      cursor: pointer;
+      list-style: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--accent);
+      font-weight: 700;
+    }}
+    .lab-summary::-webkit-details-marker {{ display: none; }}
+    .lab-summary::before {{ content: "▸ "; }}
+    .lab-details[open] > .lab-summary::before {{ content: "▾ "; }}
+    .lab-details[open] > .lab-summary {{ margin-bottom: 16px; }}
+    .lab-details[open] .quando-fechado {{ display: none; }}
+    .lab-details:not([open]) .quando-aberto {{ display: none; }}
+    .aviso-local {{ font-size: 12.5px; color: var(--ink-soft); margin: 6px 0 12px; }}
     .solucao-box {{
       margin-top: 12px;
       border: 1px solid var(--rule-strong);
@@ -1633,10 +1720,23 @@ def renderizar_html(
       white-space: nowrap;
     }}
     body.dark .source-pill {{ color: #11151B; }}
+    .badge-novo {{
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid var(--ok);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 1px 6px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }}
     .axis-label {{
       color: var(--burgundy);
       font-weight: 600;
       text-align: right;
+      margin-left: auto;
     }}
     .card-title {{
       font-family: var(--serif);
@@ -1804,7 +1904,7 @@ def renderizar_html(
     .st-err {{ border-color: #b54747; color: #b54747; }}
 
     @media print {{
-      .masthead-controls, .filter-bar, .btn-read, .btn-mini-read, .disc-scratch {{ display: none !important; }}
+      .masthead-controls, .sumario, .como-usar, .filter-bar, .btn-read, .btn-mini-read, .disc-scratch {{ display: none !important; }}
       body {{ background: #fff; color: #000; }}
     }}
   </style>
@@ -1828,19 +1928,20 @@ def renderizar_html(
     </header>
 
     <div class="stats-strip">
-      <span>Fontes abertas: <strong>{fontes_ok}/{total_fontes}</strong></span>
-      <span>Textos técnicos selecionados: <strong>{total_textos}</strong></span>
-      <span>Rotina sugerida: <strong>12 min leitura + 5 min esboço discursivo</strong></span>
-      <span>Lidas neste navegador: <strong id="contador-lidas">0</strong></span>
+      <span title="Quantos sites oficiais o boletim conseguiu ler na atualização de hoje">Fontes consultadas hoje: <strong>{txt_fontes}</strong></span>
+      <span>Textos nesta edição: <strong>{total_textos}</strong></span>
+      <span>Lidas nesta edição: <strong id="contador-lidas">0</strong></span>
     </div>
+
+    {html_sumario}
 
     {bloco_principal}
 
     <div class="main-grid">
-      <section>
+      <section id="noticias">
         <div class="section-header">
           <h2>Análises Técnicas &amp; Documentos Oficiais</h2>
-          <span class="section-note">BCB &bull; FGV IBRE &bull; IBGE &bull; IPEA &bull; IFI &bull; BIS &amp; Fed</span>
+          <span class="section-note">{nota_fontes}</span>
         </div>
         <div class="filter-bar">
           {html_filtros}
@@ -1861,7 +1962,7 @@ def renderizar_html(
       </aside>
     </div>
 
-    <section class="block-section">
+    <section class="block-section" id="vocabulario">
       <div class="section-header">
         <h2>Vocabulário de Rigor Técnico &amp; Frases para Discursiva</h2>
         <span class="section-note">Conceitos presentes nos textos desta edição</span>
@@ -1871,7 +1972,7 @@ def renderizar_html(
       </div>
     </section>
 
-    <section class="block-section">
+    <section class="block-section" id="referencias">
       <div class="section-header">
         <h2>Research Aberto de Bancos &amp; Publicações de Referência</h2>
         <span class="section-note">Acesso direto gratuito</span>
@@ -1881,7 +1982,7 @@ def renderizar_html(
       </div>
     </section>
 
-    <section class="block-section">
+    <section class="block-section" id="arquivo">
       <div class="section-header">
         <h2>Arquivo de Edições</h2>
         <span class="section-note">Últimas edições geradas</span>
@@ -1891,7 +1992,7 @@ def renderizar_html(
       </div>
     </section>
 
-    <footer class="edition-footer">
+    <footer class="edition-footer" id="status-fontes">
       <div><strong>Transparência da coleta:</strong> todos os itens provêm exclusivamente de feeds RSS/Atom oficiais e páginas abertas ao público, sem contornar paywalls.</div>
       <div class="status-list">{html_status}</div>
     </footer>
@@ -1953,18 +2054,24 @@ def renderizar_html(
     }}
     function atualizarEstadoLidas() {{
       const lidas = new Set(carregarLidas());
-      document.getElementById("contador-lidas").textContent = lidas.size;
+      const idsPagina = new Set(
+        [...document.querySelectorAll("[data-article-id]")].map(el => el.getAttribute("data-article-id"))
+      );
+      const lidasNaPagina = [...lidas].filter(id => idsPagina.has(id)).length;
+      document.getElementById("contador-lidas").textContent = lidasNaPagina + " de " + idsPagina.size;
       document.querySelectorAll("[data-article-id]").forEach(el => {{
         const id = el.getAttribute("data-article-id");
         const marcada = lidas.has(id);
         el.classList.toggle("is-read", marcada);
-        const btn = el.querySelector(".btn-read, .btn-mini-read");
+        const btn = el.querySelector(".btn-marcar-lida");
         if (btn) {{
           btn.classList.toggle("done", marcada);
+          btn.setAttribute("aria-pressed", marcada ? "true" : "false");
+          btn.title = marcada ? "Clique para desmarcar" : "";
           if (btn.classList.contains("btn-read")) {{
-            btn.textContent = marcada ? "✓ Marcada como lida" : "Marcar como lida";
+            btn.textContent = marcada ? "✓ Lida (clique para desmarcar)" : "Marcar como lida";
           }} else {{
-            btn.textContent = marcada ? "✓ Lida" : "Lida";
+            btn.textContent = marcada ? "✓ Lida" : "Marcar como lida";
           }}
         }}
       }});
@@ -1989,6 +2096,24 @@ def renderizar_html(
     }}
     if (localStorage.getItem(STORAGE_TEMA) === "dark") {{
       document.body.classList.add("dark");
+    }}
+
+    const STORAGE_LAB = "boletim_bacen_lab_aberto_v1";
+    const lab = document.getElementById("lab-details");
+    if (lab) {{
+      if (localStorage.getItem(STORAGE_LAB) === "1") lab.open = true;
+      lab.addEventListener("toggle", () => {{
+        localStorage.setItem(STORAGE_LAB, lab.open ? "1" : "0");
+      }});
+      const abrirLabPelaAncora = () => {{
+        if (location.hash === "#discursiva") lab.open = true;
+      }};
+      window.addEventListener("hashchange", abrirLabPelaAncora);
+      document.querySelectorAll('a[href="#discursiva"]').forEach(a => {{
+        a.addEventListener("click", () => {{ lab.open = true; }});
+      }});
+      abrirLabPelaAncora();
+      window.addEventListener("beforeprint", () => {{ lab.open = true; }});
     }}
 
     const areaRascunho = document.getElementById("rascunho-discursiva");
@@ -2069,6 +2194,26 @@ def main() -> int:
             status_fontes.append(st)
 
     status_fontes.sort(key=lambda s: s["nome"])
+
+    vistos_primeira = historico.get("vistos_pela_primeira_vez")
+    if not isinstance(vistos_primeira, dict):
+        vistos_primeira = {}
+    for reg_ant in historico.get("principais_usadas", []) + historico.get("edicoes", []):
+        lk = reg_ant.get("link") or reg_ant.get("principal_link") or ""
+        dt_reg = reg_ant.get("data") or ""
+        if lk and dt_reg and lk not in vistos_primeira:
+            vistos_primeira[lk] = dt_reg
+    for it in todos_itens:
+        if not it.get("tem_data", True) and it.get("link"):
+            lk = it["link"]
+            if lk not in vistos_primeira:
+                vistos_primeira[lk] = hoje_str
+            it["visto_em"] = _formatar_iso_curta(vistos_primeira[lk])
+    if len(vistos_primeira) > 400:
+        chaves_recentes = list(vistos_primeira.keys())[-400:]
+        vistos_primeira = {k: vistos_primeira[k] for k in chaves_recentes}
+    historico["vistos_pela_primeira_vez"] = vistos_primeira
+
     principal, analises, notas_diarias = selecionar_conteudo(todos_itens, historico, hoje_str)
 
     alvos_previa = []
@@ -2085,7 +2230,9 @@ def main() -> int:
             list(pool.map(enriquecer_previa_aberta, alvos_previa))
 
     enquadramento = gerar_enquadramento_discursivo(principal)
-    ficha_repertorio = construir_ficha_repertorio(principal, enquadramento)
+    ficha_repertorio = construir_ficha_repertorio(
+        principal, enquadramento, itens_apoio=analises + notas_diarias
+    )
     itens_edicao = ([principal] if principal else []) + analises + notas_diarias
     glossario = extrair_glossario_da_edicao(itens_edicao, limite=6)
 
