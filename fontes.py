@@ -1,10 +1,10 @@
 """
 Catálogo de fontes 100% abertas (sem paywall) com linguagem técnica
-calibrada para Auditor do Banco Central — Área de Economia e Finanças.
+calibrada para Auditor do Banco Central — Área de Economia e Finanças (Banca FGV).
 """
 
 FONTES_RSS = [
-    # --- CAMADA 1: NÚCLEO TÉCNICO, REGULATÓRIO E INSTITUCIONAL ---
+    # --- GRUPO 1: CANAIS E PUBLICAÇÕES OFICIAIS DO BANCO CENTRAL (PRIORIDADE MÁXIMA FGV) ---
     {
         "id": "bcb_notas",
         "nome": "Banco Central — Notas à Imprensa",
@@ -15,8 +15,9 @@ FONTES_RSS = [
         "eixo_padrao": "Regulação Prudencial, SFN e Cosif",
         "exigir_filtro_bacen": False,
         "max_itens": 6,
-        "max_na_edicao": 3,
+        "max_na_edicao": 2,
         "formato_longo": False,
+        "idioma": "pt",
     },
     {
         "id": "bcb_noticias",
@@ -30,6 +31,7 @@ FONTES_RSS = [
         "max_itens": 6,
         "max_na_edicao": 2,
         "formato_longo": False,
+        "idioma": "pt",
     },
     {
         "id": "bcb_comunicados_copom",
@@ -43,6 +45,7 @@ FONTES_RSS = [
         "max_itens": 1,
         "max_na_edicao": 1,
         "formato_longo": True,
+        "idioma": "pt",
     },
     {
         "id": "bcb_atas_copom",
@@ -50,12 +53,13 @@ FONTES_RSS = [
         "sigla": "COPOM",
         "url": "https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/atascopom",
         "camada": 1,
-        "peso_fonte": 33,
+        "peso_fonte": 34,
         "eixo_padrao": "Macroeconomia e Política Monetária",
         "exigir_filtro_bacen": False,
         "max_itens": 1,
         "max_na_edicao": 1,
         "formato_longo": True,
+        "idioma": "pt",
     },
     {
         "id": "bcb_atas_comef",
@@ -69,6 +73,7 @@ FONTES_RSS = [
         "max_itens": 1,
         "max_na_edicao": 1,
         "formato_longo": True,
+        "idioma": "pt",
     },
     {
         "id": "bcb_ref",
@@ -76,12 +81,13 @@ FONTES_RSS = [
         "sigla": "REF / BCB",
         "url": "https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/ref",
         "camada": 1,
-        "peso_fonte": 31,
+        "peso_fonte": 32,
         "eixo_padrao": "Regulação Prudencial, SFN e Cosif",
         "exigir_filtro_bacen": False,
         "max_itens": 1,
         "max_na_edicao": 1,
         "formato_longo": True,
+        "idioma": "pt",
     },
     {
         "id": "bcb_rpm",
@@ -89,12 +95,13 @@ FONTES_RSS = [
         "sigla": "RPM / BCB",
         "url": "https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/ri",
         "camada": 1,
-        "peso_fonte": 31,
+        "peso_fonte": 32,
         "eixo_padrao": "Macroeconomia e Política Monetária",
         "exigir_filtro_bacen": False,
         "max_itens": 1,
         "max_na_edicao": 1,
         "formato_longo": True,
+        "idioma": "pt",
     },
     {
         "id": "bcb_notas_tecnicas",
@@ -108,6 +115,7 @@ FONTES_RSS = [
         "max_itens": 2,
         "max_na_edicao": 1,
         "formato_longo": True,
+        "idioma": "pt",
     },
     {
         "id": "bcb_focus",
@@ -121,6 +129,22 @@ FONTES_RSS = [
         "max_itens": 1,
         "max_na_edicao": 1,
         "formato_longo": False,
+        "idioma": "pt",
+    },
+    # --- GRUPO 2 & 4: FGV IBRE, IPEA, IFI E MULTILATERAIS (BIS & FEDERAL RESERVE) ---
+    {
+        "id": "fgv_obs_fiscal",
+        "nome": "FGV IBRE — Observatório de Política Fiscal",
+        "sigla": "FGV IBRE",
+        "url": "https://observatorio-politica-fiscal.ibre.fgv.br/rss/posts/posts-rss.xml",
+        "camada": 1,
+        "peso_fonte": 33,
+        "eixo_padrao": "Finanças Públicas e Dinâmica da Dívida",
+        "exigir_filtro_bacen": False,
+        "max_itens": 8,
+        "max_na_edicao": 2,
+        "formato_longo": True,
+        "idioma": "pt",
     },
     {
         "id": "ipea_conjuntura",
@@ -132,21 +156,9 @@ FONTES_RSS = [
         "eixo_padrao": "Macroeconomia e Política Monetária",
         "exigir_filtro_bacen": False,
         "max_itens": 8,
-        "max_na_edicao": 3,
+        "max_na_edicao": 2,
         "formato_longo": True,
-    },
-    {
-        "id": "fgv_obs_fiscal",
-        "nome": "FGV IBRE — Observatório de Política Fiscal",
-        "sigla": "FGV IBRE",
-        "url": "https://observatorio-politica-fiscal.ibre.fgv.br/rss/posts/posts-rss.xml",
-        "camada": 1,
-        "peso_fonte": 32,
-        "eixo_padrao": "Finanças Públicas e Dinâmica da Dívida",
-        "exigir_filtro_bacen": False,
-        "max_itens": 8,
-        "max_na_edicao": 3,
-        "formato_longo": True,
+        "idioma": "pt",
     },
     {
         "id": "ifi_senado",
@@ -160,6 +172,49 @@ FONTES_RSS = [
         "max_itens": 3,
         "max_na_edicao": 1,
         "formato_longo": True,
+        "idioma": "pt",
+    },
+    {
+        "id": "bis_press",
+        "nome": "BIS — Bank for International Settlements / Basileia [EN]",
+        "sigla": "BIS [EN]",
+        "url": "https://www.bis.org/doclist/all_pressrels.rss",
+        "camada": 1,
+        "peso_fonte": 29,
+        "eixo_padrao": "Regulação Prudencial, SFN e Cosif",
+        "exigir_filtro_bacen": False,
+        "max_itens": 4,
+        "max_na_edicao": 1,
+        "formato_longo": False,
+        "idioma": "en",
+    },
+    {
+        "id": "fed_monetary",
+        "nome": "Federal Reserve — Política Monetária / FOMC [EN]",
+        "sigla": "FED [EN]",
+        "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+        "camada": 1,
+        "peso_fonte": 27,
+        "eixo_padrao": "Economia Internacional, Câmbio e Geopolítica",
+        "exigir_filtro_bacen": False,
+        "max_itens": 3,
+        "max_na_edicao": 1,
+        "formato_longo": False,
+        "idioma": "en",
+    },
+    {
+        "id": "fed_speeches",
+        "nome": "Federal Reserve — Discursos & Supervisão Bancária [EN]",
+        "sigla": "FED [EN]",
+        "url": "https://www.federalreserve.gov/feeds/speeches.xml",
+        "camada": 1,
+        "peso_fonte": 25,
+        "eixo_padrao": "Economia Internacional, Câmbio e Geopolítica",
+        "exigir_filtro_bacen": False,
+        "max_itens": 3,
+        "max_na_edicao": 1,
+        "formato_longo": False,
+        "idioma": "en",
     },
     # --- CAMADA 2: PULSO DIÁRIO DE CONJUNTURA (FILTRADO PARA MACRO / FINANÇAS / SFN) ---
     {
@@ -172,6 +227,7 @@ FONTES_RSS = [
         "eixo_padrao": "Macroeconomia e Política Monetária",
         "exigir_filtro_bacen": True,
         "max_itens": 10,
+        "idioma": "pt",
     },
     {
         "id": "poder360",
@@ -183,25 +239,78 @@ FONTES_RSS = [
         "eixo_padrao": "Finanças Públicas e Dinâmica da Dívida",
         "exigir_filtro_bacen": True,
         "max_itens": 10,
+        "idioma": "pt",
     },
 ]
 
-# Página pública aberta do Blog do IBRE (FGV), onde economistas publicam ensaios técnicos.
+# Página pública aberta do Blog do IBRE (FGV) — fonte direta da banca FGV
 FONTE_BLOG_IBRE = {
     "id": "fgv_blog_ibre",
     "nome": "FGV IBRE — Blog do IBRE",
     "sigla": "FGV IBRE",
     "url": "https://blogdoibre.fgv.br/",
     "camada": 1,
-    "peso_fonte": 33,
+    "peso_fonte": 34,
     "eixo_padrao": "Macroeconomia e Política Monetária",
     "max_itens": 6,
     "max_na_edicao": 3,
     "formato_longo": True,
+    "idioma": "pt",
 }
 
-# Portais gratuitos complementares de pesquisa macroeconômica e regulação financeira
+# API Oficial de Releases Técnicos do IBGE (IPCA, PIB, PNAD Contínua, Indústria, Serviços, Finanças Públicas)
+FONTE_IBGE_API = {
+    "id": "ibge_releases",
+    "nome": "IBGE — Releases Oficiais (IPCA, PIB, PNAD e Atividade)",
+    "sigla": "IBGE",
+    "url": "https://servicodados.ibge.gov.br/api/v3/noticias/?tipo=release&qtd=10",
+    "camada": 1,
+    "peso_fonte": 38,
+    "eixo_padrao": "Macroeconomia e Política Monetária",
+    "max_itens": 6,
+    "max_na_edicao": 2,
+    "formato_longo": True,
+    "idioma": "pt",
+}
+
+# Portais gratuitos complementares sem RSS diário (acesso direto pelo navegador)
 LINKS_REFERENCIA_ABERTA = [
+    {
+        "nome": "FGV IBRE — Boletim Macro",
+        "descricao": "Publicação mensal do IBRE sobre política monetária, fiscal, atividade, crédito e Fed (leitura-chave para a banca FGV).",
+        "url": "https://portalibre.fgv.br/boletim-macro",
+        "tag": "Banca FGV",
+    },
+    {
+        "nome": "FGV IBRE — Revista Conjuntura Econômica",
+        "descricao": "Carta do IBRE e ensaios analíticos muito usados pela FGV em interpretação e discursivas.",
+        "url": "https://portalibre.fgv.br/conjuntura-economica",
+        "tag": "Banca FGV",
+    },
+    {
+        "nome": "Banco Central — Busca Oficial de Normativos (CMN e BCB)",
+        "descricao": "Consulta direta às Resoluções recentes do CMN e do BCB sobre câmbio, PLD/FTP, Cosif, Pix, Drex e ativos virtuais.",
+        "url": "https://www.bcb.gov.br/estabilidadefinanceira/buscanormas",
+        "tag": "Normativos BCB",
+    },
+    {
+        "nome": "Banco Central — Relatório de Economia Bancária (REB)",
+        "descricao": "Estudos do BCB sobre spread bancário, concentração, competição, crédito, inadimplência e rentabilidade no SFN.",
+        "url": "https://www.bcb.gov.br/publicacoes/relatorioeconomiabancaria",
+        "tag": "Oficial BCB",
+    },
+    {
+        "nome": "Banco Central — Relatório de Política Monetária (RPM)",
+        "descricao": "Antigo Relatório de Inflação: cenários do Copom, hiato do produto e balanço de riscos sob a meta contínua.",
+        "url": "https://www.bcb.gov.br/publicacoes/ri",
+        "tag": "Oficial BCB",
+    },
+    {
+        "nome": "Banco Central — Relatório de Estabilidade Financeira (REF)",
+        "descricao": "Diagnóstico semestral sobre solvência, Basileia III, testes de estresse, liquidez e risco sistêmico.",
+        "url": "https://www.bcb.gov.br/publicacoes/ref",
+        "tag": "Oficial BCB",
+    },
     {
         "nome": "Bradesco DEPEC — Economia em Dia",
         "descricao": "Relatórios diários e projeções macroeconômicas gratuitos do time de economistas do Bradesco.",
@@ -210,32 +319,8 @@ LINKS_REFERENCIA_ABERTA = [
     },
     {
         "nome": "Itaú BBA — Análises Econômicas",
-        "descricao": "Revisões de cenário, projeções de Selic/IPCA/PIB e notas macro abertas ao público.",
+        "descricao": "Revisões mensais de cenário, projeções de Selic/IPCA/PIB/Câmbio e notas técnicas abertas.",
         "url": "https://www.itau.com.br/itaubba-pt/analises-economicas",
         "tag": "Research Bancário",
-    },
-    {
-        "nome": "Banco Central — Relatório de Política Monetária",
-        "descricao": "Publicação trimestral oficial do BC com cenários, modelos e balanço de riscos da inflação.",
-        "url": "https://www.bcb.gov.br/publicacoes/ri",
-        "tag": "Oficial BCB",
-    },
-    {
-        "nome": "Banco Central — Relatório de Estabilidade Financeira",
-        "descricao": "Diagnóstico semestral sobre solvência bancária, Basileia, crédito, liquidez e risco sistêmico no SFN.",
-        "url": "https://www.bcb.gov.br/publicacoes/ref",
-        "tag": "Oficial BCB",
-    },
-    {
-        "nome": "Banco Central — Trabalhos para Discussão",
-        "descricao": "Artigos acadêmicos e empíricos de pesquisadores do BCB sobre política monetária, finanças e bancos.",
-        "url": "https://www.bcb.gov.br/publicacoes/trabalhosdiscussao",
-        "tag": "Pesquisa BCB",
-    },
-    {
-        "nome": "IFI — Relatório de Acompanhamento Fiscal (RAF)",
-        "descricao": "Acompanhamento mensal independente das contas públicas, metas fiscais e trajetória da dívida.",
-        "url": "https://www12.senado.leg.br/ifi/relatorio-de-acompanhamento-fiscal",
-        "tag": "Fiscal / Senado",
     },
 ]

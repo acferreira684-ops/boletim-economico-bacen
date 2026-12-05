@@ -32,7 +32,7 @@ from analisador_bacen import (
     extrair_glossario_da_edicao,
     gerar_enquadramento_discursivo,
 )
-from fontes import FONTE_BLOG_IBRE, FONTES_RSS, LINKS_REFERENCIA_ABERTA
+from fontes import FONTE_BLOG_IBRE, FONTE_IBGE_API, FONTES_RSS, LINKS_REFERENCIA_ABERTA
 
 BASE_DIR = Path(__file__).resolve().parent
 EDICOES_DIR = BASE_DIR / "edicoes"
@@ -161,13 +161,15 @@ def _texto_filho(elem: ET.Element, nomes: list[str]) -> str:
 
 
 def _link_item(elem: ET.Element, url_base: str) -> str:
-    link_el = elem.find("link")
-    if link_el is not None:
-        href = link_el.attrib.get("href")
-        if href:
-            return normalizar_url(urllib.parse.urljoin(url_base, href.strip()))
-        if link_el.text and link_el.text.strip():
-            return normalizar_url(urllib.parse.urljoin(url_base, link_el.text.strip()))
+    rss1_ns = "{http://purl.org/rss/1.0/}"
+    for tag_link in ("link", f"{rss1_ns}link"):
+        link_el = elem.find(tag_link)
+        if link_el is not None:
+            href = link_el.attrib.get("href")
+            if href:
+                return normalizar_url(urllib.parse.urljoin(url_base, href.strip()))
+            if link_el.text and link_el.text.strip():
+                return normalizar_url(urllib.parse.urljoin(url_base, link_el.text.strip()))
     atom_ns = "{http://www.w3.org/2005/Atom}"
     for l_el in elem.findall(f"{atom_ns}link"):
         rel = l_el.attrib.get("rel", "alternate")
@@ -205,15 +207,18 @@ def coletar_rss(fonte: dict) -> tuple[list[dict], dict]:
         bruto = bruto.lstrip(b"\xef\xbb\xbf \t\r\n")
         root = ET.fromstring(bruto)
         atom_ns = "{http://www.w3.org/2005/Atom}"
+        rss1_ns = "{http://purl.org/rss/1.0/}"
         content_ns = "{http://purl.org/rss/1.0/modules/content/}"
         dc_ns = "{http://purl.org/dc/elements/1.1/}"
 
         entradas = root.findall(".//item")
         if not entradas:
             entradas = root.findall(f".//{atom_ns}entry")
+        if not entradas:
+            entradas = root.findall(f".//{rss1_ns}item")
 
         for ent in entradas[: fonte.get("max_itens", 8)]:
-            titulo_raw = _texto_filho(ent, ["title", f"{atom_ns}title"])
+            titulo_raw = _texto_filho(ent, ["title", f"{atom_ns}title", f"{rss1_ns}title", f"{dc_ns}title"])
             if not titulo_raw:
                 continue
             link = _link_item(ent, fonte["url"])
@@ -221,6 +226,7 @@ def coletar_rss(fonte: dict) -> tuple[list[dict], dict]:
                 ent,
                 [
                     "description",
+                    f"{rss1_ns}description",
                     f"{atom_ns}summary",
                     f"{atom_ns}content",
                     f"{content_ns}encoded",
@@ -244,6 +250,7 @@ def coletar_rss(fonte: dict) -> tuple[list[dict], dict]:
                 "exigir_filtro_bacen": fonte.get("exigir_filtro_bacen", False),
                 "max_na_edicao": fonte.get("max_na_edicao", 3),
                 "formato_longo": fonte.get("formato_longo", False),
+                "idioma": fonte.get("idioma", "pt"),
                 "titulo": titulo,
                 "link": link,
                 "resumo": resumo,
@@ -254,6 +261,57 @@ def coletar_rss(fonte: dict) -> tuple[list[dict], dict]:
             }
             itens.append(item)
 
+        status["ok"] = True
+        status["qtd"] = len(itens)
+    except Exception as exc:
+        status["erro"] = str(exc)[:120]
+    return itens, status
+
+
+def coletar_ibge_api(fonte: dict) -> tuple[list[dict], dict]:
+    """Coleta releases técnicos oficiais da API pública do IBGE (IPCA, PIB, PNAD, Indústria, Serviços, Finanças Públicas)."""
+    itens = []
+    status = {"id": fonte["id"], "nome": fonte["nome"], "ok": False, "qtd": 0, "erro": ""}
+    try:
+        dados = json.loads(baixar_url(fonte["url"], timeout=14, tentativas=2).decode("utf-8", "ignore"))
+        for reg in dados.get("items", []):
+            editoria = (reg.get("editorias") or "").lower()
+            titulo = limpar_html(reg.get("titulo") or "")
+            intro = resumir_texto(reg.get("introducao") or "", limite=380)
+            t_low = titulo.lower()
+            eh_economico = ("economica" in editoria) or any(
+                termo in t_low for termo in ("pnad", "desocup", "subutiliz", "renda", "emprego", "ipca", "inpc", "pib")
+            )
+            if not titulo or not eh_economico:
+                continue
+            link_raw = (reg.get("link") or "").strip()
+            if link_raw.startswith("http://"):
+                link_raw = "https://" + link_raw[len("http://") :]
+            link = normalizar_url(link_raw)
+            dt = parse_data(reg.get("data_publicacao") or "")
+            itens.append(
+                {
+                    "fonte_id": fonte["id"],
+                    "fonte_nome": fonte["nome"],
+                    "fonte_sigla": fonte["sigla"],
+                    "camada": fonte["camada"],
+                    "peso_fonte": fonte["peso_fonte"],
+                    "eixo_padrao": fonte["eixo_padrao"],
+                    "exigir_filtro_bacen": False,
+                    "max_na_edicao": fonte.get("max_na_edicao", 2),
+                    "formato_longo": True,
+                    "idioma": "pt",
+                    "titulo": titulo,
+                    "link": link,
+                    "resumo": intro,
+                    "previa": "",
+                    "data_iso": dt.isoformat() if dt else "",
+                    "data_ts": dt.timestamp() if dt else 0.0,
+                    "data_legivel": dt.strftime("%d/%m/%Y") if dt else "Recente",
+                }
+            )
+            if len(itens) >= fonte.get("max_itens", 6):
+                break
         status["ok"] = True
         status["qtd"] = len(itens)
     except Exception as exc:
@@ -289,6 +347,7 @@ def coletar_blog_ibre(fonte: dict) -> tuple[list[dict], dict]:
                     "exigir_filtro_bacen": False,
                     "max_na_edicao": fonte.get("max_na_edicao", 3),
                     "formato_longo": fonte.get("formato_longo", True),
+                    "idioma": fonte.get("idioma", "pt"),
                     "titulo": titulo,
                     "link": url_completa,
                     "resumo": "Análise econômica publicada por pesquisadores do FGV IBRE (acesso aberto).",
@@ -301,6 +360,57 @@ def coletar_blog_ibre(fonte: dict) -> tuple[list[dict], dict]:
             if len(itens) >= fonte.get("max_itens", 6):
                 break
 
+        status["ok"] = True
+        status["qtd"] = len(itens)
+    except Exception as exc:
+        status["erro"] = str(exc)[:120]
+    return itens, status
+
+
+def coletar_ibge_api(fonte: dict) -> tuple[list[dict], dict]:
+    """Coleta releases técnicos oficiais da API pública do IBGE (IPCA, PIB, PNAD, Indústria, Serviços, Finanças Públicas)."""
+    itens = []
+    status = {"id": fonte["id"], "nome": fonte["nome"], "ok": False, "qtd": 0, "erro": ""}
+    try:
+        dados = json.loads(baixar_url(fonte["url"], timeout=14, tentativas=2).decode("utf-8", "ignore"))
+        for reg in dados.get("items", []):
+            editoria = (reg.get("editorias") or "").lower()
+            titulo = limpar_html(reg.get("titulo") or "")
+            intro = resumir_texto(reg.get("introducao") or "", limite=380)
+            t_low = titulo.lower()
+            eh_economico = ("economica" in editoria) or any(
+                termo in t_low for termo in ("pnad", "desocup", "subutiliz", "renda", "emprego", "ipca", "inpc", "pib")
+            )
+            if not titulo or not eh_economico:
+                continue
+            link_raw = (reg.get("link") or "").strip()
+            if link_raw.startswith("http://"):
+                link_raw = "https://" + link_raw[len("http://") :]
+            link = normalizar_url(link_raw)
+            dt = parse_data(reg.get("data_publicacao") or "")
+            itens.append(
+                {
+                    "fonte_id": fonte["id"],
+                    "fonte_nome": fonte["nome"],
+                    "fonte_sigla": fonte["sigla"],
+                    "camada": fonte["camada"],
+                    "peso_fonte": fonte["peso_fonte"],
+                    "eixo_padrao": fonte["eixo_padrao"],
+                    "exigir_filtro_bacen": False,
+                    "max_na_edicao": fonte.get("max_na_edicao", 2),
+                    "formato_longo": True,
+                    "idioma": "pt",
+                    "titulo": titulo,
+                    "link": link,
+                    "resumo": intro,
+                    "previa": "",
+                    "data_iso": dt.isoformat() if dt else "",
+                    "data_ts": dt.timestamp() if dt else 0.0,
+                    "data_legivel": dt.strftime("%d/%m/%Y") if dt else "Recente",
+                }
+            )
+            if len(itens) >= fonte.get("max_itens", 6):
+                break
         status["ok"] = True
         status["qtd"] = len(itens)
     except Exception as exc:
@@ -430,14 +540,16 @@ def selecionar_conteudo(
         principal = next((it for it in camada1 if it["link"] == link_hoje), None)
 
     if principal is None and camada1:
-        candidatos_novos = [it for it in camada1 if it["link"] not in usadas_anteriores]
+        candidatos_pt = [it for it in camada1 if it.get("idioma", "pt") == "pt"]
+        base_principal = candidatos_pt if candidatos_pt else camada1
+        candidatos_novos = [it for it in base_principal if it["link"] not in usadas_anteriores]
         longos_novos = [it for it in candidatos_novos if it.get("formato_longo")]
         if longos_novos:
             principal = longos_novos[0]
         elif candidatos_novos:
             principal = candidatos_novos[0]
         else:
-            principal = camada1[0]
+            principal = base_principal[0]
     elif principal is None and camada2:
         principal = camada2[0]
 
@@ -452,7 +564,7 @@ def selecionar_conteudo(
             continue
         contagem_fonte[fid] = contagem_fonte.get(fid, 0) + 1
         analises_tecnicas.append(it)
-        if len(analises_tecnicas) >= 12:
+        if len(analises_tecnicas) >= 16:
             break
 
     notas_diarias = [it for it in camada2 if not principal or it["link"] != principal["link"]][:8]
@@ -566,7 +678,7 @@ def renderizar_html(
           <section class="discursiva-box">
             <div class="disc-header">
               <div class="disc-badges">
-                <span class="disc-tag">LABORATÓRIO DE DISCURSIVA &bull; AUDITOR BCB (ÁREA 2 — ECONOMIA E FINANÇAS)</span>
+                <span class="disc-tag">LABORATÓRIO DE DISCURSIVA &bull; BANCA FGV (PADRÃO STN / CVM &bull; ÁREA 2)</span>
                 <span class="format-pill">{e(formato_prova)}</span>
               </div>
               <h3>Enquadramento Técnico: {e(enquadramento['nome'])}</h3>
@@ -580,20 +692,20 @@ def renderizar_html(
               </div>
 
               <div class="disc-panel">
-                <h4>Roteiro de Esqueleto ({min_l} a {max_l} linhas)</h4>
+                <h4>Roteiro de Resposta Direta FGV ({min_l} a {max_l} linhas)</h4>
                 <ul class="disc-list">{lista_esqueleto}</ul>
               </div>
             </div>
 
             <div class="disc-prompt">
-              <h4>Simulação de Comando Discursivo (padrão Área 2 — Economia e Finanças)</h4>
+              <h4>Simulação de Questão Discursiva / Estudo de Caso (estilo FGV)</h4>
               <p>{e(enquadramento['questao_enunciado'])}</p>
               <ul class="disc-quesitos">{lista_quesitos}</ul>
             </div>
 
             <div class="disc-scratch">
               <div class="scratch-top">
-                <label for="rascunho-discursiva"><strong>Caderno de Treino &amp; Velocidade:</strong> esboce sua resposta abaixo (salvo automaticamente neste dispositivo)</label>
+                <label for="rascunho-discursiva"><strong>Caderno de Treino &amp; Síntese FGV:</strong> esboce sua resposta abaixo (salvo automaticamente neste dispositivo)</label>
                 <div class="timer-bar">
                   <span class="timer-display" id="timer-display">00:00</span>
                   <button class="btn-mini-read" type="button" onclick="toggleTimer()" id="btn-timer">Iniciar tempo</button>
@@ -601,14 +713,14 @@ def renderizar_html(
                   <span class="scratch-counter" id="contador-rascunho" data-min="{min_l}" data-max="{max_l}">0 palavras</span>
                 </div>
               </div>
-              <textarea id="rascunho-discursiva" rows="5" placeholder="Treine estruturando os parágrafos na ordem exata dos quesitos (a, b, c)..."></textarea>
+              <textarea id="rascunho-discursiva" rows="5" placeholder="Padrão FGV: responda diretamente ao comando logo na 1ª frase de cada item (a, b, c), sem introdução genérica..."></textarea>
               <div class="checklist-box">
-                <span class="check-title">Checklist de Blindagem de Nota (Macro + Microestrutura):</span>
-                <label><input type="checkbox" class="disc-check" data-chk="c1"> Respondi todos os quesitos na ordem exata do comando?</label>
-                <label><input type="checkbox" class="disc-check" data-chk="c2"> Inseri ao menos 1 dado/fato concreto + 1 norma/modelo teórico?</label>
-                <label><input type="checkbox" class="disc-check" data-chk="c3"> Grafei siglas por extenso na 1ª ocorrência (ex.: Sistema Financeiro Nacional — SFN)?</label>
-                <label><input type="checkbox" class="disc-check" data-chk="c4"> Revisei vírgula (sem separar sujeito de verbo), crase, concordância e conectivos?</label>
-                <label><input type="checkbox" class="disc-check" data-chk="c5"> Mantive a extensão-alvo ({min_l}–{max_l} linhas), evitando texto curto que amplifique desconto por linha?</label>
+                <span class="check-title">Checklist de Espelho FGV (Rigor Conceitual + Concisão):</span>
+                <label><input type="checkbox" class="disc-check" data-chk="c1"> Abri cada item (a, b, c) com resposta direta já na 1ª frase, sem rodeios introdutórios?</label>
+                <label><input type="checkbox" class="disc-check" data-chk="c2"> Atendi isoladamente a todas as partes do comando (pontuação independente no espelho FGV)?</label>
+                <label><input type="checkbox" class="disc-check" data-chk="c3"> Usei a terminologia exata do BCB / FGV IBRE sem confundir pares conceituais (ex.: DLSP vs. DBGG, liquidez vs. solvência)?</label>
+                <label><input type="checkbox" class="disc-check" data-chk="c4"> Explicitei o mecanismo causal / equação + base normativa aplicável + dado concreto?</label>
+                <label><input type="checkbox" class="disc-check" data-chk="c5"> Mantive concisão na faixa ({min_l}–{max_l} linhas), siglas por extenso na 1ª menção e norma culta?</label>
               </div>
             </div>
           </section>
@@ -1424,14 +1536,14 @@ def renderizar_html(
   <div class="container">
     <header class="masthead">
       <div class="masthead-top">
-        <span>Edição nº {numero_edicao:03d} &bull; Fontes 100% Abertas &bull; Preparação para Discursiva Técnica</span>
+        <span>Edição nº {numero_edicao:03d} &bull; Fontes 100% Abertas &bull; Foco Banca FGV (Discursiva &amp; Específicas)</span>
         <div class="masthead-controls">
           <button class="ctrl-btn" type="button" onclick="alternarTema()">Modo Escuro / Claro</button>
           <button class="ctrl-btn" type="button" onclick="window.print()">Imprimir / PDF</button>
         </div>
       </div>
       <h1>Boletim Econômico Diário</h1>
-      <span class="masthead-role">Auditor do Banco Central &bull; Área de Economia e Finanças</span>
+      <span class="masthead-role">Auditor do Banco Central &bull; Área de Economia e Finanças &bull; Banca FGV</span>
       <div class="masthead-sub">
         <span>{e(data_extenso)} &bull; Atualizado às {e(hora_geracao)} (BRT)</span>
         <span>Política Monetária &bull; Finanças Públicas &bull; Regulação Prudencial &bull; Mercado Financeiro</span>
@@ -1451,7 +1563,7 @@ def renderizar_html(
       <section>
         <div class="section-header">
           <h2>Análises Técnicas &amp; Documentos Oficiais</h2>
-          <span class="section-note">BCB (Copom, Comef, REF, RPM) &bull; FGV IBRE &bull; IPEA &bull; IFI</span>
+          <span class="section-note">BCB &bull; FGV IBRE &bull; IBGE &bull; IPEA &bull; IFI &bull; BIS &amp; Fed</span>
         </div>
         <div class="filter-bar">
           {html_filtros}
@@ -1664,13 +1776,16 @@ def main() -> int:
     if args.nova_principal:
         historico["edicoes"] = [e for e in historico.get("edicoes", []) if e.get("data") != hoje_str]
 
-    print("Coletando fontes econômicas e regulatórias abertas (BCB, FGV IBRE, IPEA, IFI, Agência Brasil, Poder360)...")
+    print(
+        "Coletando 19 fontes abertas (BCB, FGV IBRE, IBGE, IPEA, IFI, BIS, Federal Reserve, Agência Brasil e Poder360)..."
+    )
     todos_itens: list[dict] = []
     status_fontes: list[dict] = []
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         futuros = [pool.submit(coletar_rss, f) for f in FONTES_RSS]
         futuros.append(pool.submit(coletar_blog_ibre, FONTE_BLOG_IBRE))
+        futuros.append(pool.submit(coletar_ibge_api, FONTE_IBGE_API))
         for fut in as_completed(futuros):
             itens_f, st = fut.result()
             todos_itens.extend(itens_f)

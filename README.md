@@ -1,21 +1,22 @@
-# Boletim Econômico Diário — Auditor do Banco Central (Área 2: Economia e Finanças)
+# Boletim Econômico Diário — Auditor do Banco Central (Área 2: Economia e Finanças • Banca FGV)
 
-Curadoria diária 100% aberta (sem paywall) calibrada para leitura técnica e treino de **Prova Discursiva** do cargo de **Auditor do Banco Central — Área de Economia e Finanças**.
+Curadoria diária 100% aberta (sem paywall) calibrada para leitura técnica, vocabulário institucional e treino de **Prova Discursiva no padrão FGV** (espelhos STN e CVM) para o cargo de **Auditor do Banco Central — Área de Economia e Finanças**.
 
-## Recursos da Edição
+## Os 4 Grupos de Fontes Abertas (19 canais ativos)
 
-1. **Leitura Principal do Dia:** prioriza textos longos de alta densidade técnica (BCB — Copom, Comef, REF, RPM, Notas Técnicas; FGV IBRE; IPEA; IFI/Senado) com rotação diária automática para não repetir o mesmo destaque.
-2. **Banco de Repertório (4 Pilares):** ficha pronta da leitura principal com *Dado/Fato atualizado*, *Autoridade/Fonte citável*, *Exemplo prático* e *Base normativa/teórica*, com botão de copiar em 1 clique.
-3. **Laboratório de Discursiva (Área 2 — Economia e Finanças):**
-   - Alterna automaticamente entre **Estudo de Caso Técnico ("Na condição de Auditor do BCB...", até 30 linhas)** e **Dissertação Técnica / Análise de Relatório Oficial (30 a 45 linhas)**;
-   - Traz arcabouço teórico/normativo (Cosif, Basileia III, LC 179/2021, LC 200/2023, Lei 6.024/1974, Equação da Dívida, Regra de Taylor etc.), simulação de comando com quesitos `a/b/c`, esqueleto de parágrafos, **cronômetro de velocidade**, contador de palavras/linhas na faixa-alvo e **Checklist de Blindagem de Nota** (Macro + Microestrutura).
-4. **Análises Técnicas & Documentos Oficiais + Pulso Diário:** filtrados nos 5 eixos de Economia e Finanças do BCB, sem ruído.
-5. **Vocabulário de Rigor Técnico:** glossário contextual com definição e frase-modelo pronta para usar na discursiva.
+1. **Publicações Oficiais do Banco Central (Prioridade máxima):** Atas e Comunicados do Copom, Relatório de Política Monetária (RPM), Relatório de Estabilidade Financeira (REF), Atas do Comef, Notas Técnicas, Relatório Focus, Notas à Imprensa e Notícias Oficiais (Pix, Open Finance, Drex, SPB, liquidações).
+2. **Produção Econômica da própria FGV IBRE:** Blog do IBRE e Observatório de Política Fiscal, além de acesso rápido ao **Boletim Macro FGV IBRE** e à **Revista Conjuntura Econômica**.
+3. **Órgãos Estatísticos e Fiscais Nacionais:** API oficial de Releases Técnicos do **IBGE** (IPCA, PIB, PNAD Contínua, Produção Industrial e Finanças Públicas), **IPEA** (Carta de Conjuntura) e **IFI/Senado** (RAF), mais pulso diário filtrado (Agência Brasil e Poder360).
+4. **Bancos Centrais e Multilaterais Globais:** **BIS / Comitê de Basileia** (`[EN]` — Basileia III, G-SIBs, criptoativos, CBDCs) e **Federal Reserve** (`[EN]` — FOMC, juros dos EUA e supervisão bancária).
 
-## Como usar localmente (1 clique)
+## Recursos de Estudo e Discursiva FGV
 
-Dê duplo clique em **`Abrir_Boletim_de_Hoje.bat`**.
+- **Leitura Principal do Dia (em português):** rotação automática diária priorizando ensaios analíticos do FGV IBRE, BCB, IBGE, IPEA e IFI.
+- **Banco de Repertório (4 Pilares):** ficha copiável em 1 clique (*Dado atualizado, Autoridade/Fonte primária, Exemplo prático e Base normativa/teórica*).
+- **Laboratório de Discursiva — Padrão FGV (20 a 30 linhas):** questões fatiadas em subitens (`a, b, c`), roteiro de resposta direta logo na 1ª frase, cronômetro, contador de palavras/linhas e Checklist do Espelho FGV.
+- **Vocabulário de Rigor Técnico:** glossário contextual com definição e frase-modelo pronta para discursiva.
 
-## Publicação online automática (GitHub Pages + GitHub Actions)
+## Uso local e online
 
-O arquivo `.github/workflows/atualizar-boletim.yml` já está configurado para rodar `gerar_boletim.py` todos os dias às **07h00 (horário de Brasília)** e publicar o site atualizado (`index.html` e `edicoes/`) no **GitHub Pages**, sem precisar manter o computador ligado.
+- **No computador:** dê duplo clique em `Abrir_Boletim_de_Hoje.bat`.
+- **Online (GitHub Pages):** atualizado automaticamente todos os dias às **07h00 (horário de Brasília)** via GitHub Actions (`.github/workflows/atualizar-boletim.yml`).

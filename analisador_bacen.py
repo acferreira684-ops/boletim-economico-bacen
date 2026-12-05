@@ -1,14 +1,13 @@
 """
 Classificador e Laboratório de Prova Discursiva — Auditor do Banco Central
-(Área 2 — Economia e Finanças).
+(Área 2 — Economia e Finanças • Calibrado para a Banca FGV).
 
-Calibrado para a estrutura real da prova discursiva da Área 2:
-- Estudos de Caso Técnicos (até 30 linhas, na condição de Auditor do BCB,
-  articulando SFN, Regulação Prudencial, Cosif/Contabilidade Bancária e Riscos);
-- Dissertações Técnicas e de Conjuntura/Política Econômica (30 a 45 linhas,
-  partindo de relatórios oficiais como IFI/RAF, Notas/Atas do BCB, IPEA e FGV IBRE);
-- Ficha de Banco de Repertório nos 4 pilares (Dado/Fato, Autoridade, Exemplo, Base Legal/Teórica);
-- Glossário de rigor técnico com frase-modelo para discursiva.
+Alinhado ao perfil real de provas discursivas da FGV (espelhos STN 2024 e CVM 2024):
+- Questões Discursivas Técnicas e Estudos de Caso fatiados (15 a 30 linhas por questão);
+- Pontuação autônoma por subitem (a, b, c) no espelho de correção;
+- Regra de ouro FGV: resposta direta logo na 1ª frase + rigor conceitual estrito
+  (usando a terminologia exata do BCB, FGV IBRE, IBGE e Basileia/BIS);
+- Banco de Repertório nos 4 pilares + Glossário com frase-modelo para discursiva.
 """
 
 import re
@@ -29,8 +28,10 @@ EIXOS_BACEN = {
         "politica monetaria": 13,
         "meta de inflacao": 12,
         "teto da meta": 11,
-        "ipca": 10,
-        "inflacao": 8,
+        "ipca": 11,
+        "inpc": 8,
+        "ipp": 8,
+        "inflacao": 9,
         "taxa de juros": 9,
         "taxa basica": 9,
         "juros reais": 10,
@@ -46,13 +47,17 @@ EIXOS_BACEN = {
         "armadilha da liquidez": 12,
         "curva de phillips": 11,
         "regra de taylor": 11,
-        "pib": 8,
+        "pib": 10,
         "ibc-br": 9,
-        "atividade economica": 8,
+        "atividade economica": 9,
         "consumo aparente": 9,
-        "bens industriais": 7,
+        "bens industriais": 8,
+        "producao industrial": 9,
         "produtividade": 8,
-        "mercado de trabalho": 7,
+        "mercado de trabalho": 8,
+        "pnad": 9,
+        "desocupacao": 9,
+        "subutilizacao": 9,
         "demanda agregada": 10,
         "deflacao": 7,
     },
@@ -69,7 +74,9 @@ EIXOS_BACEN = {
         "superavit primario": 13,
         "resultado primario": 12,
         "resultado nominal": 11,
+        "necessidade de financiamento": 12,
         "contas publicas": 10,
+        "financas publicas": 11,
         "tesouro nacional": 10,
         "receitas fiscais": 11,
         "despesa primaria": 11,
@@ -94,9 +101,16 @@ EIXOS_BACEN = {
         "intervencao": 8,
         "raet": 12,
         "estabilidade financeira": 13,
+        "financial stability": 12,
         "comef": 12,
         "risco sistemico": 13,
+        "systemically important": 13,
         "basileia": 13,
+        "basel committee": 14,
+        "prudential": 12,
+        "cryptoasset": 12,
+        "ativos virtuais": 12,
+        "cbdc": 12,
         "macroprudencial": 13,
         "prudencial": 12,
         "conglomerado prudencial": 13,
@@ -123,6 +137,7 @@ EIXOS_BACEN = {
         "pld": 10,
         "lavagem de dinheiro": 10,
         "supervisao": 9,
+        "banking supervision": 12,
     },
     "Mercado Financeiro, Finanças e Gestão de Riscos": {
         "curva de juros": 11,
@@ -138,6 +153,7 @@ EIXOS_BACEN = {
         "derivativos": 10,
         "credito": 7,
         "spread bancario": 11,
+        "concentracao bancaria": 11,
         "custo de capital": 10,
         "risco de credito": 12,
         "risco de mercado": 12,
@@ -159,7 +175,11 @@ EIXOS_BACEN = {
         "conta corrente": 11,
         "transacoes correntes": 11,
         "reservas internacionais": 12,
-        "federal reserve": 11,
+        "federal reserve": 12,
+        "fomc": 13,
+        "federal funds": 12,
+        "monetary policy": 10,
+        "discount rate": 10,
         "fed": 9,
         "bce": 9,
         "fmi": 10,
@@ -208,95 +228,90 @@ GLOSSARIO_TECNICO = [
     (
         "Liquidação Extrajudicial e Demonstrações Especiais (Cosif)",
         ["liquidacao extrajudicial", "raet", "conglomerado prudencial"],
-        "Regime de resolução decretado pelo BCB (Lei nº 6.024/1974) em caso de insolvência ou infrações graves às normas prudenciais. No âmbito contábil (Cosif), impõe ao liquidante o levantamento de demonstrações financeiras especiais de abertura com base em inventário geral de ativos e passivos.",
-        "“A decretação de liquidação extrajudicial preserva a higidez do Sistema Financeiro Nacional (SFN) ao conter o risco de contágio e assegurar a apuração fidedigna do patrimônio por meio de demonstrações contábeis especiais.”",
+        "Regime de resolução decretado pelo BCB (Lei nº 6.024/1974) em caso de insolvência ou graves violações prudenciais. Pelo Cosif, impõe ao liquidante o levantamento de demonstrações financeiras especiais de abertura baseadas em inventário geral.",
+        "“A decretação de liquidação extrajudicial preserva a higidez do Sistema Financeiro Nacional (SFN) ao estancar o risco de contágio e assegurar a apuração patrimonial mediante demonstrações contábeis especiais.”",
     ),
     (
         "Dívida Líquida do Setor Público (DLSP) vs. DBGG",
         ["divida liquida", "dlsp", "divida bruta", "dbgg"],
-        "A Dívida Bruta do Governo Geral (DBGG) soma todas as obrigações do governo sem abater ativos; já a Dívida Líquida do Setor Público (DLSP) desconta ativos financeiros (incluindo reservas internacionais), ficando sensível à taxa de câmbio.",
-        "“Embora a DLSP incorpore ativos como reservas internacionais, a trajetória da DBGG em proporção do PIB permanece o termômetro central de solvência intertemporal observado pelo mercado.”",
+        "A Dívida Bruta do Governo Geral (DBGG) soma as obrigações financeiras do governo sem abater ativos; já a Dívida Líquida do Setor Público (DLSP) deduz ativos financeiros (como reservas internacionais), sendo sensível ao câmbio.",
+        "“Distintamente da DLSP — que deduz ativos como as reservas internacionais —, a relação DBGG/PIB constitui a métrica primária de solvência soberana acompanhada nas avaliações de risco fiscal.”",
     ),
     (
         "Dinâmica da Dívida Pública e Resultado Primário",
-        ["deficit primario", "superavit primario", "resultado primario", "divida publica"],
-        "Pela restrição orçamentária intertemporal, Δb = (r − g)·b − s: quando o juro real (r) supera o crescimento do produto (g), somente superávits primários (s) consistentes impedem a trajetória explosiva da relação dívida/PIB.",
-        "“Em um cenário de juro real estruturalmente superior ao crescimento do PIB (r > g), déficits primários recorrentes ampliam o esforço fiscal requerido para estabilizar o endividamento público.”",
+        ["deficit primario", "superavit primario", "resultado primario", "divida publica", "necessidade de financiamento"],
+        "Pela restrição orçamentária intertemporal, Δb = (r − g)·b − s: quando o juro real (r) supera o crescimento do PIB (g), requerem-se superávits primários (s) recorrentes para estabilizar a razão dívida/PIB.",
+        "“Sob a condição r > g, déficits primários persistentes acionam o componente endógeno da equação da dívida pública, elevando o superávit estabilizador requerido nos exercícios subsequentes.”",
+    ),
+    (
+        "Comitê de Basileia (BIS), G-SIBs e Criptoativos",
+        ["basel committee", "bis", "cryptoasset", "systemically important", "ativos virtuais", "cbdc"],
+        "O Comitê de Supervisão Bancária de Basileia (sediado no BIS) define padrões globais de capital, liquidez e tratamento prudencial (incluindo ponderadores de risco para exposições a criptoativos e adicionais para bancos sistemicamente importantes — G-SIBs/D-SIBs).",
+        "“Alinhada às diretrizes do Comitê de Basileia (BIS), a regulação prudencial impõe requerimentos conservadores de capital às exposições bancárias a ativos virtuais, prevenindo a migração de riscos para o balanço tradicional.”",
+    ),
+    (
+        "Indicadores do IBGE: PIB, Produção Industrial e PNAD Contínua",
+        ["producao industrial", "pnad", "desocupacao", "subutilizacao", "ipp"],
+        "Os releases do IBGE mensuram o lado real da economia: Contas Nacionais Trimestrais (PIB), PIM-PF (indústria) e PNAD Contínua (desocupação e subutilização da força de trabalho), essenciais para o BCB estimar o hiato do produto e a NAIRU.",
+        "“A combinação de baixa taxa de desocupação na PNAD Contínua com moderação na produção industrial evidencia a transmissão heterogênea da política monetária entre o mercado de trabalho e o setor manufatureiro.”",
     ),
     (
         "Desvinculação de Receitas da União (DRU)",
         ["dru", "desvinculacao de receitas"],
-        "Mecanismo constitucional que libera parcela de receitas vinculadas para livre alocação orçamentária, mitigando a rigidez fiscal sem alterar por si só a trajetória estrutural das despesas obrigatórias.",
-        "“A ampliação da desvinculação de receitas atenua a rigidez alocativa do orçamento federal, mas não substitui medidas estruturais de contenção da expansão das despesas obrigatórias.”",
+        "Mecanismo constitucional que desvincula parcela de receitas originalmente carimbadas para recompor a margem de alocação orçamentária, atenuando a rigidez fiscal de curto prazo.",
+        "“A desvinculação parcial de receitas atenua a rigidez alocativa do orçamento federal, mas não altera a taxa estrutural de crescimento das despesas obrigatórias.”",
     ),
     (
-        "Regime de Metas para a Inflação (Meta Contínua)",
-        ["meta de inflacao", "teto da meta", "desancoragem", "expectativas de inflacao", "focus"],
-        "Arcabouço regulamentado pelo Decreto nº 12.079/2024 no qual o Conselho Monetário Nacional (CMN) define o centro e o intervalo de tolerância do IPCA em base contínua, cabendo ao BCB calibrar a Selic no horizonte relevante.",
-        "“A desancoragem persistente das expectativas coletadas no Relatório Focus eleva a taxa de sacrifício exigida para reconduzir a inflação ao centro da meta contínua.”",
+        "Regime de Metas Contínuas e Ancoragem (RPM / Focus)",
+        ["meta de inflacao", "teto da meta", "desancoragem", "expectativas de inflacao", "focus", "rpm"],
+        "Sob o Decreto nº 12.079/2024, a meta de inflação medida pelo IPCA é apurada continuamente mês a mês, e o Relatório de Política Monetária (RPM, antigo Relatório de Inflação) explicita projeções e balanço de riscos do Copom.",
+        "“No regime de meta contínua, a desancoragem das expectativas apuradas no Relatório Focus eleva a persistência inflacionária e exige postura monetária contracionista mais prolongada.”",
     ),
     (
-        "Taxa Selic, Copom e Balanço de Riscos",
-        ["selic", "copom", "balanco de riscos"],
-        "A taxa básica de juros é definida pelo Comitê de Política Monetária (Copom) a partir de modelos semiestruturais, hiato do produto, dinâmica dos núcleos de inflação e avaliação assimétrica ou simétrica dos riscos domésticos e externos.",
-        "“Diante de um balanço de riscos assimétrico para cima — pressionado por choques externos e incerteza fiscal —, a manutenção de juros contracionistas preserva a credibilidade da autoridade monetária.”",
+        "Taxa Selic, Copom e Mecanismos de Transmissão",
+        ["selic", "copom", "balanco de riscos", "transmissao monetaria"],
+        "A meta Selic afeta a inflação com defasagens variáveis por cinco canais clássicos: taxa de juros de mercado (ETTJ), crédito, taxa de câmbio, preços de ativos (efeito riqueza) e expectativas.",
+        "“A manutenção da taxa Selic acima do patamar neutro opera primordialmente pelos canais de crédito, câmbio e expectativas para conter o hiato do produto e os preços de serviços subjacentes.”",
     ),
     (
-        "Sistema de Pagamentos Brasileiro (SPB) e Infraestruturas",
-        ["sistema de pagamentos", "spb", "pix", "open finance", "drex"],
-        "Regido pela Lei nº 10.214/2001, abrange câmaras, prestadores de serviços de liquidação e arranjos de pagamento (Lei nº 12.865/2013), garantindo liquidação segura, redução do risco sistêmico e eficiência operacional.",
-        "“O aperfeiçoamento normativo das infraestruturas do Sistema de Pagamentos Brasileiro (SPB) reduz o risco de liquidação e concilia inovação tecnológica com estabilidade financeira.”",
+        "Política Monetária Internacional (FOMC / Federal Reserve)",
+        ["federal reserve", "fomc", "federal funds", "discount rate", "treasuries"],
+        "Decisões do FOMC sobre os juros dos EUA alteram o retorno livre de risco global (Treasuries), reprecificam moedas emergentes via paridade descoberta de juros e restringem os graus de liberdade dos bancos centrais periféricos.",
+        "“O aperto das condições financeiras nos Estados Unidos pelo Federal Reserve reduz o diferencial de juros ajustado pelo risco, pressionando a taxa de câmbio doméstica e o balanço de riscos do Copom.”",
     ),
     (
-        "Instituição de Pagamento (IP) e Sociedades de Crédito (SCD/SCMEPP)",
-        ["instituicao de pagamento", "sociedade de credito", "scd", "scmepp"],
-        "Entidades reguladas pelo BCB sob o princípio da proporcionalidade prudencial: IPs operam serviços de pagamento sem intermediação creditícia; SCDs concedem crédito exclusivamente com recursos próprios em plataforma eletrônica.",
-        "“A supervisão baseada em risco aplicada a instituições de pagamento e sociedades de crédito direto assegura competitividade no SFN sem flexibilizar exigências de governança e escrituração no Cosif.”",
-    ),
-    (
-        "Consumo Aparente e Hiato do Produto",
-        ["consumo aparente", "bens industriais", "atividade economica", "ibc-br"],
-        "O consumo aparente (Produção Nacional + Importações − Exportações) mede a absorção interna de bens industriais e serve como proxy de alta frequência para avaliar o grau de aquecimento da demanda agregada e o hiato do produto.",
-        "“A moderação do consumo aparente de bens industriais fornece evidência de transmissão da política monetária sobre setores sensíveis ao crédito, contribuindo para o fechamento gradual do hiato do produto.”",
-    ),
-    (
-        "Dominância Fiscal e Interação Monetário-Fiscal",
-        ["dominancia fiscal", "ajuste fiscal", "arcabouco fiscal", "politica fiscal", "tensao fiscal"],
-        "Situação em que a deterioração fiscal severa compromete a eficácia da política monetária: altas de juros elevam o risco soberano, depreciam o câmbio e realimentam expectativas inflacionárias (Sargent & Wallace).",
-        "“A credibilidade do Regime Fiscal Sustentável é condição necessária para conter prêmios na estrutura a termo da taxa de juros (ETTJ) e evitar qualquer aproximação de um quadro de dominância fiscal.”",
-    ),
-    (
-        "Balança Comercial, Câmbio e Choques Geopolíticos",
-        ["saldo comercial", "balanca comercial", "dolar", "cambio", "balanco de pagamentos", "oriente medio", "conflitos", "estados unidos"],
-        "Superávits comerciais fortalecem a conta de Transações Correntes, mas choques geopolíticos e prêmios de risco doméstico impactam fluxos financeiros, a taxa de câmbio e o repasse cambial (pass-through) ao IPCA.",
-        "“Embora superávits comerciais robustos amorteçam vulnerabilidades externas, choques geopolíticos e prêmios de risco doméstico ampliam a volatilidade cambial e pressionam preços comercializáveis.”",
+        "Sistema de Pagamentos Brasileiro (SPB), Pix, Open Finance e Drex",
+        ["sistema de pagamentos", "spb", "pix", "open finance", "drex", "instituicao de pagamento", "sociedade de credito"],
+        "Infraestruturas reguladas pelas Leis nº 10.214/2001 e nº 12.865/2013 que asseguram liquidação final, interoperabilidade, competição bancária e mitigação de risco operacional e de liquidação.",
+        "“A evolução regulatória do SPB e das instituições de pagamento concilia ganhos de eficiência competitiva com salvaguardas estritas de governança, segregação patrimonial e gestão de risco operacional.”",
     ),
     (
         "Estabilidade Financeira, Comef e Basileia III",
         ["comef", "basileia", "macroprudencial", "estabilidade financeira", "risco sistemico", "solvencia", "liquidez", "ref"],
-        "O Comitê de Estabilidade Financeira (Comef) define a política macroprudencial (como o Adicional Contracíclico de Capital Principal — ACPContracíclico) e monitora solvência, liquidez (LCR/NSFR) e testes de estresse do SFN.",
-        "“A calibração de instrumentos macroprudenciais pelo Comef e a manutenção de colchões de capital aderentes a Basileia III ampliam a capacidade do sistema bancário de absorver choques adversos.”",
+        "O Comitê de Estabilidade Financeira (Comef) calibra instrumentos macroprudenciais (como o Adicional Contracíclico de Capital Principal) e avalia solvência (PR/RWA) e liquidez (LCR e NSFR) no REF.",
+        "“Os colchões prudenciais de capital e os índices de liquidez de curto e longo prazo (LCR e NSFR) de Basileia III fortalecem a resiliência do SFN frente a choques adversos.”",
     ),
     (
-        "Receitas Cíclicas do Setor Extrativo",
-        ["setor extrativo", "petroleo", "royalties"],
-        "Arrecadação governamental vinculada a commodities (royalties e participações especiais), caracterizada por elevada volatilidade e dependência de preços internacionais e taxa de câmbio.",
-        "“A dependência de receitas extraordinárias do setor extrativo exige leitura cautelosa do resultado primário efetivo frente ao resultado estrutural em horizontes plurianuais.”",
+        "Dominância Fiscal e Estrutura a Termo de Juros (ETTJ)",
+        ["dominancia fiscal", "ajuste fiscal", "arcabouco fiscal", "politica fiscal", "tensao fiscal", "setor extrativo"],
+        "A deterioração da percepção de solvência fiscal inclina positivamente os vértices longos da ETTJ, eleva a taxa neutra e, no limite teórico (dominância fiscal), inverte o efeito desinflacionário da alta de juros.",
+        "“A incerteza quanto ao cumprimento do Regime Fiscal Sustentável adiciona prêmio de risco aos vértices longos da ETTJ, encarecendo o crédito e reduzindo a potência da política monetária.”",
     ),
     (
-        "Relatório de Acompanhamento Fiscal (RAF / IFI)",
-        ["raf", "ifi", "acompanhamento fiscal", "governo central"],
-        "Análise mensal independente produzida pela Instituição Fiscal Independente (Senado Federal) sobre execução orçamentária, cumprimento das metas fiscais e projeções de médio prazo da dívida pública.",
-        "“Os diagnósticos do Relatório de Acompanhamento Fiscal (RAF) evidenciam o estreitamento do espaço fiscal diante da rigidez das despesas obrigatórias e do custo de rolagem da dívida.”",
+        "Balança Comercial, Câmbio e Pass-Through",
+        ["saldo comercial", "balanca comercial", "dolar", "cambio", "balanco de pagamentos", "oriente medio", "conflitos"],
+        "Superávits comerciais sustentam as Transações Correntes, mas choques na Conta Financeira ou tensões geopolíticas depreciam o câmbio nominal e geram repasse cambial (pass-through) aos bens comercializáveis.",
+        "“Superávits comerciais expressivos atenuam a restrição externa, porém não impedem depreciações cambiais decorrentes de saídas líquidas na conta financeira e seu subsequente pass-through ao IPCA.”",
     ),
 ]
 
 
+# Cenários calibrados para o formato FGV (padrão STN 2024 / CVM 2024: 15 a 30 linhas, resposta direta por quesito)
 CENARIOS_DISCURSIVOS = [
     {
-        "nome": "Finanças Públicas, Dinâmica da Dívida e Interação Monetário-Fiscal",
-        "formato_prova": "Dissertação Técnica / Análise de Relatório Fiscal (30 a 45 linhas)",
-        "faixa_linhas": (30, 45),
+        "nome": "Finanças Públicas, Dinâmica da Dívida e Política Monetária",
+        "formato_prova": "Questão Discursiva Técnica — Padrão FGV / STN (20 a 30 linhas)",
+        "faixa_linhas": (20, 30),
         "gatilhos": [
             "divida liquida",
             "dlsp",
@@ -312,31 +327,32 @@ CENARIOS_DISCURSIVOS = [
             "ifi",
             "raf",
             "governo central",
+            "necessidade de financiamento",
         ],
-        "foco_banca": "Tema recorrente na Área 2 (Economia e Finanças): a banca frequentemente parte de dados do IFI/RAF ou de estudos fiscais para exigir análise rigorosa da trajetória da dívida pública e seus reflexos na política monetária do BCB.",
-        "base_normativa": "Constituição Federal (arts. 165–169), Lei de Responsabilidade Fiscal (LC nº 101/2000), Regime Fiscal Sustentável (LC nº 200/2023) e Equação da Dinâmica da Dívida Δb = (r − g)·b − s.",
+        "foco_banca": "No padrão FGV (como na STN 2024), a banca apresenta um cenário fiscal concreto e fatia a cobrança em subitens objetivos: exige a relação algébrica da dívida, a distinção rigorosa de conceitos e o canal exato de transmissão para a curva de juros e a Selic.",
+        "base_normativa": "CF/1988 (arts. 165–169), LRF (LC nº 101/2000), Regime Fiscal Sustentável (LC nº 200/2023) e Equação da Dinâmica da Dívida Δb = (r − g)·b − s.",
         "arcabouco": [
-            "Equação da dinâmica da dívida: Δb = (r − g)·b − s (diferencial juro real vs. PIB e esforço primário)",
-            "Distinção técnica entre DLSP (abate ativos como reservas) e DBGG (dívida bruta do governo geral)",
-            "Regime Fiscal Sustentável (LC nº 200/2023) e LRF (LC nº 101/2000) vs. receitas cíclicas/extraordinárias",
-            "Transbordamento fiscal sobre a ETTJ, taxa neutra de juros e risco de dominância fiscal (Sargent & Wallace)",
+            "Equação da dinâmica da dívida pública: Δb = (r − g)·b − s (diferencial juro real vs. crescimento do PIB e saldo primário)",
+            "Distinção estrita entre DLSP (deduz ativos como reservas internacionais; sensível ao câmbio) e DBGG (dívida bruta)",
+            "Resultado primário efetivo vs. estrutural (risco de apoiar metas da LC nº 200/2023 em receitas cíclicas/extrativas ou DRU)",
+            "Canal de transmissão fiscal-monetário: prêmio de risco soberano na ETTJ, elevação da taxa neutra e risco de dominância fiscal",
         ],
-        "questao_enunciado": "Considerando os indicadores fiscais recentes e o debate sobre sustentabilidade do endividamento público brasileiro, redija um texto dissertativo (30 a 45 linhas) abordando necessariamente:",
+        "questao_enunciado": "Diante de um cenário em que o endividamento público cresce impulsionado por déficits primários recorrentes e receitas extraordinárias voláteis, responda de forma direta e fundamentada (20 a 30 linhas):",
         "quesitos": [
-            "a) A diferença técnica entre DLSP e DBGG e os determinantes da variação da relação dívida/PIB segundo a restrição orçamentária intertemporal do governo;",
-            "b) Os limites de se apoiar o ajuste fiscal em receitas cíclicas, desvinculações pontuais ou medidas não recorrentes diante da rigidez das despesas obrigatórias;",
-            "c) Como a percepção de risco fiscal afeta a estrutura a termo da taxa de juros (ETTJ), a taxa neutra e a condução da política monetária pelo Banco Central.",
+            "a) Diferencie tecnicamente DLSP e DBGG e explicite, pela equação da dinâmica da dívida, a condição necessária para estabilizar a razão dívida/PIB quando a taxa real de juros supera o crescimento do produto (r > g);",
+            "b) Explique por que receitas cíclicas (como royalties extrativos) ou desvinculações orçamentárias não asseguram, por si sós, a sustentabilidade intertemporal prevista no Regime Fiscal Sustentável (LC nº 200/2023);",
+            "c) Analise os mecanismos pelos quais a deterioração da percepção fiscal afeta a estrutura a termo da taxa de juros (ETTJ), a taxa neutra e a função de reação do Copom.",
         ],
         "esqueleto": [
-            "Parágrafo 1 (Introdução + Conceito): Contextualize o desafio fiscal atual, defina a restrição orçamentária intertemporal e diferencie DLSP de DBGG explicitando Δb = (r − g)·b − s.",
-            "Parágrafo 2 (Diagnóstico Fiscal): Analise o papel do resultado primário estrutural frente a receitas extraordinárias/cíclicas e a rigidez do orçamento à luz da LRF e da LC nº 200/2023.",
-            "Parágrafo 3 (Elo com o BCB + Fechamento): Demonstre o impacto sobre prêmios na ETTJ, câmbio, taxa neutra e ancoragem de expectativas, concluindo sobre a necessidade de coordenação fiscal-monetária.",
+            "Item (a) [6–9 linhas]: Abra já na 1ª frase diferenciando DBGG de DLSP (tratamento dos ativos/reservas) e escreva Δb = (r − g)·b − s, mostrando que r > g exige s > (r − g)·b.",
+            "Item (b) [6–9 linhas]: Responda diretamente que receitas voláteis/desvinculações não contêm o crescimento real das despesas obrigatórias, fragilizando o resultado primário estrutural.",
+            "Item (c) [7–10 linhas]: Mostre a cadeia causal: maior risco fiscal → inclinação dos juros longos (ETTJ) + depreciação cambial → maior juro neutro e expectativas mais altas → Selic mais restritiva por mais tempo.",
         ],
     },
     {
-        "nome": "Política Monetária, Copom e Mecanismos de Transmissão",
-        "formato_prova": "Dissertação Técnica a partir de Comunicado/Ata do BCB (30 a 45 linhas)",
-        "faixa_linhas": (30, 45),
+        "nome": "Política Monetária, Copom, RPM e Indicadores de Atividade/Inflação",
+        "formato_prova": "Estudo de Caso Macroeconômico — Padrão FGV (20 a 30 linhas)",
+        "faixa_linhas": (20, 30),
         "gatilhos": [
             "copom",
             "selic",
@@ -349,31 +365,35 @@ CENARIOS_DISCURSIVOS = [
             "hiato do produto",
             "rpm",
             "politica monetaria",
+            "producao industrial",
+            "pnad",
+            "desocupacao",
+            "consumo aparente",
         ],
-        "foco_banca": "Núcleo duro de Economia Monetária na Área 2: exige domínio preciso dos mecanismos de transmissão da política monetária, da função de reação do Copom e da comunicação institucional do BCB.",
-        "base_normativa": "LC nº 179/2021 (autonomia operacional do BCB), Decreto nº 3.088/1999 e Decreto nº 12.079/2024 (Regime de Metas Contínuas para a Inflação), Regra de Taylor e Curva de Phillips.",
+        "foco_banca": "A FGV cruza a leitura do Relatório de Política Monetária (RPM), Atas do Copom e ensaios do FGV IBRE com divulgações do IBGE (IPCA, PIB, PNAD) para cobrar diagnóstico de hiato do produto e canais de transmissão sem aceitar respostas genéricas.",
+        "base_normativa": "LC nº 179/2021 (autonomia operacional do BCB), Decreto nº 12.079/2024 (Regime de Metas Contínuas), Regra de Taylor e Curva de Phillips Novo-Keynesiana.",
         "arcabouco": [
-            "Autonomia do BCB (LC nº 179/2021) e Regime de Metas Contínuas (Decreto nº 12.079/2024)",
-            "Função de reação (Regra de Taylor), Curva de Phillips expectacional e Hiato do Produto",
-            "Cinco canais de transmissão: juros, crédito, câmbio, preços de ativos e expectativas",
-            "Núcleos de inflação (serviços subjacentes), balanço de riscos e taxa de sacrifício",
+            "Regime de Metas Contínuas (Decreto nº 12.079/2024) e autonomia operacional do BCB (LC nº 179/2021)",
+            "Regra de Taylor, hiato do produto (mercado de trabalho/PNAD vs. indústria/consumo aparente) e taxa neutra",
+            "Canais de transmissão da Selic: estrutura a termo (juros), crédito, câmbio, ativos e expectativas (Focus)",
+            "Diferença entre choques de oferta em itens voláteis e inflação subjacente de serviços (inércia e indexação)",
         ],
-        "questao_enunciado": "Tendo como referência a atuação do Banco Central do Brasil como executor da política monetária no regime de metas para a inflação, redija um texto dissertativo (30 a 45 linhas) abordando necessariamente:",
+        "questao_enunciado": "Considere uma economia sob regime de metas contínuas na qual o mercado de trabalho permanece aquecido, enquanto setores industriais sensíveis ao crédito já desaceleram e as expectativas de inflação situam-se acima da meta. Responda tecnicamente (20 a 30 linhas):",
         "quesitos": [
-            "a) O arranjo institucional do regime de metas contínuas no Brasil e o papel da autonomia operacional do BCB (LC nº 179/2021) na mitigação do viés inflacionário;",
-            "b) Os mecanismos de transmissão pelos quais a taxa Selic contracionista atua sobre demanda agregada, crédito, câmbio e expectativas;",
-            "c) Como choques externos (geopolítica/juros globais) e a composição da cesta/núcleos do IPCA condicionam o balanço de riscos do Copom.",
+            "a) Explique como o Copom utiliza indicadores de atividade e mercado de trabalho (PIB, indústria e PNAD Contínua) em conjunto com os núcleos do IPCA para estimar o hiato do produto;",
+            "b) Por que a transmissão da política monetária contracionista ocorre de forma heterogênea entre a produção industrial e a inflação de serviços?",
+            "c) Avalie o impacto da desancoragem das expectativas sobre o custo desinflacionário (taxa de sacrifício) e a postura requerida da autoridade monetária.",
         ],
         "esqueleto": [
-            "Parágrafo 1 (Arranjo Institucional): Apresente a função do BCB como executor da política monetária sob a LC nº 179/2021 e o regime de metas contínuas (CMN/Copom).",
-            "Parágrafo 2 (Transmissão e Modelos): Articule taxa real vs. taxa neutra, hiato do produto e os canais de crédito, câmbio e expectativas na convergência da inflação.",
-            "Parágrafo 3 (Balanço de Riscos e Credibilidade): Explique como choques externos e desancoragem no Focus elevam o custo desinflacionário e reforçam a importância da transparência nas Atas do Copom.",
+            "Item (a) [6–9 linhas]: Defina hiato do produto na 1ª linha e explique que desocupação baixa + núcleos de serviços pressionados sinalizam hiato positivo, mesmo com moderação industrial.",
+            "Item (b) [6–9 linhas]: Contraste bens industriais/duráveis (alta elasticidade ao custo e prazo do crédito) com serviços (dependentes da massa salarial real e maior rigidez/inércia).",
+            "Item (c) [7–10 linhas]: Pela Curva de Phillips expectacional, mostre que expectativas desancoradas deslocam a inflação corrente para cima, elevando a taxa de sacrifício e exigindo juros contracionistas firmes.",
         ],
     },
     {
-        "nome": "Regulação Prudencial, Resolução Bancária, SPB e Cosif",
-        "formato_prova": "Estudo de Caso Técnico — Na condição de Auditor do BCB (até 30 linhas)",
-        "faixa_linhas": (25, 30),
+        "nome": "Regulação Prudencial, SFN, Resolução Bancária, Basileia/BIS e Cosif",
+        "formato_prova": "Estudo de Caso Regulatório — Padrão FGV / CVM-BCB (20 a 30 linhas)",
+        "faixa_linhas": (20, 30),
         "gatilhos": [
             "liquidacao extrajudicial",
             "sfn",
@@ -385,6 +405,9 @@ CENARIOS_DISCURSIVOS = [
             "instituicao de pagamento",
             "sociedade de credito",
             "basileia",
+            "basel committee",
+            "cryptoasset",
+            "ativos virtuais",
             "estabilidade financeira",
             "conglomerado prudencial",
             "comef",
@@ -392,30 +415,30 @@ CENARIOS_DISCURSIVOS = [
             "cosif",
             "auditoria",
         ],
-        "foco_banca": "Formato clássico de Estudo de Caso da Área 2: coloca o candidato 'na condição de Auditor do Banco Central do Brasil' para avaliar governança, supervisão prudencial, regimes de resolução, SPB e conformidade contábil no Cosif.",
-        "base_normativa": "Lei nº 4.595/1964 (SFN), Lei nº 6.024/1974 (Liquidação/Intervenção), DL nº 2.321/1987 (RAET), Lei nº 10.214/2001 (SPB), Lei nº 12.865/2013 (IPs), Res. CMN nº 4.858/2020 e Res. BCB nº 92/2021 (Cosif), Res. CMN nº 4.966/2021 (IFRS 9).",
+        "foco_banca": "Espelhando a CVM 2024 e o cargo de Auditor do BCB, a FGV monta uma situação-problema envolvendo instituição supervisionada (banco, IP ou SCD) e cobra falhas de mercado, enquadramento prudencial (Basileia/BIS), regime de resolução e reflexo contábil no Cosif.",
+        "base_normativa": "Lei nº 4.595/1964, Lei nº 6.024/1974 (Liquidação/Intervenção), Lei nº 10.214/2001 (SPB), Lei nº 12.865/2013 (IPs), Res. CMN nº 4.553/2017 (S1–S5), Res. CMN nº 4.858/2020 e Res. BCB nº 92/2021 (Cosif), Res. CMN nº 4.966/2021 e Padrões de Basileia III (BIS).",
         "arcabouco": [
-            "Supervisão baseada em risco e segmentação prudencial proporcional (S1 a S5 — Res. CMN nº 4.553/2017)",
-            "Regimes especiais de resolução (Intervenção, RAET e Liquidação Extrajudicial — Lei nº 6.024/1974)",
-            "Obrigatoriedade do Cosif (Res. CMN nº 4.858/2020 e Res. BCB nº 92/2021) e demonstrações especiais na liquidação",
-            "Basileia III (PR/RWA, LCR, NSFR), Comef e segurança jurídica/operacional do SPB (Lei nº 10.214/2001)",
+            "Economia da regulação financeira: assimetria de informação, risco moral, seleção adversa e externalidade de risco sistêmico",
+            "Segmentação proporcional (S1 a S5), conglomerado prudencial e diretrizes de Basileia III / BIS (PR/RWA, LCR, NSFR e criptoativos)",
+            "Regimes de resolução (Intervenção, RAET e Liquidação Extrajudicial — Lei nº 6.024/1974) e saída ordenada",
+            "Conformidade contábil no Cosif (conciliação, perdas esperadas pela Res. CMN 4.966/21 e demonstrações especiais na liquidação)",
         ],
-        "questao_enunciado": "Na condição de Auditor do Banco Central do Brasil encarregado de avaliar riscos em instituições reguladas e infraestruturas do SFN, redija texto dissertativo (até 30 linhas) abordando necessariamente:",
+        "questao_enunciado": "Na condição de Auditor do Banco Central do Brasil diante da identificação de graves inconsistências contábeis, operacionais ou de solvência em entidade supervisionada integrante de conglomerado prudencial, responda objetivamente (20 a 30 linhas):",
         "quesitos": [
-            "a) O fundamento econômico da regulação prudencial e da atuação tempestiva do BCB para mitigar risco sistêmico e contágio;",
-            "b) Os instrumentos de resolução bancária (intervenção, RAET e liquidação extrajudicial) e os deveres contábeis correlatos no âmbito do Cosif;",
-            "c) Como a atualização das regras do SPB e do Open Finance equilibra inovação e competição com governança, liquidez e proteção aos usuários.",
+            "a) Apresente as falhas de mercado que fundamentam a regulação prudencial e explique como o princípio da proporcionalidade (segmentação S1–S5) compatibiliza competição e estabilidade no SFN;",
+            "b) Diferencie o objetivo prudencial preventivo (colchões de Basileia III / supervisão do Comef) da decretação de liquidação extrajudicial (Lei nº 6.024/1974), indicando os deveres contábeis imediatos no Cosif;",
+            "c) Explique como a regulação do SPB, do Open Finance e de novas exposições (como ativos virtuais/IPs) mitiga riscos operacionais e de contágio.",
         ],
         "esqueleto": [
-            "Parágrafo 1 (Fundamento Prudencial): Explique brevemente assimetria de informação, risco moral e externalidade sistêmica no SFN, situando o papel supervisor do BCB (Lei 4.595/64 e Basileia III).",
-            "Parágrafo 2 (Resolução e Cosif): Detalhe a saída ordenada via regimes especiais (Lei 6.024/74 / DL 2.321/87) e a exigência de escrituração fidedigna, conciliação e demonstrações especiais no Cosif.",
-            "Parágrafo 3 (SPB e Inovação Segura): Mostre como regras robustas para SPB, IPs e Open Finance (Lei 10.214/01 e Lei 12.865/13) elevam a eficiência do mercado financeiro sem fragilizar a estabilidade.",
+            "Item (a) [6–9 linhas]: Cite de imediato assimetria informacional e externalidade de contágio, explicando que a regulação proporcional calibra exigências conforme porte e relevância sistêmica.",
+            "Item (b) [7–10 linhas]: Distinga os requerimentos ex-ante de capital/liquidez (Basileia III) do regime ex-post de resolução (Lei 6.024/74) e aponte a exigência de inventário e demonstrações especiais de abertura no Cosif.",
+            "Item (c) [6–9 linhas]: Demonstre que exigências de governança, segregação de recursos em IPs e ponderadores prudenciais conservadores (padrão BIS) impedem a contaminação do SFN.",
         ],
     },
     {
-        "nome": "Economia Internacional, Câmbio e Geopolítica Econômica",
-        "formato_prova": "Dissertação Técnica / Conjuntura Internacional (30 a 45 linhas)",
-        "faixa_linhas": (30, 45),
+        "nome": "Economia Internacional, Política do Fed, Câmbio e Balanço de Pagamentos",
+        "formato_prova": "Questão Discursiva de Economia Internacional — Padrão FGV (20 a 30 linhas)",
+        "faixa_linhas": (20, 30),
         "gatilhos": [
             "balanca comercial",
             "saldo comercial",
@@ -424,6 +447,8 @@ CENARIOS_DISCURSIVOS = [
             "balanco de pagamentos",
             "reservas internacionais",
             "federal reserve",
+            "fomc",
+            "federal funds",
             "fed",
             "tarifas",
             "fluxo de capitais",
@@ -432,52 +457,29 @@ CENARIOS_DISCURSIVOS = [
             "oriente medio",
             "geopolitica",
         ],
-        "foco_banca": "Combina Economia Internacional (Mundell-Fleming, Balanço de Pagamentos, Paridade de Juros) com atualidades geopolíticas e comerciais (tarifas, EUA–China, choques energéticos), muito cobradas em textos de 35 a 45 linhas.",
-        "base_normativa": "Lei nº 14.286/2021 (Marco Legal do Câmbio), Regime de Câmbio Flutuante (tripé macroeconômico), Modelo Mundell-Fleming e Condição de Paridade Descoberta de Juros.",
+        "foco_banca": "A FGV exige rigor analítico nos modelos abertos (Mundell-Fleming, Paridade Descoberta de Juros e identidade do Balanço de Pagamentos) para avaliar como decisões do Fed e choques externos afetam o câmbio e a inflação doméstica.",
+        "base_normativa": "Lei nº 14.286/2021 (Marco Legal do Câmbio), Manual de Balanço de Pagamentos (BPM6/FMI), Modelo Mundell-Fleming e Paridade Descoberta de Juros (UIP).",
         "arcabouco": [
-            "Balanço de Pagamentos (Transações Correntes vs. Conta Financeira) e papel das Reservas Internacionais",
-            "Modelo Mundell-Fleming com mobilidade de capitais e Trilema Macroeconômico",
-            "Paridade Descoberta de Juros (diferencial Selic–Fed Funds + prêmio de risco país)",
-            "Repasse cambial (pass-through) e impactos de tarifas/choques geopolíticos nas cadeias globais",
+            "Identidade do Balanço de Pagamentos: Transações Correntes + Conta de Capital = Conta Financeira (incluindo Ativos de Reserva)",
+            "Condição de Paridade Descoberta de Juros (diferencial Selic vs. Fed Funds deduzido do prêmio de risco soberano)",
+            "Modelo Mundell-Fleming sob mobilidade de capitais e câmbio flutuante (Trilema Macroeconômico)",
+            "Repasse cambial (pass-through) ao IPCA e atuação do BCB em disfuncionalidades de liquidez (swaps cambiais e reservas)",
         ],
-        "questao_enunciado": "Considerando a inserção comercial e financeira do Brasil diante de choques externos e tensões geopolíticas recentes, redija um texto dissertativo (30 a 45 linhas) abordando necessariamente:",
+        "questao_enunciado": "Mesmo diante de saldos comerciais superavitários, economias emergentes podem enfrentar forte depreciação cambial em momentos de aperto monetário nos EUA ou elevação de incertezas globais e fiscais. Responda tecnicamente (20 a 30 linhas):",
         "quesitos": [
-            "a) A articulação entre saldo comercial, transações correntes e fluxos de capitais na determinação da taxa de câmbio;",
-            "b) Como o aperto financeiro global (Fed/Treasuries) e tarifas ou conflitos geopolíticos se transmitem à economia brasileira;",
-            "c) O papel das reservas internacionais e os limites da intervenção do BCB no regime de câmbio flutuante sob a Lei nº 14.286/2021.",
+            "a) Com base na estrutura do Balanço de Pagamentos e na paridade descoberta de juros, explique por que um superávit comercial robusto pode coexistir com depreciação nominal da moeda doméstica;",
+            "b) Analise os canais pelos quais decisões do Federal Reserve (FOMC) e choques geopolíticos afetam a inflação brasileira (pass-through) e o balanço de riscos do Copom;",
+            "c) Delimite o papel das reservas internacionais e dos instrumentos cambiais do BCB no regime de câmbio flutuante.",
         ],
         "esqueleto": [
-            "Parágrafo 1 (Balanço de Pagamentos): Situe o saldo comercial e as transações correntes no financiamento externo brasileiro e no tripé macroeconômico.",
-            "Parágrafo 2 (Choques Externos e Câmbio): Aplique a paridade descoberta de juros e Mundell-Fleming para explicar o impacto de juros globais, tarifas e tensões geopolíticas sobre câmbio e termos de troca.",
-            "Parágrafo 3 (Atuação do BCB): Detalhe o repasse cambial ao IPCA e o uso técnico de swaps/leilões de linha e reservas como amortecedores de liquidez sem fixar a taxa de câmbio.",
+            "Item (a) [7–9 linhas]: Responda na 1ª linha que o câmbio de curto prazo responde predominantemente aos fluxos da Conta Financeira e à UIP (juros externos maiores + prêmio de risco superam o efeito comercial).",
+            "Item (b) [6–9 linhas]: Explicite o repasse cambial aos bens comercializáveis/insumos e o risco de contaminação secundária das expectativas de inflação.",
+            "Item (c) [6–9 linhas]: Destaque que no câmbio flutuante o BCB não persegue meta cambial, atuando com swaps/leilões de linha apenas para corrigir disfuncionalidades de liquidez e volatilidade excessiva.",
         ],
     },
 ]
 
-CENARIO_PADRAO = {
-    "nome": "Atividade Econômica, Hiato do Produto e Produtividade",
-    "formato_prova": "Dissertação Técnica de Conjuntura Macro (30 a 45 linhas)",
-    "faixa_linhas": (30, 45),
-    "foco_banca": "A interpretação técnica de indicadores reais (PIB, IBC-Br, consumo aparente, mercado de trabalho) sustenta a avaliação do hiato do produto e das defasagens da política monetária nas discursivas da Área 2.",
-    "base_normativa": "Contabilidade Nacional (PIB pela ótica da produção, demanda e renda), Conceito de Hiato do Produto, Curva de Phillips e Produtividade Total dos Fatores (PTF).",
-    "arcabouco": [
-        "Decomposição da demanda agregada (C + I + G + X − M) e indicador de Consumo Aparente (IPEA)",
-        "Hiato do Produto (PIB efetivo vs. PIB potencial) e capacidade ociosa",
-        "Assimetria da transmissão monetária entre bens industriais (sensíveis ao crédito) e serviços",
-        "Produtividade Total dos Fatores (PTF) e formação bruta de capital fixo no crescimento não inflacionário",
-    ],
-    "questao_enunciado": "Com base nos indicadores recentes de atividade econômica e demanda interna no Brasil, redija um texto dissertativo (30 a 45 linhas) analisando necessariamente:",
-    "quesitos": [
-        "a) Como indicadores setoriais (consumo aparente industrial, IBC-Br e mercado de trabalho) auxiliam na estimação do hiato do produto;",
-        "b) Por que os efeitos defasados da taxa Selic atingem de forma heterogênea a indústria, o comércio e o setor de serviços;",
-        "c) O papel do investimento e dos ganhos de produtividade na expansão do PIB potencial sem gerar pressões inflacionárias.",
-    ],
-    "esqueleto": [
-        "Parágrafo 1 (Conceito e Indicadores): Defina hiato do produto e explique como o consumo aparente e o IBC-Br sinalizam o ritmo da demanda agregada.",
-        "Parágrafo 2 (Transmissão Setorial): Contraste a sensibilidade da indústria/bens de capital ao custo do crédito com a persistência do setor de serviços ligado à massa salarial.",
-        "Parágrafo 3 (Oferta Agregada): Conclua ressaltando que reformas de produtividade e investimento ampliam o produto potencial e reduzem o trade-off entre crescimento e inflação.",
-    ],
-}
+CENARIO_PADRAO = CENARIOS_DISCURSIVOS[1]
 
 
 def eh_ruido(titulo: str, resumo: str) -> bool:
@@ -519,7 +521,7 @@ def classificar_item(item: dict) -> dict:
         melhor_eixo = item.get("eixo_padrao", "Macroeconomia e Política Monetária")
 
     bonus_densidade = 0
-    if len(item.get("resumo", "")) >= 180:
+    if len(item.get("resumo", "")) >= 160:
         bonus_densidade += 5
     if item.get("camada") == 1:
         bonus_densidade += 12
@@ -568,21 +570,15 @@ def gerar_enquadramento_discursivo(item: dict | None) -> dict:
 
 
 def construir_ficha_repertorio(item: dict | None, enquadramento: dict) -> dict:
-    """
-    Constrói a Ficha de Banco de Repertório nos 4 pilares de prova discursiva:
-    (1) Dado/Fato atualizado, (2) Autoridade/Fonte citável,
-    (3) Exemplo prático do caso do dia, (4) Dispositivo legal/teórico aplicável.
-    """
     if not item:
         return {
             "dado": "Sem dado coletado nesta execução.",
-            "autoridade": "Banco Central do Brasil / FGV IBRE / IPEA / IFI",
+            "autoridade": "Banco Central do Brasil / FGV IBRE / IBGE / IPEA / BIS",
             "exemplo": "Aguardando leitura principal.",
             "base_legal": enquadramento.get("base_normativa", ""),
             "texto_copiar": "",
         }
 
-    # Extrai frase com número/percentual (se houver) para o pilar de Dado Estatístico
     texto_fonte = f"{item.get('previa', '')} {item.get('resumo', '')}".strip()
     sentencas = [s.strip() for s in re.split(r"(?<=[.!?])\s+", texto_fonte) if len(s.strip()) > 35]
     dado_estatistico = next((s for s in sentencas if re.search(r"\d", s)), "")
@@ -596,10 +592,10 @@ def construir_ficha_repertorio(item: dict | None, enquadramento: dict) -> dict:
     base_legal = enquadramento.get("base_normativa", "")
 
     texto_copiar = (
-        f"FICHA DE REPERTÓRIO — {item.get('eixo_bacen', '').upper()}\n"
+        f"FICHA DE REPERTÓRIO (BANCA FGV) — {item.get('eixo_bacen', '').upper()}\n"
         f"Tema: {item.get('titulo', '')}\n"
         f"1) Dado/Fato atualizado: {dado_estatistico}\n"
-        f"2) Autoridade/Fonte: {autoridade}\n"
+        f"2) Autoridade/Fonte primária: {autoridade}\n"
         f"3) Exemplo prático: {exemplo}\n"
         f"4) Base normativa/teórica: {base_legal}\n"
         f"Link oficial: {item.get('link', '')}"
