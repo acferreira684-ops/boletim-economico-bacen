@@ -302,19 +302,41 @@
       border-radius: 3px;
     }
     .checklist-box {
-      margin-top: 12px;
-      padding-top: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
       border-top: 1px dashed var(--rule);
       display: grid;
-      gap: 6px;
+      gap: 10px;
       font-size: 12.8px;
       color: var(--ink-soft);
+    }
+    .checklist-dual {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+    }
+    .check-col {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      padding: 12px 14px;
+      display: grid;
+      gap: 7px;
+      align-content: start;
+    }
+    .check-subtitle {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--burgundy);
+      margin-bottom: 2px;
     }
     .checklist-box label {
       display: flex;
       align-items: flex-start;
       gap: 8px;
       cursor: pointer;
+      line-height: 1.45;
     }
     .check-title {
       font-weight: 700;
@@ -323,6 +345,157 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
+    .disc-step-box {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .step-kicker {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 8px;
+    }
+    .step-lead {
+      font-size: 13.4px;
+      color: var(--ink);
+      margin: 0 0 12px;
+    }
+    .piramide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .pir-level {
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      padding: 10px 12px;
+    }
+    .pir-l1 { border-top: 3px solid var(--ink-soft); }
+    .pir-l2 { border-top: 3px solid var(--accent); }
+    .pir-l3 { border-top: 3px solid var(--burgundy); }
+    .pir-tag {
+      display: block;
+      font-size: 10.8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .pir-l3 .pir-tag { color: var(--burgundy); }
+    .pir-level p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .estrutura-banner {
+      font-size: 13px;
+      background: var(--surface-alt);
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      color: var(--ink);
+    }
+    .aberturas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .abertura-card {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      padding: 10px 12px;
+    }
+    .abertura-card p {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 13.4px;
+      color: var(--ink);
+    }
+    .movimentos-strip {
+      font-size: 13px;
+      background: var(--surface-alt);
+      border: 1px solid var(--rule);
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      display: grid;
+      gap: 3px;
+    }
+    .conectivos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+    .conec-card {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      padding: 8px 10px;
+    }
+    .conec-step {
+      display: block;
+      font-size: 10.8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+    .conec-card p {
+      margin: 0;
+      font-size: 12.4px;
+      color: var(--ink-soft);
+    }
+    .manuscrito-note {
+      font-size: 12.6px;
+      color: var(--ink-soft);
+      background: var(--surface-alt);
+      border-left: 3px solid var(--burgundy);
+      padding: 7px 10px;
+      margin: 0 0 8px;
+    }
+    .solucao-box {
+      margin-top: 12px;
+      border: 1px solid var(--rule-strong);
+      background: var(--bg);
+      border-radius: 2px;
+    }
+    .solucao-box summary {
+      cursor: pointer;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--surface-alt);
+    }
+    .solucao-body {
+      padding: 12px 16px 14px;
+      border-top: 1px solid var(--rule);
+    }
+    .solucao-instrucao {
+      margin: 0 0 10px;
+      font-size: 12.6px;
+      color: var(--ink-soft);
+    }
+    .folha-simulada {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 14px 18px;
+      font-family: var(--serif);
+      font-size: 14.4px;
+      line-height: 1.68;
+      color: var(--ink);
+    }
+    .solucao-p {
+      margin: 0 0 8px;
+      text-indent: 2.2em;
+      text-align: justify;
+    }
+    .solucao-p:last-child { margin-bottom: 0; }
     .disc-tag {
       display: inline-block;
       font-size: 11px;
@@ -696,7 +869,7 @@
       <h1>Boletim Econômico Diário</h1>
       <span class="masthead-role">Auditor do Banco Central &bull; Área de Economia e Finanças &bull; Banca FGV</span>
       <div class="masthead-sub">
-        <span>Sábado, 5 de dezembro de 2026 &bull; Atualizado às 11:12 (BRT)</span>
+        <span>Sábado, 5 de dezembro de 2026 &bull; Atualizado às 12:26 (BRT)</span>
         <span>Política Monetária &bull; Finanças Públicas &bull; Regulação Prudencial &bull; Mercado Financeiro</span>
       </div>
     </header>
@@ -736,7 +909,7 @@
           <section class="repertorio-box">
             <div class="rep-top">
               <div>
-                <span class="disc-tag">BANCO DE REPERTÓRIO DO DIA (4 PILARES PARA PROVA DISCURSIVA)</span>
+                <span class="disc-tag">BANCO DE REPERTÓRIO DO DIA (4 PILARES + IDEIA-GUIA PARA PROVA DISCURSIVA)</span>
                 <h3>Munição Pronta para Citar na Redação</h3>
               </div>
               <button class="ctrl-btn" type="button" id="btn-copiar-rep" onclick="copiarRepertorio()">
@@ -758,7 +931,7 @@
               </div>
               <div class="rep-item">
                 <span class="rep-label">4. Base Normativa &amp; Teórica</span>
-                <p>CF/1988 (arts. 165–169), LRF (LC nº 101/2000), Regime Fiscal Sustentável (LC nº 200/2023) e Equação da Dinâmica da Dívida Δb = (r − g)·b − s.</p>
+                <p>CF/1988 (arts. 165–169), Lei de Responsabilidade Fiscal (LC nº 101/2000), Regime Fiscal Sustentável (LC nº 200/2023), Lei nº 14.185/2021 (depósitos voluntários no BCB) e Equação Δb = (r − g)·b − s.</p>
               </div>
             </div>
           </section>
@@ -766,54 +939,130 @@
           <section class="discursiva-box">
             <div class="disc-header">
               <div class="disc-badges">
-                <span class="disc-tag">LABORATÓRIO DE DISCURSIVA &bull; BANCA FGV (PADRÃO STN / CVM &bull; ÁREA 2)</span>
-                <span class="format-pill">Questão Discursiva Técnica — Padrão FGV / STN (20 a 30 linhas)</span>
+                <span class="disc-tag">LABORATÓRIO DE DISCURSIVA &bull; MÉTODO ESTRATÉGIA CONCURSOS + BANCA FGV (ÁREA 2)</span>
+                <span class="format-pill">Questão Discursiva Fechada — Estrutura Formal Simplificada (25 a 30 linhas)</span>
               </div>
-              <h3>Enquadramento Técnico: Finanças Públicas, Dinâmica da Dívida e Política Monetária</h3>
-              <p class="disc-focus">No padrão FGV (como na STN 2024), a banca apresenta um cenário fiscal concreto e fatia a cobrança em subitens objetivos: exige a relação algébrica da dívida, a distinção rigorosa de conceitos e o canal exato de transmissão para a curva de juros e a Selic.</p>
+              <h3>Enquadramento Técnico: Finanças Públicas, NFSP (Acima/Abaixo da Linha), Dívida e Interação com o BCB</h3>
+              <p class="disc-focus">Combina exatamente o padrão cobrado nos temas fiscais da Área 2 (RAF/IFI e IS-LM) com o estilo FGV/STN: exige diferenciar resultado nominal e primário (acima e abaixo da linha), distinguir DLSP de DBGG e explicitar o efeito crowding-out / prêmio de risco sobre a Selic.</p>
+            </div>
+
+            <div class="disc-step-box">
+              <span class="step-kicker">PASSO 1 &bull; COMO CONDUZIR ANTES DE ESCREVER (PROTOCOLO DE 4 A 5 MINUTOS)</span>
+              <p class="step-lead">
+                <strong>Roteiro pré-escrita:</strong> (1) leia o comando <strong>3 vezes</strong> sublinhando verbos de ação e substantivos-chave;
+                (2) monte a <strong>Pirâmide Semântica</strong> abaixo para fixar seu fio condutor antes da 1ª linha;
+                (3) aplique a estrutura formal recomendada sem jamais numerar parágrafos (<code>1.</code>, <code>a)</code>, <code>b)</code>) nem pular linhas.
+              </p>
+              <div class="piramide-grid">
+                <div class="pir-level pir-l1">
+                  <span class="pir-tag">1. Assunto (amplo)</span>
+                  <p>Finanças Públicas e Sustentabilidade do Endividamento</p>
+                </div>
+                <div class="pir-level pir-l2">
+                  <span class="pir-tag">2. Tema (recorte específico do comando)</span>
+                  <p>Determinantes da relação dívida/PIB, critérios de apuração fiscal e reflexos sobre a política monetária</p>
+                </div>
+                <div class="pir-level pir-l3">
+                  <span class="pir-tag">3. Pressuposto Orientador / Ideia-Guia (núcleo do texto)</span>
+                  <p>Pressuposto orientador: Em contexto de juro real superior ao crescimento do produto (r &gt; g) e alta indexação à Selic, a estabilização da razão dívida/PIB depende de resultados primários estruturais recorrentes, cuja ausência pressiona a curva de juros e restringe os graus de liberdade do Banco Central.</p>
+                </div>
+              </div>
+              <div class="estrutura-banner">
+                <strong>Estrutura Formal Recomendada:</strong> Estrutura Formal Simplificada (Questão Fechada com Tópicos): dispense introdução e conclusão autônomas; responda diretamente a um quesito por parágrafo, na ordem exata dada pela banca, sem numerar/letrar os parágrafos, e inicie o último parágrafo com conectivo conclusivo (&#x27;Por fim, ...&#x27;).
+              </div>
+            </div>
+
+            <div class="disc-prompt">
+              <h4>PASSO 2 &bull; COMANDO SIMULADO DE PROVA (ESTILO AUDITOR BCB — ÁREA 2 / FGV)</h4>
+              <p>Considerando a evolução recente do endividamento público brasileiro e os mecanismos institucionais de apuração e controle fiscal, redija um texto dissertativo contínuo (25 a 30 linhas, sem numerar parágrafos) abordando, necessariamente:</p>
+              <ul class="disc-quesitos"><li>a) a distinção técnica entre resultado nominal e primário (pelos critérios acima e abaixo da linha), bem como entre DLSP e DBGG e os determinantes da razão dívida/PIB;</li><li>b) o funcionamento dos limites de despesa do Regime Fiscal Sustentável (LC nº 200/2023) e as limitações de apoiar o ajuste em receitas cíclicas ou desvinculações orçamentárias;</li><li>c) os canais pelos quais a expansão fiscal persistente pressiona a curva de juros, gera efeito &#x27;crowding-out&#x27; e condiciona a política monetária do Banco Central.</li></ul>
+            </div>
+
+            <div class="disc-step-box">
+              <span class="step-kicker">PASSO 3 &bull; COMO RESPONDER: ABERTURAS, 4 MOVIMENTOS DO PARÁGRAFO &amp; CONECTIVOS</span>
+              <div class="aberturas-grid">
+                <div class="abertura-card">
+                  <span class="rep-label">Abertura Técnica A — Conceitual / Normativa (para Estudo de Caso ou Tema Aberto)</span>
+                  <p>“A sustentabilidade intertemporal das contas públicas brasileiras é aferida pela trajetória da Dívida Bruta do Governo Geral (DBGG) e da Dívida Líquida do Setor Público (DLSP), indicadores calculados pelo Banco Central do Brasil que refletem tanto o esforço primário quanto o custo de carregamento do passivo soberano.”</p>
+                </div>
+                <div class="abertura-card">
+                  <span class="rep-label">Abertura Técnica B — Parafraseada (resume o contexto sem copiar o enunciado)</span>
+                  <p>“Trata-se de análise acerca dos condicionantes recentes do endividamento público no Brasil, em cenário marcado por déficits primários, dependência de receitas extraordinárias e debate sobre a suficiência das regras do Regime Fiscal Sustentável para estabilizar a relação dívida/PIB.”</p>
+                </div>
+              </div>
+              <div class="movimentos-strip">
+                <strong>Engenharia Interna de Cada Parágrafo (5 a 10 linhas, períodos curtos de 2 a 3 linhas):</strong>
+                <span><em>1º Tópico frasal direto</em> (responde ao quesito já na 1ª frase) &rarr; <em>2º Fundamentação</em> (lei, modelo ou equação) &rarr; <em>3º Aplicação</em> (mecanismo causal / dado concreto) &rarr; <em>4º Fechamento curto</em> (reconecta à ideia-guia).</span>
+              </div>
+              <div class="conectivos-grid">
+                <div class="conec-card"><span class="conec-step">1º Tópico / Abertura</span><p>Em primeiro lugar, no que tange a... • Inicialmente, esclareça-se que... • Em relação a...</p></div><div class="conec-card"><span class="conec-step">2º Tópico / Continuidade</span><p>Quanto a... • Ademais, no tocante a... • Acrescente-se que... • Paralelamente...</p></div><div class="conec-card"><span class="conec-step">3º Tópico / Contraste</span><p>No que concerne a... • Por sua vez... • Contudo, não obstante... • Entretanto...</p></div><div class="conec-card"><span class="conec-step">Último Tópico / Fechamento</span><p>Por fim, relativamente a... • Em face do exposto, conclui-se que... • Dessarte...</p></div>
+              </div>
             </div>
 
             <div class="disc-grid">
               <div class="disc-panel">
                 <h4>Arcabouço Teórico, Equações &amp; Normas para Citar</h4>
-                <ul class="disc-list"><li>Equação da dinâmica da dívida pública: Δb = (r − g)·b − s (diferencial juro real vs. crescimento do PIB e saldo primário)</li><li>Distinção estrita entre DLSP (deduz ativos como reservas internacionais; sensível ao câmbio) e DBGG (dívida bruta)</li><li>Resultado primário efetivo vs. estrutural (risco de apoiar metas da LC nº 200/2023 em receitas cíclicas/extrativas ou DRU)</li><li>Canal de transmissão fiscal-monetário: prêmio de risco soberano na ETTJ, elevação da taxa neutra e risco de dominância fiscal</li></ul>
+                <ul class="disc-list"><li>NFSP (Resultado Nominal vs. Primário) e apuração Acima da Linha (fluxos — STN) vs. Abaixo da Linha (variação da dívida líquida — BCB, oficial)</li><li>DBGG (bruta; governo federal, INSS e subnacionais) vs. DLSP (líquida de ativos/reservas internacionais; inclui BCB e estatais) e equação Δb = (r − g)·b − s</li><li>Regime Fiscal Sustentável (LC nº 200/2023: limite de 70% da receita líquida, banda real de 0,6% a 2,5% a.a., gatilho de 50%) frente a receitas cíclicas/DRU</li><li>Interação fiscal-monetária: deslocamento da IS, efeito crowding-out, prêmio na ETTJ, elevação do juro neutro e risco de dominância fiscal</li></ul>
               </div>
 
               <div class="disc-panel">
-                <h4>Roteiro de Resposta Direta FGV (20 a 30 linhas)</h4>
-                <ul class="disc-list"><li>Item (a) [6–9 linhas]: Abra já na 1ª frase diferenciando DBGG de DLSP (tratamento dos ativos/reservas) e escreva Δb = (r − g)·b − s, mostrando que r &gt; g exige s &gt; (r − g)·b.</li><li>Item (b) [6–9 linhas]: Responda diretamente que receitas voláteis/desvinculações não contêm o crescimento real das despesas obrigatórias, fragilizando o resultado primário estrutural.</li><li>Item (c) [7–10 linhas]: Mostre a cadeia causal: maior risco fiscal → inclinação dos juros longos (ETTJ) + depreciação cambial → maior juro neutro e expectativas mais altas → Selic mais restritiva por mais tempo.</li></ul>
+                <h4>Esqueleto Parágrafo a Parágrafo (25 a 30 linhas • Sem Numerar)</h4>
+                <ul class="disc-list"><li>1º Parágrafo (7–9 linhas • Tópico A): Sem escrever &#x27;a)&#x27;, inicie com &#x27;Em relação à apuração das contas públicas, ...&#x27;. Diferencie resultado nominal (NFSP) de primário, contraste acima da linha (STN) com abaixo da linha (BCB), distinga DBGG de DLSP e explicite Δb = (r − g)·b − s.</li><li>2º Parágrafo (8–10 linhas • Tópico B): Conecte com &#x27;Quanto às regras de contenção fiscal, ...&#x27;. Explique a regra da LC nº 200/2023 (70% da variação da receita, piso 0,6% e teto 2,5%) e mostre que receitas extrativas/cíclicas ou DRU não freiam despesas obrigatórias.</li><li>3º Parágrafo (8–10 linhas • Tópico C + Fechamento): Abra obrigatoriamente com &#x27;Por fim, no que concerne à interação com a política monetária, ...&#x27;. Mostre a expansão da demanda (IS), o efeito crowding-out, a inclinação da ETTJ, a alta da taxa neutra e a necessidade de Selic contracionista.</li></ul>
               </div>
-            </div>
-
-            <div class="disc-prompt">
-              <h4>Simulação de Questão Discursiva / Estudo de Caso (estilo FGV)</h4>
-              <p>Diante de um cenário em que o endividamento público cresce impulsionado por déficits primários recorrentes e receitas extraordinárias voláteis, responda de forma direta e fundamentada (20 a 30 linhas):</p>
-              <ul class="disc-quesitos"><li>a) Diferencie tecnicamente DLSP e DBGG e explicite, pela equação da dinâmica da dívida, a condição necessária para estabilizar a razão dívida/PIB quando a taxa real de juros supera o crescimento do produto (r &gt; g);</li><li>b) Explique por que receitas cíclicas (como royalties extrativos) ou desvinculações orçamentárias não asseguram, por si sós, a sustentabilidade intertemporal prevista no Regime Fiscal Sustentável (LC nº 200/2023);</li><li>c) Analise os mecanismos pelos quais a deterioração da percepção fiscal afeta a estrutura a termo da taxa de juros (ETTJ), a taxa neutra e a função de reação do Copom.</li></ul>
             </div>
 
             <div class="disc-scratch">
               <div class="scratch-top">
-                <label for="rascunho-discursiva"><strong>Caderno de Treino &amp; Síntese FGV:</strong> esboce sua resposta abaixo (salvo automaticamente neste dispositivo)</label>
+                <label for="rascunho-discursiva"><strong>PASSO 4 &bull; Treino Cronometrado:</strong> esboce abaixo ou redija à mão em folha de 30 linhas</label>
                 <div class="timer-bar">
                   <span class="timer-display" id="timer-display">00:00</span>
                   <button class="btn-mini-read" type="button" onclick="toggleTimer()" id="btn-timer">Iniciar tempo</button>
                   <button class="btn-mini-read" type="button" onclick="resetTimer()">Zerar</button>
-                  <span class="scratch-counter" id="contador-rascunho" data-min="20" data-max="30">0 palavras</span>
+                  <span class="scratch-counter" id="contador-rascunho" data-min="25" data-max="30">0 palavras</span>
                 </div>
               </div>
-              <textarea id="rascunho-discursiva" rows="5" placeholder="Padrão FGV: responda diretamente ao comando logo na 1ª frase de cada item (a, b, c), sem introdução genérica..."></textarea>
+              <p class="manuscrito-note">
+                <strong>Disciplina de folha definitiva:</strong> ao treinar no papel pautado (caneta preta transparente), meça o recuo de parágrafo de <strong>1,5 a 2,5 cm</strong> pela tampa da caneta, corrija erro eventual com <strong>1 traço simples</strong> (sem parênteses) e faça pausas de <strong>10 segundos nas linhas 15 e 25</strong> para manter a caligrafia legível até a linha 30.
+              </p>
+              <textarea id="rascunho-discursiva" rows="6" placeholder="Redija texto dissertativo contínuo: sem pular linhas, sem escrever a)/b)/1., abrindo cada parágrafo com conectivo + tópico frasal direto e iniciando o último parágrafo com conectivo conclusivo ('Por fim, ...')..."></textarea>
+
+              <details class="solucao-box">
+                <summary>PASSO 5 &bull; Ver Proposta de Solução Modelo (abra somente após redigir seu texto para comparar cláusula por cláusula)</summary>
+                <div class="solucao-body">
+                  <p class="solucao-instrucao">
+                    <strong>Como usar na revisão ativa:</strong> compare cada período abaixo com o seu texto, identifique onde faltou rigor terminológico, concisão ou norma legal e <strong>reescreva</strong> os períodos com falha.
+                  </p>
+                  <div class="folha-simulada">
+                    <p class="solucao-p">Em relação à mensuração do desempenho fiscal, a Lei Complementar nº 101/2000 (Lei de Responsabilidade Fiscal – LRF) exige a apuração dos resultados nominal e primário. O resultado nominal corresponde à Necessidade de Financiamento do Setor Público (NFSP), ao passo que o resultado primário exclui os encargos de juros líquidos para evidenciar o esforço fiscal corrente, podendo ambos ser medidos acima da linha, pelo confronto de receitas e despesas na Secretaria do Tesouro Nacional (STN), ou abaixo da linha, pela variação oficial da dívida líquida apurada pelo Banco Central do Brasil (BCB). No plano dos estoques, enquanto a Dívida Bruta do Governo Geral (DBGG) soma os passivos sem abater ativos, a Dívida Líquida do Setor Público (DLSP) deduz haveres financeiros como as reservas internacionais; em ambos os indicadores, quando o juro real supera o crescimento do produto, a estabilização da razão dívida/PIB exige superávits primários consistentes.</p><p class="solucao-p">Quanto aos instrumentos de ajuste, o Regime Fiscal Sustentável, instituído pela Lei Complementar nº 200/2023, vinculou o crescimento real da despesa primária a 70% da variação real da receita primária líquida, dentro de uma banda anticíclica entre 0,6% e 2,5% ao ano, reduzindo-se a proporção para 50% caso a meta primária seja descumprida. Contudo, a dependência de receitas cíclicas, como royalties do setor extrativo, ou de mecanismos de flexibilização alocativa, como a Desvinculação de Receitas da União (DRU), apresenta eficácia limitada no médio prazo. Isso ocorre porque ingressos voláteis ou extraordinários não contêm a expansão estrutural das despesas obrigatórias, mantendo vulnerável o resultado primário estrutural em fases de desaceleração econômica.</p><p class="solucao-p">Por fim, no que concerne aos reflexos sobre a atuação da autoridade monetária, déficits primários recorrentes expandem a demanda agregada — deslocando a curva IS — e elevam a percepção de risco soberano, o que inclina positivamente a estrutura a termo da taxa de juros e provoca efeito deslocamento (&#x27;crowding-out&#x27;) sobre o investimento privado. Paralelamente, a incerteza fiscal eleva a taxa de juros neutra, pressiona a taxa de câmbio e contamina as expectativas de inflação monitoradas pelo BCB. Dessarte, na ausência de consolidação fiscal crível, impõe-se ao Comitê de Política Monetária (Copom) manter a taxa Selic em patamar contracionista por período mais prolongado, o que retroalimenta o custo de carregamento da própria dívida pública.</p>
+                  </div>
+                </div>
+              </details>
+
               <div class="checklist-box">
-                <span class="check-title">Checklist de Espelho FGV (Rigor Conceitual + Concisão):</span>
-                <label><input type="checkbox" class="disc-check" data-chk="c1"> Abri cada item (a, b, c) com resposta direta já na 1ª frase, sem rodeios introdutórios?</label>
-                <label><input type="checkbox" class="disc-check" data-chk="c2"> Atendi isoladamente a todas as partes do comando (pontuação independente no espelho FGV)?</label>
-                <label><input type="checkbox" class="disc-check" data-chk="c3"> Usei a terminologia exata do BCB / FGV IBRE sem confundir pares conceituais (ex.: DLSP vs. DBGG, liquidez vs. solvência)?</label>
-                <label><input type="checkbox" class="disc-check" data-chk="c4"> Explicitei o mecanismo causal / equação + base normativa aplicável + dado concreto?</label>
-                <label><input type="checkbox" class="disc-check" data-chk="c5"> Mantive concisão na faixa (20–30 linhas), siglas por extenso na 1ª menção e norma culta?</label>
+                <span class="check-title">PASSO 6 &bull; Duplo Checklist Oficial de Revisão Final (Apresentação + Microestrutura):</span>
+                <div class="checklist-dual">
+                  <div class="check-col">
+                    <span class="check-subtitle">A. Apresentação &amp; Macroestrutura ("É Proibido Errar")</span>
+                    <label><input type="checkbox" class="disc-check" data-chk="c1"> Texto contínuo: zero linhas puladas e zero numeração/alíneas (<code>1.</code>, <code>a)</code>, <code>b)</code>) nos parágrafos?</label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c2"> Períodos curtos (2–3 linhas; troquei vírgulas longas por ponto) e parágrafos de 5–10 linhas com recuo de 1,5–2,5 cm?</label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c3"> 3ª pessoa impessoal (sem superlativos) e zero cópia literal do enunciado ou dos textos motivadores?</label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c4"> Siglas por extenso na 1ª menção, leis pela LC 95/1998 (<code>art. 9º</code>, <code>art. 10</code>) e rasura só com 1 traço simples?</label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c5"> Todos os quesitos respondidos na ordem dada, faixa de 25–30 linhas e conectivo conclusivo abrindo o último parágrafo?</label>
+                  </div>
+                  <div class="check-col">
+                    <span class="check-subtitle">B. Microestrutura Gramatical ("Os Erros Campeões")</span>
+                    <label><input type="checkbox" class="disc-check" data-chk="c6"> Pontuação: nenhuma vírgula separando sujeito de verbo nem verbo de complemento?</label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c7"> Concordância: <code>haver</code> (existir) e <code>fazer</code> (tempo) no singular; <code>se</code> apassivador concordando no plural?</label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c8"> Regência e crase: <code>implicar</code> direto (sem <em>em</em>), <code>preferir X a Y</code>, <code>visar/obedecer a</code> e zero crase antes de masculino/verbo/plural sem artigo?</label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c9"> Pronomes: zero frase iniciada por pronome átono (<code>Trata-se</code>, nunca <em>Se trata</em>), <code>cujo</code> sem artigo e zero uso de <code>o mesmo</code> como pronome?</label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c10"> Coesão e léxico: <code>em que</code> (não <code>onde</code>) para situações abstratas, sem repetir conectivo e paralelismo sintático preservado?</label>
+                  </div>
+                </div>
               </div>
             </div>
           </section>
         </article>
-        <script>const FICHA_REPERTORIO_TEXTO = "FICHA DE REPERTÓRIO (BANCA FGV) — FINANÇAS PÚBLICAS E DINÂMICA DA DÍVIDA\nTema: Evolução da dívida líquida do setor público: déficit primário ou taxa de juros?\n1) Dado/Fato atualizado: Os resultados indicam que o crescimento da dívida pública decorreu menos dos juros elevados e mais dos déficits primários recorrentes, que ampliaram o endividamento e elevaram permanentemente o esforço fiscal necessário para evitar uma t…\n2) Autoridade/Fonte primária: FGV IBRE — Blog do IBRE (Destaque FGV IBRE)\n3) Exemplo prático: Caso concreto: “Evolução da dívida líquida do setor público: déficit primário ou taxa de juros?” — aplicável ao eixo Finanças Públicas e Dinâmica da Dívida.\n4) Base normativa/teórica: CF/1988 (arts. 165–169), LRF (LC nº 101/2000), Regime Fiscal Sustentável (LC nº 200/2023) e Equação da Dinâmica da Dívida Δb = (r − g)·b − s.\nLink oficial: https://blogdoibre.fgv.br/posts/evolucao-da-divida-liquida-do-setor-publico-deficit-primario-ou-taxa-de-juros";</script>
+        <script>const FICHA_REPERTORIO_TEXTO = "FICHA DE REPERTÓRIO & CONDUÇÃO — FINANÇAS PÚBLICAS E DINÂMICA DA DÍVIDA\nLeitura: Evolução da dívida líquida do setor público: déficit primário ou taxa de juros?\n1) Dado/Fato atualizado: Os resultados indicam que o crescimento da dívida pública decorreu menos dos juros elevados e mais dos déficits primários recorrentes, que ampliaram o endividamento e elevaram permanentemente o esforço fiscal necessário para evitar uma t…\n2) Autoridade/Fonte primária: FGV IBRE — Blog do IBRE (Destaque FGV IBRE)\n3) Exemplo prático: Caso concreto: “Evolução da dívida líquida do setor público: déficit primário ou taxa de juros?” — aplicável ao eixo Finanças Públicas e Dinâmica da Dívida.\n4) Base normativa/teórica: CF/1988 (arts. 165–169), Lei de Responsabilidade Fiscal (LC nº 101/2000), Regime Fiscal Sustentável (LC nº 200/2023), Lei nº 14.185/2021 (depósitos voluntários no BCB) e Equação Δb = (r − g)·b − s.\n5) Ideia-guia p/ Discursiva: Pressuposto orientador: Em contexto de juro real superior ao crescimento do produto (r > g) e alta indexação à Selic, a estabilização da razão dívida/PIB depende de resultados primários estruturais recorrentes, cuja ausência pressiona a curva de juros e restringe os graus de liberdade do Banco Central.\nLink oficial: https://blogdoibre.fgv.br/posts/evolucao-da-divida-liquida-do-setor-publico-deficit-primario-ou-taxa-de-juros";</script>
         
 
     <div class="main-grid">
@@ -1174,44 +1423,44 @@
       <div class="glossary-grid">
         
                 <div class="glossary-card">
-                  <h4>Dinâmica da Dívida Pública e Resultado Primário</h4>
-                  <p class="gloss-def">Pela restrição orçamentária intertemporal, Δb = (r − g)·b − s: quando o juro real (r) supera o crescimento do PIB (g), requerem-se superávits primários (s) recorrentes para estabilizar a razão dívida/PIB.</p>
-                  <p class="gloss-quote"><strong>Uso na discursiva:</strong> “Sob a condição r &gt; g, déficits primários persistentes acionam o componente endógeno da equação da dívida pública, elevando o superávit estabilizador requerido nos exercícios subsequentes.”</p>
+                  <h4>NFSP, Resultado Primário/Nominal e Critérios Acima vs. Abaixo da Linha</h4>
+                  <p class="gloss-def">O resultado nominal equivale à Necessidade de Financiamento do Setor Público (NFSP); excluídos os juros nominais sobre a dívida líquida, obtém-se o resultado primário. O Tesouro (STN) apura &#x27;acima da linha&#x27; (fluxos de receitas menos despesas) e o BCB apura &#x27;abaixo da linha&#x27; (variação do estoque da dívida líquida — resultado oficial).</p>
+                  <p class="gloss-quote"><strong>Uso na discursiva:</strong> “Enquanto o critério acima da linha evidencia a execução orçamentária de receitas e despesas primárias, a apuração abaixo da linha pelo Banco Central do Brasil mensura oficialmente a variação patrimonial da dívida líquida.”</p>
                 </div>
                 
 
                 <div class="glossary-card">
-                  <h4>Balança Comercial, Câmbio e Pass-Through</h4>
-                  <p class="gloss-def">Superávits comerciais sustentam as Transações Correntes, mas choques na Conta Financeira ou tensões geopolíticas depreciam o câmbio nominal e geram repasse cambial (pass-through) aos bens comercializáveis.</p>
-                  <p class="gloss-quote"><strong>Uso na discursiva:</strong> “Superávits comerciais expressivos atenuam a restrição externa, porém não impedem depreciações cambiais decorrentes de saídas líquidas na conta financeira e seu subsequente pass-through ao IPCA.”</p>
+                  <h4>Regime Fiscal Sustentável (LC nº 200/2023) e DRU</h4>
+                  <p class="gloss-def">Na LC nº 200/2023, o crescimento real da despesa primária limita-se a 70% da variação real da receita primária líquida (50% em caso de descumprimento da meta), respeitados o piso de 0,6% a.a. e o teto de 2,5% a.a., conferindo caráter anticíclico à regra.</p>
+                  <p class="gloss-quote"><strong>Uso na discursiva:</strong> “Embora a combinação de limites reais de despesa (0,6% a 2,5% ao ano) confira anticiclicidade ao Regime Fiscal Sustentável, o apoio em receitas cíclicas não mitiga a expansão estrutural dos gastos obrigatórios.”</p>
                 </div>
                 
 
                 <div class="glossary-card">
-                  <h4>Indicadores do IBGE: PIB, Produção Industrial e PNAD Contínua</h4>
-                  <p class="gloss-def">Os releases do IBGE mensuram o lado real da economia: Contas Nacionais Trimestrais (PIB), PIM-PF (indústria) e PNAD Contínua (desocupação e subutilização da força de trabalho), essenciais para o BCB estimar o hiato do produto e a NAIRU.</p>
-                  <p class="gloss-quote"><strong>Uso na discursiva:</strong> “A combinação de baixa taxa de desocupação na PNAD Contínua com moderação na produção industrial evidencia a transmissão heterogênea da política monetária entre o mercado de trabalho e o setor manufatureiro.”</p>
+                  <h4>Indicadores do IBGE (PIB, Indústria e PNAD) e Lei de Okun</h4>
+                  <p class="gloss-def">As divulgações do IBGE e do IPEA medem a absorção interna e o mercado de trabalho. Pela Lei de Okun e pela Curva de Phillips, o desaquecimento do PIB acima ou abaixo do potencial altera o desemprego e condiciona a inflação de serviços.</p>
+                  <p class="gloss-quote"><strong>Uso na discursiva:</strong> “À luz da Lei de Okun e da Curva de Phillips, a persistência de baixa taxa de desocupação na PNAD Contínua sustenta a massa salarial real e retarda a desinflação dos serviços subjacentes.”</p>
                 </div>
                 
 
                 <div class="glossary-card">
-                  <h4>Sistema de Pagamentos Brasileiro (SPB), Pix, Open Finance e Drex</h4>
-                  <p class="gloss-def">Infraestruturas reguladas pelas Leis nº 10.214/2001 e nº 12.865/2013 que asseguram liquidação final, interoperabilidade, competição bancária e mitigação de risco operacional e de liquidação.</p>
-                  <p class="gloss-quote"><strong>Uso na discursiva:</strong> “A evolução regulatória do SPB e das instituições de pagamento concilia ganhos de eficiência competitiva com salvaguardas estritas de governança, segregação patrimonial e gestão de risco operacional.”</p>
+                  <h4>Regime de Metas Contínuas, Autonomia (LC 179) e Regra de Taylor</h4>
+                  <p class="gloss-def">Sob a LC nº 179/2021 (mandatos fixos não coincidentes) e o Decreto nº 12.079/2024 (meta contínua em janelas móveis de 12 meses), o Copom calibra a Selic segundo desvios das expectativas de inflação frente à meta e do hiato do produto (Regra de Taylor).</p>
+                  <p class="gloss-quote"><strong>Uso na discursiva:</strong> “A autonomia operacional conferida pela Lei Complementar nº 179/2021 reduz o viés inflacionário e reforça a ancoragem das expectativas, permitindo menor taxa de juros estrutural no longo prazo.”</p>
                 </div>
                 
 
                 <div class="glossary-card">
-                  <h4>Estabilidade Financeira, Comef e Basileia III</h4>
-                  <p class="gloss-def">O Comitê de Estabilidade Financeira (Comef) calibra instrumentos macroprudenciais (como o Adicional Contracíclico de Capital Principal) e avalia solvência (PR/RWA) e liquidez (LCR e NSFR) no REF.</p>
-                  <p class="gloss-quote"><strong>Uso na discursiva:</strong> “Os colchões prudenciais de capital e os índices de liquidez de curto e longo prazo (LCR e NSFR) de Basileia III fortalecem a resiliência do SFN frente a choques adversos.”</p>
+                  <h4>Dívida Líquida do Setor Público (DLSP) vs. DBGG</h4>
+                  <p class="gloss-def">A Dívida Bruta do Governo Geral (DBGG) abrange as obrigações do governo federal, INSS, estados e municípios sem deduzir ativos; já a Dívida Líquida do Setor Público (DLSP) consolida setor público não financeiro e BCB deduzindo ativos financeiros (como reservas internacionais), sendo sensível ao câmbio.</p>
+                  <p class="gloss-quote"><strong>Uso na discursiva:</strong> “Em razão da elevada indexação do estoque mobiliário à taxa Selic, aumentos na taxa básica impactam diretamente os juros nominais apropriados e pressionam tanto a DBGG quanto a DLSP em proporção do PIB.”</p>
                 </div>
                 
 
                 <div class="glossary-card">
-                  <h4>Dominância Fiscal e Estrutura a Termo de Juros (ETTJ)</h4>
-                  <p class="gloss-def">A deterioração da percepção de solvência fiscal inclina positivamente os vértices longos da ETTJ, eleva a taxa neutra e, no limite teórico (dominância fiscal), inverte o efeito desinflacionário da alta de juros.</p>
-                  <p class="gloss-quote"><strong>Uso na discursiva:</strong> “A incerteza quanto ao cumprimento do Regime Fiscal Sustentável adiciona prêmio de risco aos vértices longos da ETTJ, encarecendo o crédito e reduzindo a potência da política monetária.”</p>
+                  <h4>Política Monetária Global (Fed), Mundell-Fleming e Câmbio</h4>
+                  <p class="gloss-def">No modelo Mundell-Fleming com mobilidade de capitais e câmbio flutuante, choques nos juros externos (Fed) ou no prêmio de risco deslocam fluxos na Conta Financeira pela paridade descoberta de juros, alterando o câmbio e o repasse (pass-through) ao IPCA.</p>
+                  <p class="gloss-quote"><strong>Uso na discursiva:</strong> “Sob câmbio flutuante e livre mobilidade de capitais, o diferencial de juros ajustado pelo risco governa os fluxos financeiros de curto prazo, podendo depreciar a moeda mesmo na presença de superávit comercial.”</p>
                 </div>
                 
       </div>

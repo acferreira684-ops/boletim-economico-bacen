@@ -27,6 +27,7 @@ import webbrowser
 import xml.etree.ElementTree as ET
 
 from analisador_bacen import (
+    CONECTIVOS_GUIA,
     classificar_item,
     construir_ficha_repertorio,
     extrair_glossario_da_edicao,
@@ -618,6 +619,15 @@ def renderizar_html(
         lista_esqueleto = "".join(f"<li>{e(p)}</li>" for p in enquadramento.get("esqueleto", []))
         min_l, max_l = enquadramento.get("faixa_linhas", (25, 30))
         formato_prova = enquadramento.get("formato_prova", "Texto Dissertativo (até 30 linhas)")
+        estrutura_rec = enquadramento.get("estrutura_recomendada", "")
+        piramide = enquadramento.get("piramide", {})
+        aberturas = enquadramento.get("aberturas", {})
+        proposta_solucao = enquadramento.get("proposta_solucao", [])
+        html_conectivos = "".join(
+            f'<div class="conec-card"><span class="conec-step">{e(etapa)}</span><p>{e(exemplos)}</p></div>'
+            for etapa, exemplos in CONECTIVOS_GUIA
+        )
+        html_solucao = "".join(f'<p class="solucao-p">{e(par)}</p>' for par in proposta_solucao)
         repertorio_js = json.dumps(ficha_repertorio.get("texto_copiar", ""), ensure_ascii=False)
 
         bloco_principal = f"""
@@ -648,7 +658,7 @@ def renderizar_html(
           <section class="repertorio-box">
             <div class="rep-top">
               <div>
-                <span class="disc-tag">BANCO DE REPERTÓRIO DO DIA (4 PILARES PARA PROVA DISCURSIVA)</span>
+                <span class="disc-tag">BANCO DE REPERTÓRIO DO DIA (4 PILARES + IDEIA-GUIA PARA PROVA DISCURSIVA)</span>
                 <h3>Munição Pronta para Citar na Redação</h3>
               </div>
               <button class="ctrl-btn" type="button" id="btn-copiar-rep" onclick="copiarRepertorio()">
@@ -678,11 +688,64 @@ def renderizar_html(
           <section class="discursiva-box">
             <div class="disc-header">
               <div class="disc-badges">
-                <span class="disc-tag">LABORATÓRIO DE DISCURSIVA &bull; BANCA FGV (PADRÃO STN / CVM &bull; ÁREA 2)</span>
+                <span class="disc-tag">LABORATÓRIO DE DISCURSIVA &bull; MÉTODO ESTRATÉGIA CONCURSOS + BANCA FGV (ÁREA 2)</span>
                 <span class="format-pill">{e(formato_prova)}</span>
               </div>
               <h3>Enquadramento Técnico: {e(enquadramento['nome'])}</h3>
               <p class="disc-focus">{e(enquadramento['foco_banca'])}</p>
+            </div>
+
+            <div class="disc-step-box">
+              <span class="step-kicker">PASSO 1 &bull; COMO CONDUZIR ANTES DE ESCREVER (PROTOCOLO DE 4 A 5 MINUTOS)</span>
+              <p class="step-lead">
+                <strong>Roteiro pré-escrita:</strong> (1) leia o comando <strong>3 vezes</strong> sublinhando verbos de ação e substantivos-chave;
+                (2) monte a <strong>Pirâmide Semântica</strong> abaixo para fixar seu fio condutor antes da 1ª linha;
+                (3) aplique a estrutura formal recomendada sem jamais numerar parágrafos (<code>1.</code>, <code>a)</code>, <code>b)</code>) nem pular linhas.
+              </p>
+              <div class="piramide-grid">
+                <div class="pir-level pir-l1">
+                  <span class="pir-tag">1. Assunto (amplo)</span>
+                  <p>{e(piramide.get('assunto', ''))}</p>
+                </div>
+                <div class="pir-level pir-l2">
+                  <span class="pir-tag">2. Tema (recorte específico do comando)</span>
+                  <p>{e(piramide.get('tema', ''))}</p>
+                </div>
+                <div class="pir-level pir-l3">
+                  <span class="pir-tag">3. Pressuposto Orientador / Ideia-Guia (núcleo do texto)</span>
+                  <p>{e(piramide.get('ideia_guia', ''))}</p>
+                </div>
+              </div>
+              <div class="estrutura-banner">
+                <strong>Estrutura Formal Recomendada:</strong> {e(estrutura_rec)}
+              </div>
+            </div>
+
+            <div class="disc-prompt">
+              <h4>PASSO 2 &bull; COMANDO SIMULADO DE PROVA (ESTILO AUDITOR BCB — ÁREA 2 / FGV)</h4>
+              <p>{e(enquadramento['questao_enunciado'])}</p>
+              <ul class="disc-quesitos">{lista_quesitos}</ul>
+            </div>
+
+            <div class="disc-step-box">
+              <span class="step-kicker">PASSO 3 &bull; COMO RESPONDER: ABERTURAS, 4 MOVIMENTOS DO PARÁGRAFO &amp; CONECTIVOS</span>
+              <div class="aberturas-grid">
+                <div class="abertura-card">
+                  <span class="rep-label">Abertura Técnica A — Conceitual / Normativa (para Estudo de Caso ou Tema Aberto)</span>
+                  <p>“{e(aberturas.get('conceitual', ''))}”</p>
+                </div>
+                <div class="abertura-card">
+                  <span class="rep-label">Abertura Técnica B — Parafraseada (resume o contexto sem copiar o enunciado)</span>
+                  <p>“{e(aberturas.get('parafraseada', ''))}”</p>
+                </div>
+              </div>
+              <div class="movimentos-strip">
+                <strong>Engenharia Interna de Cada Parágrafo (5 a 10 linhas, períodos curtos de 2 a 3 linhas):</strong>
+                <span><em>1º Tópico frasal direto</em> (responde ao quesito já na 1ª frase) &rarr; <em>2º Fundamentação</em> (lei, modelo ou equação) &rarr; <em>3º Aplicação</em> (mecanismo causal / dado concreto) &rarr; <em>4º Fechamento curto</em> (reconecta à ideia-guia).</span>
+              </div>
+              <div class="conectivos-grid">
+                {html_conectivos}
+              </div>
             </div>
 
             <div class="disc-grid">
@@ -692,20 +755,14 @@ def renderizar_html(
               </div>
 
               <div class="disc-panel">
-                <h4>Roteiro de Resposta Direta FGV ({min_l} a {max_l} linhas)</h4>
+                <h4>Esqueleto Parágrafo a Parágrafo ({min_l} a {max_l} linhas • Sem Numerar)</h4>
                 <ul class="disc-list">{lista_esqueleto}</ul>
               </div>
             </div>
 
-            <div class="disc-prompt">
-              <h4>Simulação de Questão Discursiva / Estudo de Caso (estilo FGV)</h4>
-              <p>{e(enquadramento['questao_enunciado'])}</p>
-              <ul class="disc-quesitos">{lista_quesitos}</ul>
-            </div>
-
             <div class="disc-scratch">
               <div class="scratch-top">
-                <label for="rascunho-discursiva"><strong>Caderno de Treino &amp; Síntese FGV:</strong> esboce sua resposta abaixo (salvo automaticamente neste dispositivo)</label>
+                <label for="rascunho-discursiva"><strong>PASSO 4 &bull; Treino Cronometrado:</strong> esboce abaixo ou redija à mão em folha de 30 linhas</label>
                 <div class="timer-bar">
                   <span class="timer-display" id="timer-display">00:00</span>
                   <button class="btn-mini-read" type="button" onclick="toggleTimer()" id="btn-timer">Iniciar tempo</button>
@@ -713,14 +770,43 @@ def renderizar_html(
                   <span class="scratch-counter" id="contador-rascunho" data-min="{min_l}" data-max="{max_l}">0 palavras</span>
                 </div>
               </div>
-              <textarea id="rascunho-discursiva" rows="5" placeholder="Padrão FGV: responda diretamente ao comando logo na 1ª frase de cada item (a, b, c), sem introdução genérica..."></textarea>
+              <p class="manuscrito-note">
+                <strong>Disciplina de folha definitiva:</strong> ao treinar no papel pautado (caneta preta transparente), meça o recuo de parágrafo de <strong>1,5 a 2,5 cm</strong> pela tampa da caneta, corrija erro eventual com <strong>1 traço simples</strong> (sem parênteses) e faça pausas de <strong>10 segundos nas linhas 15 e 25</strong> para manter a caligrafia legível até a linha 30.
+              </p>
+              <textarea id="rascunho-discursiva" rows="6" placeholder="Redija texto dissertativo contínuo: sem pular linhas, sem escrever a)/b)/1., abrindo cada parágrafo com conectivo + tópico frasal direto e iniciando o último parágrafo com conectivo conclusivo ('Por fim, ...')..."></textarea>
+
+              <details class="solucao-box">
+                <summary>PASSO 5 &bull; Ver Proposta de Solução Modelo (abra somente após redigir seu texto para comparar cláusula por cláusula)</summary>
+                <div class="solucao-body">
+                  <p class="solucao-instrucao">
+                    <strong>Como usar na revisão ativa:</strong> compare cada período abaixo com o seu texto, identifique onde faltou rigor terminológico, concisão ou norma legal e <strong>reescreva</strong> os períodos com falha.
+                  </p>
+                  <div class="folha-simulada">
+                    {html_solucao}
+                  </div>
+                </div>
+              </details>
+
               <div class="checklist-box">
-                <span class="check-title">Checklist de Espelho FGV (Rigor Conceitual + Concisão):</span>
-                <label><input type="checkbox" class="disc-check" data-chk="c1"> Abri cada item (a, b, c) com resposta direta já na 1ª frase, sem rodeios introdutórios?</label>
-                <label><input type="checkbox" class="disc-check" data-chk="c2"> Atendi isoladamente a todas as partes do comando (pontuação independente no espelho FGV)?</label>
-                <label><input type="checkbox" class="disc-check" data-chk="c3"> Usei a terminologia exata do BCB / FGV IBRE sem confundir pares conceituais (ex.: DLSP vs. DBGG, liquidez vs. solvência)?</label>
-                <label><input type="checkbox" class="disc-check" data-chk="c4"> Explicitei o mecanismo causal / equação + base normativa aplicável + dado concreto?</label>
-                <label><input type="checkbox" class="disc-check" data-chk="c5"> Mantive concisão na faixa ({min_l}–{max_l} linhas), siglas por extenso na 1ª menção e norma culta?</label>
+                <span class="check-title">PASSO 6 &bull; Duplo Checklist Oficial de Revisão Final (Apresentação + Microestrutura):</span>
+                <div class="checklist-dual">
+                  <div class="check-col">
+                    <span class="check-subtitle">A. Apresentação &amp; Macroestrutura ("É Proibido Errar")</span>
+                    <label><input type="checkbox" class="disc-check" data-chk="c1"> Texto contínuo: zero linhas puladas e zero numeração/alíneas (<code>1.</code>, <code>a)</code>, <code>b)</code>) nos parágrafos?</label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c2"> Períodos curtos (2–3 linhas; troquei vírgulas longas por ponto) e parágrafos de 5–10 linhas com recuo de 1,5–2,5 cm?</label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c3"> 3ª pessoa impessoal (sem superlativos) e zero cópia literal do enunciado ou dos textos motivadores?</label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c4"> Siglas por extenso na 1ª menção, leis pela LC 95/1998 (<code>art. 9º</code>, <code>art. 10</code>) e rasura só com 1 traço simples?</label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c5"> Todos os quesitos respondidos na ordem dada, faixa de {min_l}–{max_l} linhas e conectivo conclusivo abrindo o último parágrafo?</label>
+                  </div>
+                  <div class="check-col">
+                    <span class="check-subtitle">B. Microestrutura Gramatical ("Os Erros Campeões")</span>
+                    <label><input type="checkbox" class="disc-check" data-chk="c6"> Pontuação: nenhuma vírgula separando sujeito de verbo nem verbo de complemento?</label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c7"> Concordância: <code>haver</code> (existir) e <code>fazer</code> (tempo) no singular; <code>se</code> apassivador concordando no plural?</label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c8"> Regência e crase: <code>implicar</code> direto (sem <em>em</em>), <code>preferir X a Y</code>, <code>visar/obedecer a</code> e zero crase antes de masculino/verbo/plural sem artigo?</label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c9"> Pronomes: zero frase iniciada por pronome átono (<code>Trata-se</code>, nunca <em>Se trata</em>), <code>cujo</code> sem artigo e zero uso de <code>o mesmo</code> como pronome?</label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c10"> Coesão e léxico: <code>em que</code> (não <code>onde</code>) para situações abstratas, sem repetir conectivo e paralelismo sintático preservado?</label>
+                  </div>
+                </div>
               </div>
             </div>
           </section>
@@ -1151,19 +1237,41 @@ def renderizar_html(
       border-radius: 3px;
     }}
     .checklist-box {{
-      margin-top: 12px;
-      padding-top: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
       border-top: 1px dashed var(--rule);
       display: grid;
-      gap: 6px;
+      gap: 10px;
       font-size: 12.8px;
       color: var(--ink-soft);
+    }}
+    .checklist-dual {{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+    }}
+    .check-col {{
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      padding: 12px 14px;
+      display: grid;
+      gap: 7px;
+      align-content: start;
+    }}
+    .check-subtitle {{
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--burgundy);
+      margin-bottom: 2px;
     }}
     .checklist-box label {{
       display: flex;
       align-items: flex-start;
       gap: 8px;
       cursor: pointer;
+      line-height: 1.45;
     }}
     .check-title {{
       font-weight: 700;
@@ -1172,6 +1280,157 @@ def renderizar_html(
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }}
+    .disc-step-box {{
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }}
+    .step-kicker {{
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 8px;
+    }}
+    .step-lead {{
+      font-size: 13.4px;
+      color: var(--ink);
+      margin: 0 0 12px;
+    }}
+    .piramide-grid {{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }}
+    .pir-level {{
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      padding: 10px 12px;
+    }}
+    .pir-l1 {{ border-top: 3px solid var(--ink-soft); }}
+    .pir-l2 {{ border-top: 3px solid var(--accent); }}
+    .pir-l3 {{ border-top: 3px solid var(--burgundy); }}
+    .pir-tag {{
+      display: block;
+      font-size: 10.8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }}
+    .pir-l3 .pir-tag {{ color: var(--burgundy); }}
+    .pir-level p {{
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink);
+    }}
+    .estrutura-banner {{
+      font-size: 13px;
+      background: var(--surface-alt);
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      color: var(--ink);
+    }}
+    .aberturas-grid {{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }}
+    .abertura-card {{
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      padding: 10px 12px;
+    }}
+    .abertura-card p {{
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 13.4px;
+      color: var(--ink);
+    }}
+    .movimentos-strip {{
+      font-size: 13px;
+      background: var(--surface-alt);
+      border: 1px solid var(--rule);
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      display: grid;
+      gap: 3px;
+    }}
+    .conectivos-grid {{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }}
+    .conec-card {{
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      padding: 8px 10px;
+    }}
+    .conec-step {{
+      display: block;
+      font-size: 10.8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }}
+    .conec-card p {{
+      margin: 0;
+      font-size: 12.4px;
+      color: var(--ink-soft);
+    }}
+    .manuscrito-note {{
+      font-size: 12.6px;
+      color: var(--ink-soft);
+      background: var(--surface-alt);
+      border-left: 3px solid var(--burgundy);
+      padding: 7px 10px;
+      margin: 0 0 8px;
+    }}
+    .solucao-box {{
+      margin-top: 12px;
+      border: 1px solid var(--rule-strong);
+      background: var(--bg);
+      border-radius: 2px;
+    }}
+    .solucao-box summary {{
+      cursor: pointer;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--surface-alt);
+    }}
+    .solucao-body {{
+      padding: 12px 16px 14px;
+      border-top: 1px solid var(--rule);
+    }}
+    .solucao-instrucao {{
+      margin: 0 0 10px;
+      font-size: 12.6px;
+      color: var(--ink-soft);
+    }}
+    .folha-simulada {{
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 14px 18px;
+      font-family: var(--serif);
+      font-size: 14.4px;
+      line-height: 1.68;
+      color: var(--ink);
+    }}
+    .solucao-p {{
+      margin: 0 0 8px;
+      text-indent: 2.2em;
+      text-align: justify;
+    }}
+    .solucao-p:last-child {{ margin-bottom: 0; }}
     .disc-tag {{
       display: inline-block;
       font-size: 11px;
