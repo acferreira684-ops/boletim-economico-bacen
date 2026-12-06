@@ -6,6 +6,13 @@
       "atualizado_em": "2026-12-05T16:31:07.138277-03:00",
       "principal_link": "https://blogdoibre.fgv.br/posts/evolucao-da-divida-liquida-do-setor-publico-deficit-primario-ou-taxa-de-juros",
       "principal_titulo": "Evolução da dívida líquida do setor público: déficit primário ou taxa de juros?"
+    },
+    {
+      "numero": 2,
+      "data": "2026-12-06",
+      "atualizado_em": "2026-12-06T07:48:04.068849-03:00",
+      "principal_link": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21309",
+      "principal_titulo": "BC - Copom Comunicado - 282ª Reunião - Copom mantém a taxa Selic em 13,75% a.a."
     }
   ],
   "principais_usadas": [
@@ -13,6 +20,11 @@
       "data": "2026-12-05",
       "link": "https://blogdoibre.fgv.br/posts/evolucao-da-divida-liquida-do-setor-publico-deficit-primario-ou-taxa-de-juros",
       "titulo": "Evolução da dívida líquida do setor público: déficit primário ou taxa de juros?"
+    },
+    {
+      "data": "2026-12-06",
+      "link": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21309",
+      "titulo": "BC - Copom Comunicado - 282ª Reunião - Copom mantém a taxa Selic em 13,75% a.a."
     }
   ],
   "vistos_pela_primeira_vez": {
