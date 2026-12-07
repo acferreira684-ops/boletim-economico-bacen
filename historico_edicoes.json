@@ -13,6 +13,13 @@
       "atualizado_em": "2026-12-06T07:48:04.068849-03:00",
       "principal_link": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21309",
       "principal_titulo": "BC - Copom Comunicado - 282ª Reunião - Copom mantém a taxa Selic em 13,75% a.a."
+    },
+    {
+      "numero": 3,
+      "data": "2026-12-07",
+      "atualizado_em": "2026-12-07T08:05:49.208634-03:00",
+      "principal_link": "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/11/estimativa-preliminar-do-resultado-primario-do-governo-central-em-outubro-de-2026/",
+      "principal_titulo": "Estimativa preliminar do resultado primário do governo central em outubro de 2026"
     }
   ],
   "principais_usadas": [
@@ -25,6 +32,11 @@
       "data": "2026-12-06",
       "link": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21309",
       "titulo": "BC - Copom Comunicado - 282ª Reunião - Copom mantém a taxa Selic em 13,75% a.a."
+    },
+    {
+      "data": "2026-12-07",
+      "link": "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/11/estimativa-preliminar-do-resultado-primario-do-governo-central-em-outubro-de-2026/",
+      "titulo": "Estimativa preliminar do resultado primário do governo central em outubro de 2026"
     }
   ],
   "vistos_pela_primeira_vez": {
@@ -32,6 +44,7 @@
     "https://blogdoibre.fgv.br/posts/uma-dru-do-petroleo-para-ajudar-no-ajuste-fiscal": "2026-12-05",
     "https://blogdoibre.fgv.br/posts/brasil-e-estados-unidos-o-que-o-saldo-comercial-nao-revela": "2026-12-05",
     "https://blogdoibre.fgv.br/posts/de-cada-r-100-de-producao-gerada-pela-demanda-nordestina-r-26-ficam-fora-da-regiao": "2026-12-05",
-    "https://blogdoibre.fgv.br/posts/com-nova-cesta-inflacao-simulada-ficaria-abaixo-do-teto-da-meta": "2026-12-05"
+    "https://blogdoibre.fgv.br/posts/com-nova-cesta-inflacao-simulada-ficaria-abaixo-do-teto-da-meta": "2026-12-05",
+    "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21309": "2026-12-06"
   }
 }
