@@ -27,6 +27,13 @@
       "atualizado_em": "2026-12-08T07:53:05.846807-03:00",
       "principal_link": "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/balanco-de-pagamentos-reservas-internacionais-balanca-comercial-comercio-internacional-e-taxa-de-cambio/",
       "principal_titulo": "Balanço de pagamentos, reservas internacionais, balança comercial, comércio internacional e taxa de câmbio"
+    },
+    {
+      "numero": 5,
+      "data": "2026-12-09",
+      "atualizado_em": "2026-12-09T08:36:47.685625-03:00",
+      "principal_link": "https://www.bcb.gov.br/publicacoes/ref/202610",
+      "principal_titulo": "BC - REF: outubro/2026"
     }
   ],
   "principais_usadas": [
@@ -49,6 +56,11 @@
       "data": "2026-12-08",
       "link": "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/balanco-de-pagamentos-reservas-internacionais-balanca-comercial-comercio-internacional-e-taxa-de-cambio/",
       "titulo": "Balanço de pagamentos, reservas internacionais, balança comercial, comércio internacional e taxa de câmbio"
+    },
+    {
+      "data": "2026-12-09",
+      "link": "https://www.bcb.gov.br/publicacoes/ref/202610",
+      "titulo": "BC - REF: outubro/2026"
     }
   ],
   "vistos_pela_primeira_vez": {
@@ -58,6 +70,8 @@
     "https://blogdoibre.fgv.br/posts/de-cada-r-100-de-producao-gerada-pela-demanda-nordestina-r-26-ficam-fora-da-regiao": "2026-12-05",
     "https://blogdoibre.fgv.br/posts/com-nova-cesta-inflacao-simulada-ficaria-abaixo-do-teto-da-meta": "2026-12-05",
     "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21309": "2026-12-06",
-    "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/11/estimativa-preliminar-do-resultado-primario-do-governo-central-em-outubro-de-2026/": "2026-12-07"
+    "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/11/estimativa-preliminar-do-resultado-primario-do-governo-central-em-outubro-de-2026/": "2026-12-07",
+    "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/balanco-de-pagamentos-reservas-internacionais-balanca-comercial-comercio-internacional-e-taxa-de-cambio/": "2026-12-08",
+    "https://blogdoibre.fgv.br/posts/mais-endividadas-do-que-em-2014-familias-podem-aprofundar-uma-eventual-recessao": "2026-12-09"
   }
 }
