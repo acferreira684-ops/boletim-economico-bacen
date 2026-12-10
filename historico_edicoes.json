@@ -34,6 +34,13 @@
       "atualizado_em": "2026-12-09T08:36:47.685625-03:00",
       "principal_link": "https://www.bcb.gov.br/publicacoes/ref/202610",
       "principal_titulo": "BC - REF: outubro/2026"
+    },
+    {
+      "numero": 6,
+      "data": "2026-12-10",
+      "atualizado_em": "2026-12-10T08:35:45.156556-03:00",
+      "principal_link": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21352",
+      "principal_titulo": "BC - Copom Comunicado - 283ª Reunião - Copom mantém a taxa Selic em 13,75% a.a."
     }
   ],
   "principais_usadas": [
@@ -61,6 +68,11 @@
       "data": "2026-12-09",
       "link": "https://www.bcb.gov.br/publicacoes/ref/202610",
       "titulo": "BC - REF: outubro/2026"
+    },
+    {
+      "data": "2026-12-10",
+      "link": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21352",
+      "titulo": "BC - Copom Comunicado - 283ª Reunião - Copom mantém a taxa Selic em 13,75% a.a."
     }
   ],
   "vistos_pela_primeira_vez": {
@@ -72,6 +84,9 @@
     "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21309": "2026-12-06",
     "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/11/estimativa-preliminar-do-resultado-primario-do-governo-central-em-outubro-de-2026/": "2026-12-07",
     "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/balanco-de-pagamentos-reservas-internacionais-balanca-comercial-comercio-internacional-e-taxa-de-cambio/": "2026-12-08",
-    "https://blogdoibre.fgv.br/posts/mais-endividadas-do-que-em-2014-familias-podem-aprofundar-uma-eventual-recessao": "2026-12-09"
+    "https://blogdoibre.fgv.br/posts/mais-endividadas-do-que-em-2014-familias-podem-aprofundar-uma-eventual-recessao": "2026-12-09",
+    "https://www.bcb.gov.br/publicacoes/ref/202610": "2026-12-09",
+    "https://blogdoibre.fgv.br/posts/um-ataque-democracia-desta-vez-do-congresso": "2026-12-10",
+    "https://blogdoibre.fgv.br/posts/por-que-planos-de-estabilizacao-da-divida-falham": "2026-12-10"
   }
 }
