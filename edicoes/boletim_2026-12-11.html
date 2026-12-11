@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boletim Econômico Diário — Auditor BCB (11/12/2026)</title>
+  <style>
+    :root {
+      --bg: #F6F3EC;
+      --surface: #FFFDF9;
+      --surface-alt: #EFECE3;
+      --disc-bg: #F3F6FA;
+      --ink: #17202A;
+      --ink-soft: #4A5568;
+      --rule: #D6CFC2;
+      --rule-strong: #1B365D;
+      --accent: #1B365D;
+      --burgundy: #8B1E3F;
+      --ok: #1E6B45;
+      --ok-bg: #E7F4EC;
+      --serif: Georgia, "Palatino Linotype", "Book Antiqua", Cambria, serif;
+      --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    }
+    body.dark {
+      --bg: #11151B;
+      --surface: #1A2029;
+      --surface-alt: #222A35;
+      --disc-bg: #161F2B;
+      --ink: #ECE8DF;
+      --ink-soft: #A8B3C2;
+      --rule: #323C4A;
+      --rule-strong: #C9A96E;
+      --accent: #C9A96E;
+      --burgundy: #E07A96;
+      --ok: #68C895;
+      --ok-bg: #1B3529;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 18px 60px;
+    }
+    .masthead {
+      border-top: 4px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule);
+      padding: 16px 0 14px;
+      margin-bottom: 18px;
+    }
+    .masthead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+    }
+    .masthead-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    .ctrl-btn {
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 6px 11px;
+      border-radius: 4px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .ctrl-btn:hover { border-color: var(--accent); }
+    .masthead h1 {
+      font-family: var(--serif);
+      font-size: clamp(26px, 4.2vw, 42px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+      line-height: 1.12;
+    }
+    .masthead-role {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+    }
+    .masthead-sub {
+      margin: 6px 0 0;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    html { scroll-behavior: smooth; }
+    #leitura, #discursiva, #noticias, #vocabulario, #referencias, #arquivo, #status-fontes {
+      scroll-margin-top: 64px;
+    }
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 2px solid var(--rule);
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+    .stats-strip strong { color: var(--ink); }
+    .stats-strip a { color: var(--accent); }
+    .sumario {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      background: var(--bg);
+      border-bottom: 1px solid var(--rule);
+      padding: 8px 0;
+      margin-bottom: 14px;
+    }
+    .sumario a {
+      flex: 0 0 auto;
+      padding: 6px 12px;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .sumario a:hover, .sumario a:focus-visible { border-color: var(--accent); color: var(--accent); }
+    .como-usar {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+    .como-usar ol { margin: 6px 0 0; padding-left: 20px; }
+    .como-usar a { color: var(--accent); font-weight: 600; }
+
+    /* Hero + Laboratório de Discursiva */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-left: 5px solid var(--burgundy);
+      padding: 26px 28px;
+      margin-bottom: 32px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+    .hero-card.is-read { border-left-color: var(--ok); }
+    .hero-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 11.5px;
+    }
+    .badge-editorial {
+      background: var(--burgundy);
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      padding: 3px 9px;
+      border-radius: 2px;
+    }
+    body.dark .badge-editorial { color: #11151B; }
+    .badge-axis {
+      background: var(--surface-alt);
+      color: var(--accent);
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 2px;
+      border: 1px solid var(--rule);
+    }
+    .hero-meta { color: var(--ink-soft); font-weight: 500; }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(22px, 2.8vw, 31px);
+      line-height: 1.24;
+      margin: 0 0 16px;
+    }
+    .hero-title a { color: var(--ink); text-decoration: none; }
+    .hero-title a:hover { text-decoration: underline; }
+    .hero-body {
+      font-family: var(--serif);
+      font-size: 16.8px;
+      line-height: 1.72;
+      max-width: 82ch;
+    }
+    .hero-body p { margin: 0 0 13px; }
+    .hero-footer {
+      margin-top: 18px;
+      padding-top: 15px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .kw-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .kw {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-soft);
+      background: var(--surface-alt);
+      padding: 3px 8px;
+      border-radius: 2px;
+    }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 10px 16px;
+      border-radius: 3px;
+    }
+    body.dark .btn-primary { color: #11151B; }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-read {
+      background: transparent;
+      border: 1px solid var(--rule-strong);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 9px 14px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .btn-read.done, .btn-mini-read.done {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    /* Banco de Repertório (4 pilares) */
+    .repertorio-box {
+      margin-top: 22px;
+      background: var(--surface-alt);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--burgundy);
+      padding: 18px 20px;
+    }
+    .rep-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .rep-top h3 {
+      font-family: var(--serif);
+      font-size: 19px;
+      margin: 2px 0 0;
+    }
+    .rep-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .rep-item {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 12px 14px;
+    }
+    .rep-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--burgundy);
+      margin-bottom: 5px;
+    }
+    .rep-item p {
+      font-size: 13.2px;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    /* Bloco de Prova Discursiva */
+    .discursiva-box {
+      margin-top: 20px;
+      background: var(--disc-bg);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--accent);
+      padding: 20px 22px;
+    }
+    .disc-badges {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .format-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent);
+      padding: 3px 9px;
+      border-radius: 2px;
+    }
+    body.dark .format-pill { color: #11151B; }
+    .timer-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .timer-display {
+      font-family: monospace;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 2px 7px;
+      background: var(--surface-alt);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+    }
+    .checklist-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--rule);
+      display: grid;
+      gap: 10px;
+      font-size: 12.8px;
+      color: var(--ink-soft);
+    }
+    .checklist-dual {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+    }
+    .check-col {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      padding: 12px 14px;
+      display: grid;
+      gap: 7px;
+      align-content: start;
+    }
+    .check-subtitle {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--burgundy);
+      margin-bottom: 2px;
+    }
+    .checklist-box label {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      cursor: pointer;
+      line-height: 1.5;
+    }
+    .checklist-box input[type="checkbox"] {
+      flex-shrink: 0;
+      margin: 3px 0 0;
+    }
+    .checklist-box label > span {
+      flex: 1;
+      min-width: 0;
+      display: inline;
+    }
+    .discursiva-box code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      font-size: 0.91em;
+      background: var(--surface-alt);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      padding: 0 4px;
+      color: var(--ink);
+    }
+    .check-title {
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .disc-step-box {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .step-kicker {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 8px;
+    }
+    .step-lead {
+      font-size: 13.4px;
+      color: var(--ink);
+      margin: 0 0 12px;
+    }
+    .piramide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .pir-level {
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      padding: 10px 12px;
+    }
+    .pir-l1 { border-top: 3px solid var(--ink-soft); }
+    .pir-l2 { border-top: 3px solid var(--accent); }
+    .pir-l3 { border-top: 3px solid var(--burgundy); }
+    .pir-tag {
+      display: block;
+      font-size: 10.8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .pir-l3 .pir-tag { color: var(--burgundy); }
+    .pir-level p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .estrutura-banner {
+      font-size: 13px;
+      background: var(--surface-alt);
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      color: var(--ink);
+    }
+    .aberturas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .abertura-card {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      padding: 10px 12px;
+    }
+    .abertura-card p {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 13.4px;
+      color: var(--ink);
+    }
+    .movimentos-strip {
+      font-size: 13px;
+      background: var(--surface-alt);
+      border: 1px solid var(--rule);
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      display: grid;
+      gap: 3px;
+    }
+    .conectivos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+    .conec-card {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      padding: 8px 10px;
+    }
+    .conec-step {
+      display: block;
+      font-size: 10.8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+    .conec-card p {
+      margin: 0;
+      font-size: 12.4px;
+      color: var(--ink-soft);
+    }
+    .manuscrito-note {
+      font-size: 12.6px;
+      color: var(--ink-soft);
+      background: var(--surface-alt);
+      border-left: 3px solid var(--burgundy);
+      padding: 7px 10px;
+      margin: 0 0 8px;
+    }
+    .lab-summary {
+      cursor: pointer;
+      list-style: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .lab-summary::-webkit-details-marker { display: none; }
+    .lab-summary::before { content: "▸ "; }
+    .lab-details[open] > .lab-summary::before { content: "▾ "; }
+    .lab-details[open] > .lab-summary { margin-bottom: 16px; }
+    .lab-details[open] .quando-fechado { display: none; }
+    .lab-details:not([open]) .quando-aberto { display: none; }
+    .aviso-local { font-size: 12.5px; color: var(--ink-soft); margin: 6px 0 12px; }
+    .solucao-box {
+      margin-top: 12px;
+      border: 1px solid var(--rule-strong);
+      background: var(--bg);
+      border-radius: 2px;
+    }
+    .solucao-box summary {
+      cursor: pointer;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--surface-alt);
+    }
+    .solucao-body {
+      padding: 12px 16px 14px;
+      border-top: 1px solid var(--rule);
+    }
+    .solucao-instrucao {
+      margin: 0 0 10px;
+      font-size: 12.6px;
+      color: var(--ink-soft);
+    }
+    .folha-simulada {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 14px 18px;
+      font-family: var(--serif);
+      font-size: 14.4px;
+      line-height: 1.68;
+      color: var(--ink);
+    }
+    .solucao-p {
+      margin: 0 0 10px;
+      text-indent: 2em;
+      text-align: left;
+    }
+    .solucao-p:last-child { margin-bottom: 0; }
+    .disc-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .disc-header h3 {
+      font-family: var(--serif);
+      font-size: 20px;
+      margin: 0 0 6px;
+    }
+    .disc-focus {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin: 0 0 16px;
+    }
+    .disc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .disc-panel {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 14px 16px;
+    }
+    .disc-panel h4, .disc-prompt h4 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--burgundy);
+      margin: 0 0 10px;
+    }
+    .disc-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .disc-list li { margin-bottom: 7px; }
+    .disc-prompt {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--accent);
+      padding: 15px 18px;
+      margin-bottom: 16px;
+    }
+    .disc-prompt p {
+      font-family: var(--serif);
+      font-size: 14.5px;
+      margin: 0 0 8px;
+    }
+    .disc-quesitos {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 13.8px;
+    }
+    .disc-quesitos li { margin-bottom: 6px; }
+    .disc-scratch {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 14px 16px;
+    }
+    .scratch-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .scratch-counter {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    #rascunho-discursiva {
+      width: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      padding: 10px 12px;
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    /* Layout principal */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(280px, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .hero-card { padding: 20px 18px; }
+      .discursiva-box { padding: 16px; }
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 2px solid var(--rule-strong);
+      padding-bottom: 8px;
+      margin: 0 0 16px;
+    }
+    .section-header h2 {
+      font-family: var(--serif);
+      font-size: 21px;
+      margin: 0;
+    }
+    .section-note {
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+    .filter-btn {
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--ink-soft);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    body.dark .filter-btn.active { color: #11151B; }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .analysis-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .analysis-card:hover { border-color: var(--accent); }
+    .analysis-card.is-read { opacity: 0.68; }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 11px;
+    }
+    .source-pill {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 2px;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+    body.dark .source-pill { color: #11151B; }
+    .badge-novo {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid var(--ok);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 1px 6px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    .axis-label {
+      color: var(--burgundy);
+      font-weight: 600;
+      text-align: right;
+      margin-left: auto;
+    }
+    .card-title {
+      font-family: var(--serif);
+      font-size: 17.5px;
+      line-height: 1.32;
+      margin: 0 0 10px;
+    }
+    .card-title a { color: var(--ink); text-decoration: none; }
+    .card-title a:hover { text-decoration: underline; }
+    .card-summary {
+      font-size: 13.8px;
+      color: var(--ink-soft);
+      margin: 0 0 14px;
+      flex-grow: 1;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--rule);
+      padding-top: 10px;
+      font-size: 12px;
+    }
+    .card-date { color: var(--ink-soft); }
+    .card-links { display: flex; gap: 10px; align-items: center; }
+    .btn-mini-read {
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .read-link { color: var(--accent); font-weight: 700; text-decoration: none; }
+    .read-link:hover { text-decoration: underline; }
+
+    .sidebar-box {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 20px;
+    }
+    .pulse-list { list-style: none; margin: 0; padding: 0; }
+    .pulse-item { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+    .pulse-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .pulse-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+    .pulse-source {
+      font-weight: 700;
+      color: var(--burgundy);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .pulse-title {
+      display: block;
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      line-height: 1.35;
+      margin-bottom: 5px;
+    }
+    .pulse-title:hover { text-decoration: underline; }
+    .pulse-desc { font-size: 13px; color: var(--ink-soft); margin: 0; }
+
+    /* Glossário Técnico com Frase-Modelo */
+    .block-section { margin-top: 38px; }
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+    }
+    .glossary-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--accent);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .glossary-card h4 {
+      font-family: var(--serif);
+      font-size: 16px;
+      margin: 0;
+      color: var(--ink);
+    }
+    .gloss-def { font-size: 13.5px; color: var(--ink-soft); margin: 0; }
+    .gloss-quote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--surface-alt);
+      padding: 9px 11px;
+      border-left: 3px solid var(--burgundy);
+      margin: 0;
+    }
+    .gloss-quote strong { font-style: normal; font-family: var(--sans); font-size: 11.5px; color: var(--burgundy); }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+    }
+    .ref-card {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 14px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .ref-card:hover { border-color: var(--accent); }
+    .ref-tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--burgundy);
+    }
+    .ref-card strong { font-family: var(--serif); font-size: 15px; }
+    .ref-card span:last-child { font-size: 12.5px; color: var(--ink-soft); }
+
+    .archive-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .archive-pill {
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 6px 11px;
+      border-radius: 3px;
+      font-size: 12.5px;
+    }
+    .archive-pill:hover { border-color: var(--accent); }
+
+    .edition-footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 2px solid var(--rule);
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+    .status-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .st-pill {
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-size: 11px;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+    }
+    .st-ok { border-color: var(--ok); color: var(--ok); }
+    .st-err { border-color: #b54747; color: #b54747; }
+
+    @media print {
+      .masthead-controls, .sumario, .como-usar, .filter-bar, .btn-read, .btn-mini-read, .disc-scratch { display: none !important; }
+      body { background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="masthead">
+      <div class="masthead-top">
+        <span>Edição nº 007 &bull; Fontes 100% Abertas &bull; Foco Banca FGV (Discursiva &amp; Específicas)</span>
+        <div class="masthead-controls">
+          <button class="ctrl-btn" type="button" onclick="alternarTema()">Modo Escuro / Claro</button>
+          <button class="ctrl-btn" type="button" onclick="window.print()">Imprimir / PDF</button>
+        </div>
+      </div>
+      <h1>Boletim Econômico Diário</h1>
+      <span class="masthead-role">Auditor do Banco Central &bull; Área de Economia e Finanças &bull; Banca FGV</span>
+      <div class="masthead-sub">
+        <span>Sexta-feira, 11 de dezembro de 2026 &bull; Atualizado às 08:26 (BRT)</span>
+        <span>Política Monetária &bull; Finanças Públicas &bull; Regulação Prudencial &bull; Mercado Financeiro</span>
+      </div>
+    </header>
+
+    <div class="stats-strip">
+      <span title="Quantos sites oficiais o boletim conseguiu ler na atualização de hoje">Fontes consultadas hoje: <strong>19 de 19 responderam</strong></span>
+      <span>Textos nesta edição: <strong>19</strong></span>
+      <span>Lidas nesta edição: <strong id="contador-lidas">0</strong></span>
+    </div>
+
+    
+    <nav class="sumario" aria-label="Seções do boletim">
+      <a href="#leitura">1. Leitura do dia</a>
+      <a href="#discursiva">2. Treino de discursiva</a>
+      <a href="#noticias">3. Notícias e documentos</a>
+      <a href="#vocabulario">4. Vocabulário</a>
+      <a href="#referencias">5. Referências</a>
+      <a href="#arquivo">Edições anteriores</a>
+    </nav>
+    <section class="como-usar" aria-label="Como usar este boletim">
+      <strong>Como usar hoje (cerca de 20 minutos):</strong>
+      <ol>
+        <li><a href="#leitura">Leia o texto principal</a> (10 a 12 min) e clique em “Marcar como lida”.</li>
+        <li><a href="#discursiva">Abra o treino de discursiva</a>, escreva seu esboço e só depois veja a resposta modelo.</li>
+        <li><a href="#noticias">Passe pelas notícias</a> e marque as que leu.</li>
+      </ol>
+    </section>
+    
+
+    
+        <article class="hero-card" id="leitura" data-article-id="https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/receitas-fiscais-do-setor-extrativo-recorde-em-2026-e-projecoes-atualizadas-ate">
+          <div class="hero-kicker">
+            <span class="badge-editorial">LEITURA PRINCIPAL DO DIA</span>
+            <span class="badge-axis">Finanças Públicas e Dinâmica da Dívida</span>
+            <span class="hero-meta">FGV IBRE — Observatório de Política Fiscal &bull; 02/12/2026 · há 9 dias</span>
+          </div>
+          <h2 class="hero-title">
+            <a href="https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/receitas-fiscais-do-setor-extrativo-recorde-em-2026-e-projecoes-atualizadas-ate" target="_blank" rel="noopener noreferrer">Receitas fiscais do setor extrativo: recorde em 2026 e projeções atualizadas até 2036</a>
+          </h2>
+          <div class="hero-body">
+            <p>Depois de três anos praticamente estável em torno de 1,6% do PIB (2023-2025), a arrecadação bruta federal associada ao setor extrativo mineral voltou a subir com força em 2026. No acumulado em 12 meses até setembro, ela somou R$ 300,8 bilhões, ou 2,24% do PIB, contra 1,60% do PIB no fechamento de 2025.</p><p>A figura abaixo apresenta a evolução mensal dessas receitas, em termos de valores acumulados em 12 meses móveis.</p><p>Combinando os dados observados até setembro com uma estimativa para o último trimestre, o ano-calendário de 2026 deve fechar com uma arrecadação de cerca de R$ 346 bilhões, o equivalente a 2,51% do PIB. Se confirmado, será o maior valor da série iniciada em 2011, acima do pico anterior de 2,41% do PIB, registrado em 2022.</p>
+          </div>
+          <div class="hero-footer">
+            <div class="kw-list"><span class="kw">arrecadacao</span><span class="kw">pib</span><span class="kw">receitas fiscais</span><span class="kw">setor extrativo</span></div>
+            <div class="hero-actions">
+              <button class="btn-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/receitas-fiscais-do-setor-extrativo-recorde-em-2026-e-projecoes-atualizadas-ate')">Marcar como lida</button>
+              <a class="btn-primary" href="https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/receitas-fiscais-do-setor-extrativo-recorde-em-2026-e-projecoes-atualizadas-ate" target="_blank" rel="noopener noreferrer">
+                Ler texto integral na fonte oficial &rarr;
+              </a>
+            </div>
+          </div>
+
+          <section class="repertorio-box">
+            <div class="rep-top">
+              <div>
+                <span class="disc-tag">BANCO DE REPERTÓRIO DO DIA (4 PILARES + IDEIA-GUIA PARA PROVA DISCURSIVA)</span>
+                <h3>Munição Pronta para Citar na Redação</h3>
+              </div>
+              <button class="ctrl-btn" type="button" id="btn-copiar-rep" onclick="copiarRepertorio()">
+                Copiar Ficha de Repertório
+              </button>
+            </div>
+            <div class="rep-grid">
+              <div class="rep-item">
+                <span class="rep-label">1. Dado / Fato Atualizado</span>
+                <p>Depois de três anos praticamente estável em torno de 1,6% do PIB (2023-2025), a arrecadação bruta federal associada ao setor extrativo mineral voltou a subir com força em 2026.</p>
+              </div>
+              <div class="rep-item">
+                <span class="rep-label">2. Autoridade / Fonte Citável</span>
+                <p>FGV IBRE — Observatório de Política Fiscal (02/12/2026)</p>
+              </div>
+              <div class="rep-item">
+                <span class="rep-label">3. Exemplo Prático (outro dado do mesmo tema)</span>
+                <p>Por Sérgio Fonseca Ferreira Com base nos dados da execução orçamentária registrados no Sistema Integrado de Administração Financeira (Siafi), que constituem uma boa aproximação dos dados oficiais a serem divulgados pela Secretaria do Tesouro Nacional (STN). (IPEA, 17/11/2026)</p>
+              </div>
+              <div class="rep-item">
+                <span class="rep-label">4. Base Normativa &amp; Teórica</span>
+                <p>CF/1988 (arts. 165–169), Lei de Responsabilidade Fiscal (LC nº 101/2000), Regime Fiscal Sustentável (LC nº 200/2023), Lei nº 14.185/2021 (depósitos voluntários no BCB) e Equação Δb = (r − g)·b − s.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="discursiva-box" id="discursiva">
+            <div class="disc-header">
+              <div class="disc-badges">
+                <span class="disc-tag">LABORATÓRIO DE DISCURSIVA &bull; BANCA FGV (ÁREA 2)</span>
+                <span class="format-pill">Questão Discursiva Fechada — Estrutura Formal Simplificada (25 a 30 linhas)</span>
+              </div>
+              <h3>Enquadramento Técnico: Finanças Públicas, NFSP (Acima/Abaixo da Linha), Dívida e Interação com o BCB</h3>
+              <p class="disc-focus">Combina exatamente o padrão cobrado nos temas fiscais da Área 2 (RAF/IFI e IS-LM) com o estilo FGV/STN: exige diferenciar resultado nominal e primário (acima e abaixo da linha), distinguir DLSP de DBGG e explicitar o efeito crowding-out / prêmio de risco sobre a Selic.</p>
+            </div>
+
+            <details class="lab-details" id="lab-details">
+              <summary class="lab-summary">
+                <span class="quando-fechado">Abrir o treino de discursiva de hoje (passos 1 a 6, cerca de 25 min)</span>
+                <span class="quando-aberto">Recolher o treino de discursiva</span>
+              </summary>
+
+            <div class="disc-step-box">
+              <span class="step-kicker">PASSO 1 &bull; COMO CONDUZIR ANTES DE ESCREVER (PROTOCOLO DE 4 A 5 MINUTOS)</span>
+              <p class="step-lead">
+                <strong>Roteiro pré-escrita:</strong> (1) leia o comando <strong>3 vezes</strong> sublinhando verbos de ação e substantivos-chave;
+                (2) monte a <strong>Pirâmide Semântica</strong> abaixo para fixar seu fio condutor antes da 1ª linha;
+                (3) aplique a estrutura formal recomendada sem jamais numerar parágrafos (<code>1.</code>, <code>a)</code>, <code>b)</code>) nem pular linhas.
+              </p>
+              <div class="piramide-grid">
+                <div class="pir-level pir-l1">
+                  <span class="pir-tag">1. Assunto (amplo)</span>
+                  <p>Finanças Públicas e Sustentabilidade do Endividamento</p>
+                </div>
+                <div class="pir-level pir-l2">
+                  <span class="pir-tag">2. Tema (recorte específico do comando)</span>
+                  <p>Determinantes da relação dívida/PIB, critérios de apuração fiscal e reflexos sobre a política monetária</p>
+                </div>
+                <div class="pir-level pir-l3">
+                  <span class="pir-tag">3. Pressuposto Orientador / Ideia-Guia (núcleo do texto)</span>
+                  <p>Pressuposto orientador: Em contexto de juro real superior ao crescimento do produto (r &gt; g) e alta indexação à Selic, a estabilização da razão dívida/PIB depende de resultados primários estruturais recorrentes, cuja ausência pressiona a curva de juros e restringe os graus de liberdade do Banco Central.</p>
+                </div>
+              </div>
+              <div class="estrutura-banner">
+                <strong>Estrutura Formal Recomendada:</strong> Estrutura Formal Simplificada (Questão Fechada com Tópicos): dispense introdução e conclusão autônomas; responda diretamente a um quesito por parágrafo, na ordem exata dada pela banca, sem numerar/letrar os parágrafos, e inicie o último parágrafo com conectivo conclusivo (&#x27;Por fim, ...&#x27;).
+              </div>
+            </div>
+
+            <div class="disc-prompt">
+              <h4>PASSO 2 &bull; COMANDO SIMULADO DE PROVA (ESTILO AUDITOR BCB — ÁREA 2 / FGV)</h4>
+              <p>Considerando a evolução recente do endividamento público brasileiro e os mecanismos institucionais de apuração e controle fiscal, redija um texto dissertativo contínuo (25 a 30 linhas, sem numerar parágrafos) abordando, necessariamente:</p>
+              <ul class="disc-quesitos"><li>a) a distinção técnica entre resultado nominal e primário (pelos critérios acima e abaixo da linha), bem como entre DLSP e DBGG e os determinantes da razão dívida/PIB;</li><li>b) o funcionamento dos limites de despesa do Regime Fiscal Sustentável (LC nº 200/2023) e as limitações de apoiar o ajuste em receitas cíclicas ou desvinculações orçamentárias;</li><li>c) os canais pelos quais a expansão fiscal persistente pressiona a curva de juros, gera efeito &#x27;crowding-out&#x27; e condiciona a política monetária do Banco Central.</li></ul>
+            </div>
+
+            <div class="disc-step-box">
+              <span class="step-kicker">PASSO 3 &bull; COMO RESPONDER: ABERTURAS, 4 MOVIMENTOS DO PARÁGRAFO &amp; CONECTIVOS</span>
+              <div class="aberturas-grid">
+                <div class="abertura-card">
+                  <span class="rep-label">Abertura Técnica A — Conceitual / Normativa (para Estudo de Caso ou Tema Aberto)</span>
+                  <p>“A sustentabilidade intertemporal das contas públicas brasileiras é aferida pela trajetória da Dívida Bruta do Governo Geral (DBGG) e da Dívida Líquida do Setor Público (DLSP), indicadores calculados pelo Banco Central do Brasil que refletem tanto o esforço primário quanto o custo de carregamento do passivo soberano.”</p>
+                </div>
+                <div class="abertura-card">
+                  <span class="rep-label">Abertura Técnica B — Parafraseada (resume o contexto sem copiar o enunciado)</span>
+                  <p>“Trata-se de análise acerca dos condicionantes recentes do endividamento público no Brasil, em cenário marcado por déficits primários, dependência de receitas extraordinárias e debate sobre a suficiência das regras do Regime Fiscal Sustentável para estabilizar a relação dívida/PIB.”</p>
+                </div>
+              </div>
+              <div class="movimentos-strip">
+                <strong>Engenharia Interna de Cada Parágrafo (5 a 10 linhas, períodos curtos de 2 a 3 linhas):</strong>
+                <span><em>1º Tópico frasal direto</em> (responde ao quesito já na 1ª frase) &rarr; <em>2º Fundamentação</em> (lei, modelo ou equação) &rarr; <em>3º Aplicação</em> (mecanismo causal / dado concreto) &rarr; <em>4º Fechamento curto</em> (reconecta à ideia-guia).</span>
+              </div>
+              <div class="conectivos-grid">
+                <div class="conec-card"><span class="conec-step">1º Tópico / Abertura</span><p>Em primeiro lugar, no que tange a... • Inicialmente, esclareça-se que... • Em relação a...</p></div><div class="conec-card"><span class="conec-step">2º Tópico / Continuidade</span><p>Quanto a... • Ademais, no tocante a... • Acrescente-se que... • Paralelamente...</p></div><div class="conec-card"><span class="conec-step">3º Tópico / Contraste</span><p>No que concerne a... • Por sua vez... • Contudo, não obstante... • Entretanto...</p></div><div class="conec-card"><span class="conec-step">Último Tópico / Fechamento</span><p>Por fim, relativamente a... • Em face do exposto, conclui-se que... • Dessarte...</p></div>
+              </div>
+            </div>
+
+            <div class="disc-grid">
+              <div class="disc-panel">
+                <h4>Arcabouço Teórico, Equações &amp; Normas para Citar</h4>
+                <ul class="disc-list"><li>NFSP (Resultado Nominal vs. Primário) e apuração Acima da Linha (fluxos — STN) vs. Abaixo da Linha (variação da dívida líquida — BCB, oficial)</li><li>DBGG (bruta; governo federal, INSS e subnacionais) vs. DLSP (líquida de ativos/reservas internacionais; inclui BCB e estatais) e equação Δb = (r − g)·b − s</li><li>Regime Fiscal Sustentável (LC nº 200/2023: despesa primária cresce até 70% da variação real da receita primária líquida, ou 50% se a meta for descumprida, dentro da banda real de 0,6% a 2,5% a.a.) frente a receitas cíclicas/DRU</li><li>Interação fiscal-monetária: deslocamento da IS, efeito crowding-out, prêmio na ETTJ, elevação do juro neutro e risco de dominância fiscal</li></ul>
+              </div>
+
+              <div class="disc-panel">
+                <h4>Esqueleto Parágrafo a Parágrafo (25 a 30 linhas • Sem Numerar)</h4>
+                <ul class="disc-list"><li>1º Parágrafo (7–9 linhas • Tópico A): Sem escrever &#x27;a)&#x27;, inicie com &#x27;Em relação à apuração das contas públicas, ...&#x27;. Diferencie resultado nominal (NFSP) de primário, contraste acima da linha (STN) com abaixo da linha (BCB), distinga DBGG de DLSP e explicite Δb = (r − g)·b − s.</li><li>2º Parágrafo (8–10 linhas • Tópico B): Conecte com &#x27;Quanto às regras de contenção fiscal, ...&#x27;. Explique a regra da LC nº 200/2023 (70% da variação da receita, piso 0,6% e teto 2,5%) e mostre que receitas extrativas/cíclicas ou DRU não freiam despesas obrigatórias.</li><li>3º Parágrafo (8–10 linhas • Tópico C + Fechamento): Abra obrigatoriamente com &#x27;Por fim, no que concerne à interação com a política monetária, ...&#x27;. Mostre a expansão da demanda (IS), o efeito crowding-out, a inclinação da ETTJ, a alta da taxa neutra e a necessidade de Selic contracionista.</li></ul>
+              </div>
+            </div>
+
+            <div class="disc-scratch">
+              <div class="scratch-top">
+                <label for="rascunho-discursiva"><strong>PASSO 4 &bull; Treino Cronometrado:</strong> esboce abaixo ou redija à mão em folha de 30 linhas</label>
+                <div class="timer-bar">
+                  <span class="timer-display" id="timer-display">00:00</span>
+                  <button class="btn-mini-read" type="button" onclick="toggleTimer()" id="btn-timer">Iniciar tempo</button>
+                  <button class="btn-mini-read" type="button" onclick="resetTimer()">Zerar</button>
+                  <span class="scratch-counter" id="contador-rascunho" data-min="25" data-max="30">0 palavras</span>
+                </div>
+              </div>
+              <p class="manuscrito-note">
+                <strong>Disciplina de folha definitiva:</strong> ao treinar no papel pautado (caneta preta transparente), meça o recuo de parágrafo de <strong>1,5 a 2,5 cm</strong> pela tampa da caneta, corrija erro eventual com <strong>1 traço simples</strong> (sem parênteses) e faça pausas de <strong>10 segundos nas linhas 15 e 25</strong> para manter a caligrafia legível até a linha 30.
+              </p>
+              <textarea id="rascunho-discursiva" rows="6" placeholder="Redija texto dissertativo contínuo: sem pular linhas, sem escrever a)/b)/1., abrindo cada parágrafo com conectivo + tópico frasal direto e iniciando o último parágrafo com conectivo conclusivo ('Por fim, ...')..."></textarea>
+              <p class="aviso-local">
+                Seu rascunho, o checklist e as marcações de leitura ficam guardados só neste navegador, neste aparelho.
+                Em outro celular ou computador eles não aparecem. O rascunho vale para a edição deste dia.
+              </p>
+
+              <details class="solucao-box">
+                <summary>PASSO 5 &bull; Ver Proposta de Solução Modelo (abra somente após redigir seu texto para comparar cláusula por cláusula)</summary>
+                <div class="solucao-body">
+                  <p class="solucao-instrucao">
+                    <strong>Como usar na revisão ativa:</strong> compare cada período abaixo com o seu texto, identifique onde faltou rigor terminológico, concisão ou norma legal e <strong>reescreva</strong> os períodos com falha.
+                  </p>
+                  <div class="folha-simulada">
+                    <p class="solucao-p">Em relação à mensuração do desempenho fiscal, a Lei Complementar nº 101/2000 (Lei de Responsabilidade Fiscal – LRF) exige a apuração dos resultados nominal e primário. O resultado nominal corresponde à Necessidade de Financiamento do Setor Público (NFSP), ao passo que o resultado primário exclui os encargos de juros líquidos para evidenciar o esforço fiscal corrente, podendo ambos ser medidos acima da linha, pelo confronto de receitas e despesas na Secretaria do Tesouro Nacional (STN), ou abaixo da linha, pela variação oficial da dívida líquida apurada pelo Banco Central do Brasil (BCB). No plano dos estoques, enquanto a Dívida Bruta do Governo Geral (DBGG) soma os passivos sem abater ativos, a Dívida Líquida do Setor Público (DLSP) deduz haveres financeiros como as reservas internacionais; em ambos os indicadores, quando o juro real supera o crescimento do produto, a estabilização da razão dívida/PIB exige superávits primários consistentes.</p><p class="solucao-p">Quanto aos instrumentos de ajuste, o Regime Fiscal Sustentável, instituído pela Lei Complementar nº 200/2023, vinculou o crescimento real da despesa primária a 70% da variação real da receita primária líquida, dentro de uma banda anticíclica entre 0,6% e 2,5% ao ano, reduzindo-se a proporção para 50% caso a meta primária seja descumprida. Contudo, a dependência de receitas cíclicas, como royalties do setor extrativo, ou de mecanismos de flexibilização alocativa, como a Desvinculação de Receitas da União (DRU), apresenta eficácia limitada no médio prazo. Isso ocorre porque ingressos voláteis ou extraordinários não contêm a expansão estrutural das despesas obrigatórias, mantendo vulnerável o resultado primário estrutural em fases de desaceleração econômica.</p><p class="solucao-p">Por fim, no que concerne aos reflexos sobre a atuação da autoridade monetária, déficits primários recorrentes expandem a demanda agregada — deslocando a curva IS — e elevam a percepção de risco soberano, o que inclina positivamente a estrutura a termo da taxa de juros e provoca efeito deslocamento (&#x27;crowding-out&#x27;) sobre o investimento privado. Paralelamente, a incerteza fiscal eleva a taxa de juros neutra, pressiona a taxa de câmbio e contamina as expectativas de inflação monitoradas pelo BCB. Dessarte, na ausência de consolidação fiscal crível, impõe-se ao Comitê de Política Monetária (Copom) manter a taxa Selic em patamar contracionista por período mais prolongado, o que retroalimenta o custo de carregamento da própria dívida pública.</p>
+                  </div>
+                </div>
+              </details>
+
+              <div class="checklist-box">
+                <span class="check-title">PASSO 6 &bull; Duplo Checklist Oficial de Revisão Final (Apresentação + Microestrutura):</span>
+                <div class="checklist-dual">
+                  <div class="check-col">
+                    <span class="check-subtitle">A. Apresentação &amp; Macroestrutura ("É Proibido Errar")</span>
+                    <label><input type="checkbox" class="disc-check" data-chk="c1"><span>Texto contínuo: zero linhas puladas e zero numeração/alíneas (<code>1.</code>, <code>a)</code>, <code>b)</code>) nos parágrafos?</span></label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c2"><span>Períodos curtos (2–3 linhas; troquei vírgulas longas por ponto) e parágrafos de 5–10 linhas com recuo de 1,5–2,5 cm?</span></label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c3"><span>3ª pessoa impessoal (sem superlativos) e zero cópia literal do enunciado ou dos textos motivadores?</span></label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c4"><span>Siglas por extenso na 1ª menção, leis pela LC 95/1998 (<code>art. 9º</code>, <code>art. 10</code>) e rasura só com 1 traço simples?</span></label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c5"><span>Todos os quesitos respondidos na ordem dada, faixa de 25–30 linhas e conectivo conclusivo abrindo o último parágrafo?</span></label>
+                  </div>
+                  <div class="check-col">
+                    <span class="check-subtitle">B. Microestrutura Gramatical ("Os Erros Campeões")</span>
+                    <label><input type="checkbox" class="disc-check" data-chk="c6"><span>Pontuação: nenhuma vírgula separando sujeito de verbo nem verbo de complemento?</span></label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c7"><span>Concordância: <code>haver</code> (existir) e <code>fazer</code> (tempo) no singular; <code>se</code> apassivador concordando no plural?</span></label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c8"><span>Regência e crase: <code>implicar</code> direto (sem <em>em</em>), <code>preferir X a Y</code>, <code>visar/obedecer a</code> e zero crase antes de masculino/verbo/plural sem artigo?</span></label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c9"><span>Pronomes: zero frase iniciada por pronome átono (<code>Trata-se</code>, nunca <em>Se trata</em>), <code>cujo</code> sem artigo e zero uso de <code>o mesmo</code> como pronome?</span></label>
+                    <label><input type="checkbox" class="disc-check" data-chk="c10"><span>Coesão e léxico: <code>em que</code> (não <code>onde</code>) para situações abstratas, sem repetir conectivo e paralelismo sintático preservado?</span></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </details>
+          </section>
+        </article>
+        <script>const FICHA_REPERTORIO_TEXTO = "FICHA DE REPERTÓRIO & CONDUÇÃO — FINANÇAS PÚBLICAS E DINÂMICA DA DÍVIDA\nLeitura: Receitas fiscais do setor extrativo: recorde em 2026 e projeções atualizadas até 2036\n1) Dado / Fato Atualizado: Depois de três anos praticamente estável em torno de 1,6% do PIB (2023-2025), a arrecadação bruta federal associada ao setor extrativo mineral voltou a subir com força em 2026.\n2) Autoridade/Fonte primária: FGV IBRE — Observatório de Política Fiscal (02/12/2026)\n3) Exemplo prático: Por Sérgio Fonseca Ferreira Com base nos dados da execução orçamentária registrados no Sistema Integrado de Administração Financeira (Siafi), que constituem uma boa aproximação dos dados oficiais a serem divulgados pela Secretaria do Tesouro Nacional (STN). (IPEA, 17/11/2026)\n4) Base normativa/teórica: CF/1988 (arts. 165–169), Lei de Responsabilidade Fiscal (LC nº 101/2000), Regime Fiscal Sustentável (LC nº 200/2023), Lei nº 14.185/2021 (depósitos voluntários no BCB) e Equação Δb = (r − g)·b − s.\n5) Ideia-guia p/ Discursiva: Pressuposto orientador: Em contexto de juro real superior ao crescimento do produto (r > g) e alta indexação à Selic, a estabilização da razão dívida/PIB depende de resultados primários estruturais recorrentes, cuja ausência pressiona a curva de juros e restringe os graus de liberdade do Banco Central.\nLink oficial: https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/receitas-fiscais-do-setor-extrativo-recorde-em-2026-e-projecoes-atualizadas-ate";</script>
+        
+
+    <div class="main-grid">
+      <section id="noticias">
+        <div class="section-header">
+          <h2>Análises Técnicas &amp; Documentos Oficiais</h2>
+          <span class="section-note">COPOM &bull; BCB &bull; IPEA &bull; REF / BCB &bull; BIS &bull; COMEF &bull; FOCUS &bull; FGV IBRE &bull; FED &bull; IBGE</span>
+        </div>
+        <div class="filter-bar">
+          <button class="filter-btn active" type="button" onclick="filtrarEixo('TODOS', this)">Todos os eixos</button>
+<button class="filter-btn" type="button" onclick="filtrarEixo('Economia Internacional, Câmbio e Geopolítica', this)">Economia Internacional, Câmbio e Geopolítica</button>
+<button class="filter-btn" type="button" onclick="filtrarEixo('Finanças Públicas e Dinâmica da Dívida', this)">Finanças Públicas e Dinâmica da Dívida</button>
+<button class="filter-btn" type="button" onclick="filtrarEixo('Macroeconomia e Política Monetária', this)">Macroeconomia e Política Monetária</button>
+<button class="filter-btn" type="button" onclick="filtrarEixo('Regulação Prudencial, SFN e Cosif', this)">Regulação Prudencial, SFN e Cosif</button>
+        </div>
+        <div class="analysis-grid" id="grid-analises">
+          
+            <article class="analysis-card" data-eixo="Macroeconomia e Política Monetária" data-article-id="https://www.bcb.gov.br/detalhenoticia/21353/nota">
+              <div class="card-top">
+                <span class="source-pill">BCB</span>
+                <span class="badge-novo">Novo</span>
+                <span class="axis-label">Macroeconomia e Política Monetária</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://www.bcb.gov.br/detalhenoticia/21353/nota" target="_blank" rel="noopener noreferrer">Gabriel Galípolo e Paulo Picchetti participam da coletiva de imprensa do Relatório de Política Monetária no dia 17/12</a>
+              </h3>
+              <p class="card-summary">O presidente do Banco Central do Brasil, Gabriel Galípolo, e o diretor de Política Econômica, Paulo Picchetti, participam na próxima quinta-feira (17/12) da apresentação e da coletiva de imprensa do Relatório de Política Monetária. O Relatório de Política Monetária será publicado às 8 horas na página do BC .</p>
+              <div class="card-footer">
+                <span class="card-date">10/12/2026 · ontem</span>
+                <div class="card-links">
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://www.bcb.gov.br/detalhenoticia/21353/nota')">Marcar como lida</button>
+                  <a class="read-link" href="https://www.bcb.gov.br/detalhenoticia/21353/nota" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="analysis-card" data-eixo="Macroeconomia e Política Monetária" data-article-id="https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21352">
+              <div class="card-top">
+                <span class="source-pill">COPOM</span>
+                
+                <span class="axis-label">Macroeconomia e Política Monetária</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21352" target="_blank" rel="noopener noreferrer">BC - Copom Comunicado - 283ª Reunião - Copom mantém a taxa Selic em 13,75% a.a.</a>
+              </h3>
+              <p class="card-summary">O ambiente externo mantem-se adverso, em função do prolongamento dos conflitos armados no Oriente Médio, com impactos altistas sobre o preço do petróleo e derivados, e da política monetária mais restritiva nas economias avançadas. Tal cenário exige cautela por parte de países emergentes em ambiente marcado por elevação da volatilidade de preços de ativos e commodities .</p>
+              <div class="card-footer">
+                <span class="card-date">09/12/2026 · há 2 dias</span>
+                <div class="card-links">
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21352')">Marcar como lida</button>
+                  <a class="read-link" href="https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21352" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="analysis-card" data-eixo="Macroeconomia e Política Monetária" data-article-id="https://www.bcb.gov.br/detalhenoticia/21352/nota">
+              <div class="card-top">
+                <span class="source-pill">BCB</span>
+                
+                <span class="axis-label">Macroeconomia e Política Monetária</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://www.bcb.gov.br/detalhenoticia/21352/nota" target="_blank" rel="noopener noreferrer">Copom mantém a taxa Selic em 13,75% a.a.</a>
+              </h3>
+              <p class="card-summary">O ambiente externo mantem-se adverso, em função do prolongamento dos conflitos armados no Oriente Médio, com impactos altistas sobre o preço do petróleo e derivados, e da política monetária mais restritiva nas economias avançadas. Tal cenário exige cautela por parte de países emergentes em ambiente marcado por elevação da volatilidade de preços de ativos e commodities .</p>
+              <div class="card-footer">
+                <span class="card-date">09/12/2026 · há 2 dias</span>
+                <div class="card-links">
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://www.bcb.gov.br/detalhenoticia/21352/nota')">Marcar como lida</button>
+                  <a class="read-link" href="https://www.bcb.gov.br/detalhenoticia/21352/nota" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="analysis-card" data-eixo="Economia Internacional, Câmbio e Geopolítica" data-article-id="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm">
+              <div class="card-top">
+                <span class="source-pill">FED [EN]</span>
+                
+                <span class="axis-label">Economia Internacional, Câmbio e Geopolítica</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener noreferrer">Federal Reserve issues FOMC statement</a>
+              </h3>
+              <p class="card-summary">Federal Reserve issues FOMC statement</p>
+              <div class="card-footer">
+                <span class="card-date">09/12/2026 · há 2 dias</span>
+                <div class="card-links">
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm')">Marcar como lida</button>
+                  <a class="read-link" href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="analysis-card" data-eixo="Macroeconomia e Política Monetária" data-article-id="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48968-em-outubro-industria-recua-em-9-dos-15-locais-pesquisados.html">
+              <div class="card-top">
+                <span class="source-pill">IBGE</span>
+                
+                <span class="axis-label">Macroeconomia e Política Monetária</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48968-em-outubro-industria-recua-em-9-dos-15-locais-pesquisados.html" target="_blank" rel="noopener noreferrer">Em outubro, indústria recua em 9 dos 15 locais pesquisados</a>
+              </h3>
+              <p class="card-summary">Com a queda de 0,2% na produção industrial em outubro de 2026, na série com ajuste sazonal, 9 dos 15 locais pesquisados pelo IBGE acompanharam esse movimento negativo. Ceará (-6,8%), Pernambuco (-6,5%) e Rio Grande do Sul (-4,4%) apresentaram os recuos...</p>
+              <div class="card-footer">
+                <span class="card-date">09/12/2026 · há 2 dias</span>
+                <div class="card-links">
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48968-em-outubro-industria-recua-em-9-dos-15-locais-pesquisados.html')">Marcar como lida</button>
+                  <a class="read-link" href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48968-em-outubro-industria-recua-em-9-dos-15-locais-pesquisados.html" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="analysis-card" data-eixo="Economia Internacional, Câmbio e Geopolítica" data-article-id="https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/balanco-de-pagamentos-reservas-internacionais-balanca-comercial-comercio-internacional-e-taxa-de-cambio/">
+              <div class="card-top">
+                <span class="source-pill">IPEA</span>
+                
+                <span class="axis-label">Economia Internacional, Câmbio e Geopolítica</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/balanco-de-pagamentos-reservas-internacionais-balanca-comercial-comercio-internacional-e-taxa-de-cambio/" target="_blank" rel="noopener noreferrer">Balanço de pagamentos, reservas internacionais, balança comercial, comércio internacional e taxa de câmbio</a>
+              </h3>
+              <p class="card-summary">Por Estêvão Kopschitz Xavier Bastos, Caio Rodrigues Gomes Leite, Thaíssa Soares Machado Dutra e Ana Muanis Roquete No acumulado de janeiro a outubro, o déficit em transações correntes recuou US$ 6,8 bilhões em relação ao mesmo período de 2025, para US$ 54 bilhões; no acumulado em doze meses, o déficit somou US$ 61 bilhões (2,3% … Continue lendo Balanço de pagamentos, reservas…</p>
+              <div class="card-footer">
+                <span class="card-date">07/12/2026 · há 4 dias</span>
+                <div class="card-links">
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/balanco-de-pagamentos-reservas-internacionais-balanca-comercial-comercio-internacional-e-taxa-de-cambio/')">Marcar como lida</button>
+                  <a class="read-link" href="https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/balanco-de-pagamentos-reservas-internacionais-balanca-comercial-comercio-internacional-e-taxa-de-cambio/" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="analysis-card" data-eixo="Macroeconomia e Política Monetária" data-article-id="https://www.bcb.gov.br/publicacoes/focus/04122026">
+              <div class="card-top">
+                <span class="source-pill">FOCUS</span>
+                
+                <span class="axis-label">Macroeconomia e Política Monetária</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://www.bcb.gov.br/publicacoes/focus/04122026" target="_blank" rel="noopener noreferrer">BC - Focus - Relatório de Mercado - 04/12/2026</a>
+              </h3>
+              <p class="card-summary">O Relatório Focus resume as estatísticas calculadas considerando as expectativas de mercado coletadas até a sexta-feira anterior à sua divulgação. Ele é divulgado toda segunda-feira. O relatório traz a evolução gráfica e o comportamento semanal das projeções para índices de preços, atividade econômica, câmbio, taxa Selic, entre outros indicadores.</p>
+              <div class="card-footer">
+                <span class="card-date">04/12/2026 · há 7 dias</span>
+                <div class="card-links">
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://www.bcb.gov.br/publicacoes/focus/04122026')">Marcar como lida</button>
+                  <a class="read-link" href="https://www.bcb.gov.br/publicacoes/focus/04122026" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="analysis-card" data-eixo="Regulação Prudencial, SFN e Cosif" data-article-id="https://www.bis.org/media-releases/20261203-basel-committee-review-prudential-standard-banks-cryptoasset-exposures">
+              <div class="card-top">
+                <span class="source-pill">BIS [EN]</span>
+                
+                <span class="axis-label">Regulação Prudencial, SFN e Cosif</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://www.bis.org/media-releases/20261203-basel-committee-review-prudential-standard-banks-cryptoasset-exposures" target="_blank" rel="noopener noreferrer">Basel Committee review of prudential standard for banks’ cryptoasset exposures</a>
+              </h3>
+              <p class="card-summary">The Basel Committee is continuing its review of targeted elements of its prudential standard for banks’ exposures to cryptoassets. An update on this work will be provided in the first quarter of 2027.</p>
+              <div class="card-footer">
+                <span class="card-date">03/12/2026 · há 8 dias</span>
+                <div class="card-links">
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://www.bis.org/media-releases/20261203-basel-committee-review-prudential-standard-banks-cryptoasset-exposures')">Marcar como lida</button>
+                  <a class="read-link" href="https://www.bis.org/media-releases/20261203-basel-committee-review-prudential-standard-banks-cryptoasset-exposures" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="analysis-card" data-eixo="Regulação Prudencial, SFN e Cosif" data-article-id="https://www.bcb.gov.br/publicacoes/atascomef/202612">
+              <div class="card-top">
+                <span class="source-pill">COMEF</span>
+                
+                <span class="axis-label">Regulação Prudencial, SFN e Cosif</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://www.bcb.gov.br/publicacoes/atascomef/202612" target="_blank" rel="noopener noreferrer">BC - Comef - Ata da 67ª Reunião do Comef</a>
+              </h3>
+              <p class="card-summary">A ata do Comef traz uma análise da evolução recente e as perspectivas para a estabilidade financeira no Brasil e na economia internacional tendo em vista o objetivo de assegurar um sistema financeiro sólido, eficiente e competitivo.</p>
+              <div class="card-footer">
+                <span class="card-date">02/12/2026 · há 9 dias</span>
+                <div class="card-links">
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://www.bcb.gov.br/publicacoes/atascomef/202612')">Marcar como lida</button>
+                  <a class="read-link" href="https://www.bcb.gov.br/publicacoes/atascomef/202612" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="analysis-card" data-eixo="Macroeconomia e Política Monetária" data-article-id="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48778-pnad-continua-taxa-de-desocupacao-e-de-5-1-e-taxa-de-subutilizacao-e-de-12-7-no-trimestre-encerrado-em-outubro.html">
+              <div class="card-top">
+                <span class="source-pill">IBGE</span>
+                
+                <span class="axis-label">Macroeconomia e Política Monetária</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48778-pnad-continua-taxa-de-desocupacao-e-de-5-1-e-taxa-de-subutilizacao-e-de-12-7-no-trimestre-encerrado-em-outubro.html" target="_blank" rel="noopener noreferrer">Taxa de desocupação é de 5,1% e taxa de subutilização é de 12,7% no trimestre encerrado em outubro</a>
+              </h3>
+              <p class="card-summary">A taxa de desocupação (5,1%) no trimestre encerrado em outubro caiu 0,2 p.p. (ponto percentual) frente ao trimestre terminado em julho (5,3%) e recuou 0,4 p.p. ante o trimestre de agosto a outubro de 2025 (5,4%). Indicador/Período Ago-Set-Out 2026...</p>
+              <div class="card-footer">
+                <span class="card-date">27/11/2026 · há 14 dias</span>
+                <div class="card-links">
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48778-pnad-continua-taxa-de-desocupacao-e-de-5-1-e-taxa-de-subutilizacao-e-de-12-7-no-trimestre-encerrado-em-outubro.html')">Marcar como lida</button>
+                  <a class="read-link" href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48778-pnad-continua-taxa-de-desocupacao-e-de-5-1-e-taxa-de-subutilizacao-e-de-12-7-no-trimestre-encerrado-em-outubro.html" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="analysis-card" data-eixo="Finanças Públicas e Dinâmica da Dívida" data-article-id="https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/11/estimativa-preliminar-do-resultado-primario-do-governo-central-em-outubro-de-2026/">
+              <div class="card-top">
+                <span class="source-pill">IPEA</span>
+                
+                <span class="axis-label">Finanças Públicas e Dinâmica da Dívida</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/11/estimativa-preliminar-do-resultado-primario-do-governo-central-em-outubro-de-2026/" target="_blank" rel="noopener noreferrer">Estimativa preliminar do resultado primário do governo central em outubro de 2026</a>
+              </h3>
+              <p class="card-summary">Por Sérgio Fonseca Ferreira Com base nos dados da execução orçamentária registrados no Sistema Integrado de Administração Financeira (Siafi), que constituem uma boa aproximação dos dados oficiais a serem divulgados pela Secretaria do Tesouro Nacional (STN), estima-se que o governo central tenha registrado superávit primário de R$ 51,9 bilhões em outubro de 2026, ante superávit…</p>
+              <div class="card-footer">
+                <span class="card-date">17/11/2026 · há 24 dias</span>
+                <div class="card-links">
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/11/estimativa-preliminar-do-resultado-primario-do-governo-central-em-outubro-de-2026/')">Marcar como lida</button>
+                  <a class="read-link" href="https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/11/estimativa-preliminar-do-resultado-primario-do-governo-central-em-outubro-de-2026/" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="analysis-card" data-eixo="Macroeconomia e Política Monetária" data-article-id="https://www.bcb.gov.br/publicacoes/atascopom/04112026">
+              <div class="card-top">
+                <span class="source-pill">COPOM</span>
+                
+                <span class="axis-label">Macroeconomia e Política Monetária</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://www.bcb.gov.br/publicacoes/atascopom/04112026" target="_blank" rel="noopener noreferrer">BC - Copom Ata - 282ª Reunião - 3-4 novembro, 2026</a>
+              </h3>
+              <p class="card-summary">A) Atualização da conjuntura econômica e do cenário do Copom 1 1. O ambiente externo tornou-se mais adverso em função do prolongamento dos conflitos armados no Oriente Médio, com impactos altistas sobre o preço do petróleo e derivados, e da política monetária mais restritiva nas economias avançadas.</p>
+              <div class="card-footer">
+                <span class="card-date">10/11/2026 · há 31 dias</span>
+                <div class="card-links">
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://www.bcb.gov.br/publicacoes/atascopom/04112026')">Marcar como lida</button>
+                  <a class="read-link" href="https://www.bcb.gov.br/publicacoes/atascopom/04112026" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="analysis-card" data-eixo="Regulação Prudencial, SFN e Cosif" data-article-id="https://www.bcb.gov.br/detalhenoticia/21313/noticia">
+              <div class="card-top">
+                <span class="source-pill">BCB</span>
+                
+                <span class="axis-label">Regulação Prudencial, SFN e Cosif</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://www.bcb.gov.br/detalhenoticia/21313/noticia" target="_blank" rel="noopener noreferrer">Novas regras reforçam segurança e ampliam uso do Open Finance por clientes pessoas jurídicas</a>
+              </h3>
+              <p class="card-summary">O Conselho Monetário Nacional (CMN) e o Banco Central (BC) aprovaram, no último dia 22/10, novas regras para os contratos de parceria no Open Finance e mudanças voltadas a facilitar o compartilhamento de dados por clientes pessoas jurídicas.</p>
+              <div class="card-footer">
+                <span class="card-date">10/11/2026 · há 31 dias</span>
+                <div class="card-links">
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://www.bcb.gov.br/detalhenoticia/21313/noticia')">Marcar como lida</button>
+                  <a class="read-link" href="https://www.bcb.gov.br/detalhenoticia/21313/noticia" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="analysis-card" data-eixo="Regulação Prudencial, SFN e Cosif" data-article-id="https://www.bcb.gov.br/publicacoes/ref/202610">
+              <div class="card-top">
+                <span class="source-pill">REF / BCB</span>
+                
+                <span class="axis-label">Regulação Prudencial, SFN e Cosif</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://www.bcb.gov.br/publicacoes/ref/202610" target="_blank" rel="noopener noreferrer">BC - REF: outubro/2026</a>
+              </h3>
+              <p class="card-summary">O Relatório de Estabilidade Financeira (REF) é uma publicação semestral do Banco Central do Brasil (BC) que apresenta o panorama da evolução recente e as perspectivas para a estabilidade financeira no Brasil, com foco nos principais riscos e na resiliência do Sistema Financeiro Nacional (SFN), bem como comunica a visão do Comitê de Estabilidade Financeira (Comef) sobre a…</p>
+              <div class="card-footer">
+                <span class="card-date">30/10/2026 · há 42 dias</span>
+                <div class="card-links">
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://www.bcb.gov.br/publicacoes/ref/202610')">Marcar como lida</button>
+                  <a class="read-link" href="https://www.bcb.gov.br/publicacoes/ref/202610" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="analysis-card" data-eixo="Finanças Públicas e Dinâmica da Dívida" data-article-id="https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/outros/impulso-do-gasto-primario-do-governo-geral-no-1o-semestre-de-2026-foi">
+              <div class="card-top">
+                <span class="source-pill">FGV IBRE</span>
+                
+                <span class="axis-label">Finanças Públicas e Dinâmica da Dívida</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/outros/impulso-do-gasto-primario-do-governo-geral-no-1o-semestre-de-2026-foi" target="_blank" rel="noopener noreferrer">Impulso do gasto primário do Governo Geral no 1º semestre de 2026 foi positivo, mas bem menor do que em 2022, com moderação puxada pelos governos regionais</a>
+              </h3>
+              <p class="card-summary">O Tesouro Nacional divulgou, em 30 de setembro, a atualização do boletim “Estatísticas Fiscais do Governo Geral”, com informações “acima da linha” até o 2º trimestre de 2026. Trata-se de uma base particularmente útil por permitir acompanhar, com defasagem relativamente curta, a política fiscal do agregado dos estados e municípios – e não apenas a do governo federal, cujos…</p>
+              <div class="card-footer">
+                <span class="card-date">21/10/2026 · há 51 dias</span>
+                <div class="card-links">
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/outros/impulso-do-gasto-primario-do-governo-geral-no-1o-semestre-de-2026-foi')">Marcar como lida</button>
+                  <a class="read-link" href="https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/outros/impulso-do-gasto-primario-do-governo-geral-no-1o-semestre-de-2026-foi" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="analysis-card" data-eixo="Finanças Públicas e Dinâmica da Dívida" data-article-id="https://blogdoibre.fgv.br/posts/uma-dru-do-petroleo-para-ajudar-no-ajuste-fiscal">
+              <div class="card-top">
+                <span class="source-pill">FGV IBRE</span>
+                
+                <span class="axis-label">Finanças Públicas e Dinâmica da Dívida</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://blogdoibre.fgv.br/posts/uma-dru-do-petroleo-para-ajudar-no-ajuste-fiscal" target="_blank" rel="noopener noreferrer">Uma “DRU do petróleo” para ajudar no ajuste fiscal</a>
+              </h3>
+              <p class="card-summary">Receita da União com óleo-lucro, royalties, participações especiais, CFEM e IS deve passar de R$ 64,9 bilhões em 2025 para R$ 100-110 bilhões/ano em 2027-30. Destinar aumento ao primário cobriria cerca de um quinto do ajuste de 2 p.p. do PIB previsto até 2030.</p>
+              <div class="card-footer">
+                <span class="card-date">Visto no blog em 05/12/2026</span>
+                <div class="card-links">
+                  <button class="btn-mini-read btn-marcar-lida" type="button" aria-pressed="false" onclick="toggleLida(this, 'https://blogdoibre.fgv.br/posts/uma-dru-do-petroleo-para-ajudar-no-ajuste-fiscal')">Marcar como lida</button>
+                  <a class="read-link" href="https://blogdoibre.fgv.br/posts/uma-dru-do-petroleo-para-ajudar-no-ajuste-fiscal" target="_blank" rel="noopener noreferrer">Abrir &rarr;</a>
+                </div>
+              </div>
+            </article>
+            
+        </div>
+      </section>
+
+      <aside class="sidebar-box">
+        <div class="section-header">
+          <h2>Pulso Diário de Conjuntura</h2>
+          <span class="section-note">Filtro Macro &amp; Finanças</span>
+        </div>
+        <ul class="pulse-list">
+          
+                <li class="pulse-item">
+                  <div class="pulse-meta">
+                    <span class="pulse-source">Poder360</span>
+                    <span>11/12/2026 · hoje</span>
+                  </div>
+                  <a class="pulse-title" href="https://www.poder360.com.br/poder-congresso/saiba-quais-acoes-estao-na-pauta-do-congresso-nesta-6a-feira/" target="_blank" rel="noopener noreferrer">Saiba quais ações estão na pauta do Congresso nesta 6ª feira</a>
+                  <p class="pulse-desc">Deputados votam em 2º turno a PEC do ajuste fiscal; relatório do Orçamento de 2027 tem de ser publicado</p>
+                </li>
+                
+
+                <li class="pulse-item">
+                  <div class="pulse-meta">
+                    <span class="pulse-source">Ag. Brasil</span>
+                    <span>10/12/2026 · ontem</span>
+                  </div>
+                  <a class="pulse-title" href="https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dolar-sobe-171-e-fecha-proximo-de-r-580-em-dia-de-aversao-ao-risco" target="_blank" rel="noopener noreferrer">Dólar sobe 1,71% e fecha próximo de R$ 5,80 em dia de aversão ao risco</a>
+                  <p class="pulse-desc">O dólar fechou em forte alta nesta quinta-feira (10), com valorização de cerca de 1,7% e cotação próxima de R$ 5,80, enquanto o Ibovespa recuou aproximadamente…</p>
+                </li>
+                
+        </ul>
+      </aside>
+    </div>
+
+    <section class="block-section" id="vocabulario">
+      <div class="section-header">
+        <h2>Vocabulário de Rigor Técnico &amp; Frases para Discursiva</h2>
+        <span class="section-note">Conceitos presentes nos textos desta edição</span>
+      </div>
+      <div class="glossary-grid">
+        
+                <div class="glossary-card">
+                  <h4>Política Monetária Global (Fed), Mundell-Fleming e Câmbio</h4>
+                  <p class="gloss-def">No modelo Mundell-Fleming com mobilidade de capitais e câmbio flutuante, choques nos juros externos (Fed) ou no prêmio de risco deslocam fluxos na Conta Financeira pela paridade descoberta de juros, alterando o câmbio e o repasse (pass-through) ao IPCA.</p>
+                  <p class="gloss-quote"><strong>Uso na discursiva:</strong> “Sob câmbio flutuante e livre mobilidade de capitais, o diferencial de juros ajustado pelo risco governa os fluxos financeiros de curto prazo, podendo depreciar a moeda mesmo na presença de superávit comercial.”</p>
+                </div>
+                
+
+                <div class="glossary-card">
+                  <h4>Regime Fiscal Sustentável (LC nº 200/2023) e DRU</h4>
+                  <p class="gloss-def">Na LC nº 200/2023, o crescimento real da despesa primária limita-se a 70% da variação real da receita primária líquida (50% em caso de descumprimento da meta), respeitados o piso de 0,6% a.a. e o teto de 2,5% a.a., conferindo caráter anticíclico à regra.</p>
+                  <p class="gloss-quote"><strong>Uso na discursiva:</strong> “Embora a combinação de limites reais de despesa (0,6% a 2,5% ao ano) confira anticiclicidade ao Regime Fiscal Sustentável, o apoio em receitas cíclicas não mitiga a expansão estrutural dos gastos obrigatórios.”</p>
+                </div>
+                
+
+                <div class="glossary-card">
+                  <h4>Indicadores do IBGE (PIB, Indústria e PNAD) e Lei de Okun</h4>
+                  <p class="gloss-def">As divulgações do IBGE e do IPEA medem a absorção interna e o mercado de trabalho. Pela Lei de Okun e pela Curva de Phillips, o desaquecimento do PIB acima ou abaixo do potencial altera o desemprego e condiciona a inflação de serviços.</p>
+                  <p class="gloss-quote"><strong>Uso na discursiva:</strong> “À luz da Lei de Okun e da Curva de Phillips, a persistência de baixa taxa de desocupação na PNAD Contínua sustenta a massa salarial real e retarda a desinflação dos serviços subjacentes.”</p>
+                </div>
+                
+
+                <div class="glossary-card">
+                  <h4>Regime de Metas Contínuas, Autonomia (LC 179) e Regra de Taylor</h4>
+                  <p class="gloss-def">Sob a LC nº 179/2021 (mandatos fixos não coincidentes) e o Decreto nº 12.079/2024 (meta contínua em janelas móveis de 12 meses), o Copom calibra a Selic segundo desvios das expectativas de inflação frente à meta e do hiato do produto (Regra de Taylor).</p>
+                  <p class="gloss-quote"><strong>Uso na discursiva:</strong> “A autonomia operacional conferida pela Lei Complementar nº 179/2021 reduz o viés inflacionário e reforça a ancoragem das expectativas, permitindo menor taxa de juros estrutural no longo prazo.”</p>
+                </div>
+                
+
+                <div class="glossary-card">
+                  <h4>NFSP, Resultado Primário/Nominal e Critérios Acima vs. Abaixo da Linha</h4>
+                  <p class="gloss-def">O resultado nominal equivale à Necessidade de Financiamento do Setor Público (NFSP); excluídos os juros nominais sobre a dívida líquida, obtém-se o resultado primário. O Tesouro (STN) apura &#x27;acima da linha&#x27; (fluxos de receitas menos despesas) e o BCB apura &#x27;abaixo da linha&#x27; (variação do estoque da dívida líquida — resultado oficial).</p>
+                  <p class="gloss-quote"><strong>Uso na discursiva:</strong> “Enquanto o critério acima da linha evidencia a execução orçamentária de receitas e despesas primárias, a apuração abaixo da linha pelo Banco Central do Brasil mensura oficialmente a variação patrimonial da dívida líquida.”</p>
+                </div>
+                
+
+                <div class="glossary-card">
+                  <h4>Comitê de Basileia (BIS), G-SIBs e Criptoativos</h4>
+                  <p class="gloss-def">O Comitê de Basileia (BIS) edita os referenciais prudenciais globais recepcionados pelo CMN/BCB, incluindo colchões de capital para bancos sistemicamente importantes (G-SIBs/D-SIBs) e ponderadores conservadores para exposições a criptoativos.</p>
+                  <p class="gloss-quote"><strong>Uso na discursiva:</strong> “Em consonância com os padrões do Comitê de Basileia, o tratamento prudencial das exposições a ativos virtuais exige requerimentos rigorosos de capital para resguardar a solvência bancária.”</p>
+                </div>
+                
+      </div>
+    </section>
+
+    <section class="block-section" id="referencias">
+      <div class="section-header">
+        <h2>Research Aberto de Bancos &amp; Publicações de Referência</h2>
+        <span class="section-note">Acesso direto gratuito</span>
+      </div>
+      <div class="ref-grid">
+        
+            <a class="ref-card" href="https://portalibre.fgv.br/boletim-macro" target="_blank" rel="noopener noreferrer">
+              <span class="ref-tag">Banca FGV</span>
+              <strong>FGV IBRE — Boletim Macro</strong>
+              <span>Publicação mensal do IBRE sobre política monetária, fiscal, atividade, crédito e Fed (leitura-chave para a banca FGV).</span>
+            </a>
+            
+
+            <a class="ref-card" href="https://portalibre.fgv.br/conjuntura-economica" target="_blank" rel="noopener noreferrer">
+              <span class="ref-tag">Banca FGV</span>
+              <strong>FGV IBRE — Revista Conjuntura Econômica</strong>
+              <span>Carta do IBRE e ensaios analíticos muito usados pela FGV em interpretação e discursivas.</span>
+            </a>
+            
+
+            <a class="ref-card" href="https://www.bcb.gov.br/estabilidadefinanceira/buscanormas" target="_blank" rel="noopener noreferrer">
+              <span class="ref-tag">Normativos BCB</span>
+              <strong>Banco Central — Busca Oficial de Normativos (CMN e BCB)</strong>
+              <span>Consulta direta às Resoluções recentes do CMN e do BCB sobre câmbio, PLD/FTP, Cosif, Pix, Drex e ativos virtuais.</span>
+            </a>
+            
+
+            <a class="ref-card" href="https://www.bcb.gov.br/publicacoes/relatorioeconomiabancaria" target="_blank" rel="noopener noreferrer">
+              <span class="ref-tag">Oficial BCB</span>
+              <strong>Banco Central — Relatório de Economia Bancária (REB)</strong>
+              <span>Estudos do BCB sobre spread bancário, concentração, competição, crédito, inadimplência e rentabilidade no SFN.</span>
+            </a>
+            
+
+            <a class="ref-card" href="https://www.bcb.gov.br/publicacoes/ri" target="_blank" rel="noopener noreferrer">
+              <span class="ref-tag">Oficial BCB</span>
+              <strong>Banco Central — Relatório de Política Monetária (RPM)</strong>
+              <span>Antigo Relatório de Inflação: cenários do Copom, hiato do produto e balanço de riscos sob a meta contínua.</span>
+            </a>
+            
+
+            <a class="ref-card" href="https://www.bcb.gov.br/publicacoes/ref" target="_blank" rel="noopener noreferrer">
+              <span class="ref-tag">Oficial BCB</span>
+              <strong>Banco Central — Relatório de Estabilidade Financeira (REF)</strong>
+              <span>Diagnóstico semestral sobre solvência, Basileia III, testes de estresse, liquidez e risco sistêmico.</span>
+            </a>
+            
+
+            <a class="ref-card" href="https://www.economiaemdia.com.br/" target="_blank" rel="noopener noreferrer">
+              <span class="ref-tag">Research Bancário</span>
+              <strong>Bradesco DEPEC — Economia em Dia</strong>
+              <span>Relatórios diários e projeções macroeconômicas gratuitos do time de economistas do Bradesco.</span>
+            </a>
+            
+
+            <a class="ref-card" href="https://www.itau.com.br/itaubba-pt/analises-economicas" target="_blank" rel="noopener noreferrer">
+              <span class="ref-tag">Research Bancário</span>
+              <strong>Itaú BBA — Análises Econômicas</strong>
+              <span>Página do Itaú BBA; parte das análises fica na plataforma Itaú BBA Smart e pode pedir cadastro.</span>
+            </a>
+            
+      </div>
+    </section>
+
+    <section class="block-section" id="arquivo">
+      <div class="section-header">
+        <h2>Arquivo de Edições</h2>
+        <span class="section-note">Últimas edições geradas</span>
+      </div>
+      <div class="archive-list">
+        <a class="archive-pill" href="edicoes/boletim_2026-12-11.html">Ed. #007 &bull; 2026-12-11 (Hoje) — Receitas fiscais do setor extrativo: recorde em 2026 e…</a>
+<a class="archive-pill" href="edicoes/boletim_2026-12-10.html">Ed. #006 &bull; 2026-12-10 — BC - Copom Comunicado - 283ª Reunião - Copom mantém a…</a>
+<a class="archive-pill" href="edicoes/boletim_2026-12-09.html">Ed. #005 &bull; 2026-12-09 — BC - REF: outubro/2026</a>
+<a class="archive-pill" href="edicoes/boletim_2026-12-08.html">Ed. #004 &bull; 2026-12-08 — Balanço de pagamentos, reservas internacionais…</a>
+<a class="archive-pill" href="edicoes/boletim_2026-12-07.html">Ed. #003 &bull; 2026-12-07 — Estimativa preliminar do resultado primário do governo…</a>
+<a class="archive-pill" href="edicoes/boletim_2026-12-06.html">Ed. #002 &bull; 2026-12-06 — BC - Copom Comunicado - 282ª Reunião - Copom mantém a…</a>
+<a class="archive-pill" href="edicoes/boletim_2026-12-05.html">Ed. #001 &bull; 2026-12-05 — Evolução da dívida líquida do setor público: déficit…</a>
+      </div>
+    </section>
+
+    <footer class="edition-footer" id="status-fontes">
+      <div><strong>Transparência da coleta:</strong> todos os itens provêm exclusivamente de feeds RSS/Atom oficiais e páginas abertas ao público, sem contornar paywalls.</div>
+      <div class="status-list"><span class="st-pill st-ok" title="">Agência Brasil — Economia: 10 itens</span> <span class="st-pill st-ok" title="">BIS — Bank for International Settlements / Basileia [EN]: 4 itens</span> <span class="st-pill st-ok" title="">Banco Central — Atas do Comef: 1 itens</span> <span class="st-pill st-ok" title="">Banco Central — Atas do Copom: 1 itens</span> <span class="st-pill st-ok" title="">Banco Central — Comunicados do Copom: 1 itens</span> <span class="st-pill st-ok" title="">Banco Central — Notas Técnicas: 2 itens</span> <span class="st-pill st-ok" title="">Banco Central — Notas à Imprensa: 6 itens</span> <span class="st-pill st-ok" title="">Banco Central — Notícias Oficiais: 6 itens</span> <span class="st-pill st-ok" title="">Banco Central — Relatório Focus: 1 itens</span> <span class="st-pill st-ok" title="">Banco Central — Relatório de Estabilidade Financeira: 1 itens</span> <span class="st-pill st-ok" title="">Banco Central — Relatório de Política Monetária: 1 itens</span> <span class="st-pill st-ok" title="">FGV IBRE — Blog do IBRE: 5 itens</span> <span class="st-pill st-ok" title="">FGV IBRE — Observatório de Política Fiscal: 8 itens</span> <span class="st-pill st-ok" title="">Federal Reserve — Discursos &amp; Supervisão Bancária [EN]: 3 itens</span> <span class="st-pill st-ok" title="">Federal Reserve — Política Monetária / FOMC [EN]: 3 itens</span> <span class="st-pill st-ok" title="">IBGE — Releases Oficiais (IPCA, PIB, PNAD e Atividade): 6 itens</span> <span class="st-pill st-ok" title="">IFI — Instituição Fiscal Independente (Senado): 3 itens</span> <span class="st-pill st-ok" title="">IPEA — Carta de Conjuntura: 8 itens</span> <span class="st-pill st-ok" title="">Poder360 — Macro &amp; Governo: 10 itens</span></div>
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_LIDAS = "boletim_bacen_lidas_v1";
+    const STORAGE_TEMA = "boletim_bacen_tema_v1";
+    const STORAGE_RASCUNHO = "boletim_bacen_rascunho_2026-12-11";
+    const STORAGE_CHECKS = "boletim_bacen_checks_2026-12-11";
+    let timerSegundos = 0;
+    let timerInterval = null;
+
+    function copiarRepertorio() {
+      if (typeof FICHA_REPERTORIO_TEXTO === "undefined") return;
+      navigator.clipboard.writeText(FICHA_REPERTORIO_TEXTO).then(() => {
+        const btn = document.getElementById("btn-copiar-rep");
+        if (btn) {
+          btn.textContent = "✓ Ficha copiada!";
+          setTimeout(() => { btn.textContent = "Copiar Ficha de Repertório"; }, 2200);
+        }
+      });
+    }
+    function formatarTempo(seg) {
+      const m = String(Math.floor(seg / 60)).padStart(2, "0");
+      const s = String(seg % 60).padStart(2, "0");
+      return m + ":" + s;
+    }
+    function toggleTimer() {
+      const btn = document.getElementById("btn-timer");
+      const disp = document.getElementById("timer-display");
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        if (btn) btn.textContent = "Retomar";
+      } else {
+        timerInterval = setInterval(() => {
+          timerSegundos += 1;
+          if (disp) disp.textContent = formatarTempo(timerSegundos);
+        }, 1000);
+        if (btn) btn.textContent = "Pausar";
+      }
+    }
+    function resetTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      timerSegundos = 0;
+      const disp = document.getElementById("timer-display");
+      const btn = document.getElementById("btn-timer");
+      if (disp) disp.textContent = "00:00";
+      if (btn) btn.textContent = "Iniciar tempo";
+    }
+
+    function carregarLidas() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_LIDAS) || "[]"); }
+      catch { return []; }
+    }
+    function salvarLidas(lista) {
+      localStorage.setItem(STORAGE_LIDAS, JSON.stringify(lista));
+    }
+    function atualizarEstadoLidas() {
+      const lidas = new Set(carregarLidas());
+      const idsPagina = new Set(
+        [...document.querySelectorAll("[data-article-id]")].map(el => el.getAttribute("data-article-id"))
+      );
+      const lidasNaPagina = [...lidas].filter(id => idsPagina.has(id)).length;
+      document.getElementById("contador-lidas").textContent = lidasNaPagina + " de " + idsPagina.size;
+      document.querySelectorAll("[data-article-id]").forEach(el => {
+        const id = el.getAttribute("data-article-id");
+        const marcada = lidas.has(id);
+        el.classList.toggle("is-read", marcada);
+        const btn = el.querySelector(".btn-marcar-lida");
+        if (btn) {
+          btn.classList.toggle("done", marcada);
+          btn.setAttribute("aria-pressed", marcada ? "true" : "false");
+          btn.title = marcada ? "Clique para desmarcar" : "";
+          if (btn.classList.contains("btn-read")) {
+            btn.textContent = marcada ? "✓ Lida (clique para desmarcar)" : "Marcar como lida";
+          } else {
+            btn.textContent = marcada ? "✓ Lida" : "Marcar como lida";
+          }
+        }
+      });
+    }
+    function toggleLida(btn, id) {
+      const lidas = new Set(carregarLidas());
+      if (lidas.has(id)) lidas.delete(id); else lidas.add(id);
+      salvarLidas([...lidas]);
+      atualizarEstadoLidas();
+    }
+    function filtrarEixo(eixo, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll("#grid-analises .analysis-card").forEach(card => {
+        const cEixo = card.getAttribute("data-eixo");
+        card.style.display = (eixo === "TODOS" || cEixo === eixo) ? "flex" : "none";
+      });
+    }
+    function alternarTema() {
+      const escuro = document.body.classList.toggle("dark");
+      localStorage.setItem(STORAGE_TEMA, escuro ? "dark" : "light");
+    }
+    if (localStorage.getItem(STORAGE_TEMA) === "dark") {
+      document.body.classList.add("dark");
+    }
+
+    const STORAGE_LAB = "boletim_bacen_lab_aberto_v1";
+    const lab = document.getElementById("lab-details");
+    if (lab) {
+      if (localStorage.getItem(STORAGE_LAB) === "1") lab.open = true;
+      lab.addEventListener("toggle", () => {
+        localStorage.setItem(STORAGE_LAB, lab.open ? "1" : "0");
+      });
+      const abrirLabPelaAncora = () => {
+        if (location.hash === "#discursiva") lab.open = true;
+      };
+      window.addEventListener("hashchange", abrirLabPelaAncora);
+      document.querySelectorAll('a[href="#discursiva"]').forEach(a => {
+        a.addEventListener("click", () => { lab.open = true; });
+      });
+      abrirLabPelaAncora();
+      window.addEventListener("beforeprint", () => { lab.open = true; });
+    }
+
+    const areaRascunho = document.getElementById("rascunho-discursiva");
+    const contadorRascunho = document.getElementById("contador-rascunho");
+    if (areaRascunho && contadorRascunho) {
+      const salvo = localStorage.getItem(STORAGE_RASCUNHO);
+      if (salvo) areaRascunho.value = salvo;
+      const atualizarContador = () => {
+        const palavras = areaRascunho.value.trim() ? areaRascunho.value.trim().split(/\s+/).length : 0;
+        const linhasAprox = Math.max(0, Math.ceil(palavras / 11));
+        const minL = parseInt(contadorRascunho.getAttribute("data-min") || "25", 10);
+        const maxL = parseInt(contadorRascunho.getAttribute("data-max") || "30", 10);
+        let statusFaixa = "";
+        if (linhasAprox > 0 && linhasAprox < minL) statusFaixa = " • abaixo da faixa (" + minL + "–" + maxL + ")";
+        else if (linhasAprox > maxL) statusFaixa = " • acima do limite (" + maxL + ")";
+        else if (linhasAprox >= minL) statusFaixa = " • ✓ na faixa ideal";
+        contadorRascunho.textContent = palavras + " palavras (~" + linhasAprox + " linhas" + statusFaixa + ")";
+      };
+      atualizarContador();
+      areaRascunho.addEventListener("input", () => {
+        localStorage.setItem(STORAGE_RASCUNHO, areaRascunho.value);
+        atualizarContador();
+      });
+    }
+    // Checklist persistente da discursiva
+    const checksSalvos = (() => {
+      try { return JSON.parse(localStorage.getItem(STORAGE_CHECKS) || "{}"); }
+      catch { return {}; }
+    })();
+    document.querySelectorAll(".disc-check").forEach(cb => {
+      const k = cb.getAttribute("data-chk");
+      if (checksSalvos[k]) cb.checked = true;
+      cb.addEventListener("change", () => {
+        checksSalvos[k] = cb.checked;
+        localStorage.setItem(STORAGE_CHECKS, JSON.stringify(checksSalvos));
+      });
+    });
+    atualizarEstadoLidas();
+  </script>
+</body>
+</html>

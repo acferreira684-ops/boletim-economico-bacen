@@ -41,6 +41,13 @@
       "atualizado_em": "2026-12-10T08:35:45.156556-03:00",
       "principal_link": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21352",
       "principal_titulo": "BC - Copom Comunicado - 283ª Reunião - Copom mantém a taxa Selic em 13,75% a.a."
+    },
+    {
+      "numero": 7,
+      "data": "2026-12-11",
+      "atualizado_em": "2026-12-11T08:26:38.491469-03:00",
+      "principal_link": "https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/receitas-fiscais-do-setor-extrativo-recorde-em-2026-e-projecoes-atualizadas-ate",
+      "principal_titulo": "Receitas fiscais do setor extrativo: recorde em 2026 e projeções atualizadas até 2036"
     }
   ],
   "principais_usadas": [
@@ -73,6 +80,11 @@
       "data": "2026-12-10",
       "link": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21352",
       "titulo": "BC - Copom Comunicado - 283ª Reunião - Copom mantém a taxa Selic em 13,75% a.a."
+    },
+    {
+      "data": "2026-12-11",
+      "link": "https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/receitas-fiscais-do-setor-extrativo-recorde-em-2026-e-projecoes-atualizadas-ate",
+      "titulo": "Receitas fiscais do setor extrativo: recorde em 2026 e projeções atualizadas até 2036"
     }
   ],
   "vistos_pela_primeira_vez": {
@@ -87,6 +99,8 @@
     "https://blogdoibre.fgv.br/posts/mais-endividadas-do-que-em-2014-familias-podem-aprofundar-uma-eventual-recessao": "2026-12-09",
     "https://www.bcb.gov.br/publicacoes/ref/202610": "2026-12-09",
     "https://blogdoibre.fgv.br/posts/um-ataque-democracia-desta-vez-do-congresso": "2026-12-10",
-    "https://blogdoibre.fgv.br/posts/por-que-planos-de-estabilizacao-da-divida-falham": "2026-12-10"
+    "https://blogdoibre.fgv.br/posts/por-que-planos-de-estabilizacao-da-divida-falham": "2026-12-10",
+    "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21352": "2026-12-10",
+    "https://blogdoibre.fgv.br/posts/quem-ficou-com-o-crescimento-da-renda-da-democracia": "2026-12-11"
   }
 }
