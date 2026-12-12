@@ -48,6 +48,13 @@
       "atualizado_em": "2026-12-11T08:26:38.491469-03:00",
       "principal_link": "https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/receitas-fiscais-do-setor-extrativo-recorde-em-2026-e-projecoes-atualizadas-ate",
       "principal_titulo": "Receitas fiscais do setor extrativo: recorde em 2026 e projeções atualizadas até 2036"
+    },
+    {
+      "numero": 8,
+      "data": "2026-12-12",
+      "atualizado_em": "2026-12-12T07:56:35.675879-03:00",
+      "principal_link": "https://www.bcb.gov.br/publicacoes/atascopom/04112026",
+      "principal_titulo": "BC - Copom Ata - 282ª Reunião - 3-4 novembro, 2026"
     }
   ],
   "principais_usadas": [
@@ -85,6 +92,11 @@
       "data": "2026-12-11",
       "link": "https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/receitas-fiscais-do-setor-extrativo-recorde-em-2026-e-projecoes-atualizadas-ate",
       "titulo": "Receitas fiscais do setor extrativo: recorde em 2026 e projeções atualizadas até 2036"
+    },
+    {
+      "data": "2026-12-12",
+      "link": "https://www.bcb.gov.br/publicacoes/atascopom/04112026",
+      "titulo": "BC - Copom Ata - 282ª Reunião - 3-4 novembro, 2026"
     }
   ],
   "vistos_pela_primeira_vez": {
@@ -101,6 +113,8 @@
     "https://blogdoibre.fgv.br/posts/um-ataque-democracia-desta-vez-do-congresso": "2026-12-10",
     "https://blogdoibre.fgv.br/posts/por-que-planos-de-estabilizacao-da-divida-falham": "2026-12-10",
     "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21352": "2026-12-10",
-    "https://blogdoibre.fgv.br/posts/quem-ficou-com-o-crescimento-da-renda-da-democracia": "2026-12-11"
+    "https://blogdoibre.fgv.br/posts/quem-ficou-com-o-crescimento-da-renda-da-democracia": "2026-12-11",
+    "https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/receitas-fiscais-do-setor-extrativo-recorde-em-2026-e-projecoes-atualizadas-ate": "2026-12-11",
+    "https://blogdoibre.fgv.br/posts/ajuste-fiscal-sem-consolidacao-fiscal": "2026-12-12"
   }
 }
