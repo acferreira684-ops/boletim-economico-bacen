@@ -62,6 +62,13 @@
       "atualizado_em": "2026-12-13T08:11:05.221152-03:00",
       "principal_link": "https://www.bcb.gov.br/publicacoes/atascomef/202612",
       "principal_titulo": "BC - Comef - Ata da 67ª Reunião do Comef"
+    },
+    {
+      "numero": 10,
+      "data": "2026-12-14",
+      "atualizado_em": "2026-12-14T08:47:23.492466-03:00",
+      "principal_link": "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/indicador-ipea-de-consumo-aparente-de-bens-industriais-setembro-de-2026/",
+      "principal_titulo": "Indicador Ipea de consumo aparente de bens industriais: setembro de 2026"
     }
   ],
   "principais_usadas": [
@@ -109,6 +116,11 @@
       "data": "2026-12-13",
       "link": "https://www.bcb.gov.br/publicacoes/atascomef/202612",
       "titulo": "BC - Comef - Ata da 67ª Reunião do Comef"
+    },
+    {
+      "data": "2026-12-14",
+      "link": "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/indicador-ipea-de-consumo-aparente-de-bens-industriais-setembro-de-2026/",
+      "titulo": "Indicador Ipea de consumo aparente de bens industriais: setembro de 2026"
     }
   ],
   "vistos_pela_primeira_vez": {
@@ -128,6 +140,7 @@
     "https://blogdoibre.fgv.br/posts/quem-ficou-com-o-crescimento-da-renda-da-democracia": "2026-12-11",
     "https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/receitas-fiscais-do-setor-extrativo-recorde-em-2026-e-projecoes-atualizadas-ate": "2026-12-11",
     "https://blogdoibre.fgv.br/posts/ajuste-fiscal-sem-consolidacao-fiscal": "2026-12-12",
-    "https://www.bcb.gov.br/publicacoes/atascopom/04112026": "2026-12-12"
+    "https://www.bcb.gov.br/publicacoes/atascopom/04112026": "2026-12-12",
+    "https://www.bcb.gov.br/publicacoes/atascomef/202612": "2026-12-13"
   }
 }
