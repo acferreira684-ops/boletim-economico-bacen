@@ -69,6 +69,13 @@
       "atualizado_em": "2026-12-14T08:47:23.492466-03:00",
       "principal_link": "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/indicador-ipea-de-consumo-aparente-de-bens-industriais-setembro-de-2026/",
       "principal_titulo": "Indicador Ipea de consumo aparente de bens industriais: setembro de 2026"
+    },
+    {
+      "numero": 11,
+      "data": "2026-12-15",
+      "atualizado_em": "2026-12-15T08:31:29.862268-03:00",
+      "principal_link": "https://www.bcb.gov.br/publicacoes/atascopom/09122026",
+      "principal_titulo": "BC - Copom Ata - 283ª Reunião - 8-9 dezembro, 2026"
     }
   ],
   "principais_usadas": [
@@ -121,6 +128,11 @@
       "data": "2026-12-14",
       "link": "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/indicador-ipea-de-consumo-aparente-de-bens-industriais-setembro-de-2026/",
       "titulo": "Indicador Ipea de consumo aparente de bens industriais: setembro de 2026"
+    },
+    {
+      "data": "2026-12-15",
+      "link": "https://www.bcb.gov.br/publicacoes/atascopom/09122026",
+      "titulo": "BC - Copom Ata - 283ª Reunião - 8-9 dezembro, 2026"
     }
   ],
   "vistos_pela_primeira_vez": {
@@ -141,6 +153,8 @@
     "https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/receitas-fiscais-do-setor-extrativo-recorde-em-2026-e-projecoes-atualizadas-ate": "2026-12-11",
     "https://blogdoibre.fgv.br/posts/ajuste-fiscal-sem-consolidacao-fiscal": "2026-12-12",
     "https://www.bcb.gov.br/publicacoes/atascopom/04112026": "2026-12-12",
-    "https://www.bcb.gov.br/publicacoes/atascomef/202612": "2026-12-13"
+    "https://www.bcb.gov.br/publicacoes/atascomef/202612": "2026-12-13",
+    "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/indicador-ipea-de-consumo-aparente-de-bens-industriais-setembro-de-2026/": "2026-12-14",
+    "https://blogdoibre.fgv.br/posts/outubro-cria-apenas-33-mil-vagas-formais-e-queda-do-saldo-alcanca-todos-os-setores": "2026-12-15"
   }
 }
