@@ -83,6 +83,13 @@
       "atualizado_em": "2026-12-16T07:41:58.071220-03:00",
       "principal_link": "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/estimativa-preliminar-do-resultado-primario-do-governo-central-em-novembro-de-2026/",
       "principal_titulo": "Estimativa preliminar do resultado primário do governo central em novembro de 2026"
+    },
+    {
+      "numero": 13,
+      "data": "2026-12-17",
+      "atualizado_em": "2026-12-17T07:36:24.037751-03:00",
+      "principal_link": "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/renda-interna-bruta-real-ganhos-de-comercio-efeito-termos-de-troca-e-efeito-precos-relativos-variacoes-na-renda-real-nao-captadas-pelo-pib/",
+      "principal_titulo": "Renda interna bruta real, Ganhos de comércio, Efeito termos de troca e Efeito preços relativos: variações na renda real não captadas pelo PIB."
     }
   ],
   "principais_usadas": [
@@ -145,6 +152,11 @@
       "data": "2026-12-16",
       "link": "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/estimativa-preliminar-do-resultado-primario-do-governo-central-em-novembro-de-2026/",
       "titulo": "Estimativa preliminar do resultado primário do governo central em novembro de 2026"
+    },
+    {
+      "data": "2026-12-17",
+      "link": "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/renda-interna-bruta-real-ganhos-de-comercio-efeito-termos-de-troca-e-efeito-precos-relativos-variacoes-na-renda-real-nao-captadas-pelo-pib/",
+      "titulo": "Renda interna bruta real, Ganhos de comércio, Efeito termos de troca e Efeito preços relativos: variações na renda real não captadas pelo PIB."
     }
   ],
   "vistos_pela_primeira_vez": {
@@ -170,6 +182,9 @@
     "https://blogdoibre.fgv.br/posts/outubro-cria-apenas-33-mil-vagas-formais-e-queda-do-saldo-alcanca-todos-os-setores": "2026-12-15",
     "https://www.bcb.gov.br/publicacoes/atascopom/09122026": "2026-12-15",
     "https://blogdoibre.fgv.br/posts/carga-tributaria-brasileira-em-comparacao-outros-paises": "2026-12-16",
-    "https://blogdoibre.fgv.br/posts/continua-faltando-oferta": "2026-12-16"
+    "https://blogdoibre.fgv.br/posts/continua-faltando-oferta": "2026-12-16",
+    "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/estimativa-preliminar-do-resultado-primario-do-governo-central-em-novembro-de-2026/": "2026-12-16",
+    "https://blogdoibre.fgv.br/posts/projeto-de-integracao-do-rio-sao-francisco-e-resiliencia-seca-no-semiarido-brasileiro-uma": "2026-12-17",
+    "https://blogdoibre.fgv.br/posts/ascensao-e-queda-do-produto-interno-bruto-custo-de-fatores": "2026-12-17"
   }
 }
