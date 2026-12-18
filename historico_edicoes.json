@@ -90,6 +90,13 @@
       "atualizado_em": "2026-12-17T07:36:24.037751-03:00",
       "principal_link": "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/renda-interna-bruta-real-ganhos-de-comercio-efeito-termos-de-troca-e-efeito-precos-relativos-variacoes-na-renda-real-nao-captadas-pelo-pib/",
       "principal_titulo": "Renda interna bruta real, Ganhos de comércio, Efeito termos de troca e Efeito preços relativos: variações na renda real não captadas pelo PIB."
+    },
+    {
+      "numero": 14,
+      "data": "2026-12-18",
+      "atualizado_em": "2026-12-18T07:36:36.353949-03:00",
+      "principal_link": "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/boletim-de-expectativas-dezembro-de-2026/",
+      "principal_titulo": "Boletim de expectativas – dezembro de 2026"
     }
   ],
   "principais_usadas": [
@@ -157,6 +164,11 @@
       "data": "2026-12-17",
       "link": "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/renda-interna-bruta-real-ganhos-de-comercio-efeito-termos-de-troca-e-efeito-precos-relativos-variacoes-na-renda-real-nao-captadas-pelo-pib/",
       "titulo": "Renda interna bruta real, Ganhos de comércio, Efeito termos de troca e Efeito preços relativos: variações na renda real não captadas pelo PIB."
+    },
+    {
+      "data": "2026-12-18",
+      "link": "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/boletim-de-expectativas-dezembro-de-2026/",
+      "titulo": "Boletim de expectativas – dezembro de 2026"
     }
   ],
   "vistos_pela_primeira_vez": {
@@ -185,6 +197,8 @@
     "https://blogdoibre.fgv.br/posts/continua-faltando-oferta": "2026-12-16",
     "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/estimativa-preliminar-do-resultado-primario-do-governo-central-em-novembro-de-2026/": "2026-12-16",
     "https://blogdoibre.fgv.br/posts/projeto-de-integracao-do-rio-sao-francisco-e-resiliencia-seca-no-semiarido-brasileiro-uma": "2026-12-17",
-    "https://blogdoibre.fgv.br/posts/ascensao-e-queda-do-produto-interno-bruto-custo-de-fatores": "2026-12-17"
+    "https://blogdoibre.fgv.br/posts/ascensao-e-queda-do-produto-interno-bruto-custo-de-fatores": "2026-12-17",
+    "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/renda-interna-bruta-real-ganhos-de-comercio-efeito-termos-de-troca-e-efeito-precos-relativos-variacoes-na-renda-real-nao-captadas-pelo-pib/": "2026-12-17",
+    "https://blogdoibre.fgv.br/posts/qual-sera-o-legado-da-nova-geracao-de-economistas-para-o-desenvolvimento-brasileiro": "2026-12-18"
   }
 }
