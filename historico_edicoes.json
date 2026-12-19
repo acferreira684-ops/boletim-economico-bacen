@@ -97,6 +97,13 @@
       "atualizado_em": "2026-12-18T07:36:36.353949-03:00",
       "principal_link": "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/boletim-de-expectativas-dezembro-de-2026/",
       "principal_titulo": "Boletim de expectativas – dezembro de 2026"
+    },
+    {
+      "numero": 15,
+      "data": "2026-12-19",
+      "atualizado_em": "2026-12-19T07:24:55.418385-03:00",
+      "principal_link": "https://www12.senado.leg.br/ifi/noticias/divida-publica-pode-chegar-a-109-7-do-pib-em-2037-sinaliza-ifi",
+      "principal_titulo": "Dívida pública pode chegar a 109,7% do PIB em 2037 sinaliza IFI"
     }
   ],
   "principais_usadas": [
@@ -169,6 +176,11 @@
       "data": "2026-12-18",
       "link": "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/boletim-de-expectativas-dezembro-de-2026/",
       "titulo": "Boletim de expectativas – dezembro de 2026"
+    },
+    {
+      "data": "2026-12-19",
+      "link": "https://www12.senado.leg.br/ifi/noticias/divida-publica-pode-chegar-a-109-7-do-pib-em-2037-sinaliza-ifi",
+      "titulo": "Dívida pública pode chegar a 109,7% do PIB em 2037 sinaliza IFI"
     }
   ],
   "vistos_pela_primeira_vez": {
@@ -199,6 +211,8 @@
     "https://blogdoibre.fgv.br/posts/projeto-de-integracao-do-rio-sao-francisco-e-resiliencia-seca-no-semiarido-brasileiro-uma": "2026-12-17",
     "https://blogdoibre.fgv.br/posts/ascensao-e-queda-do-produto-interno-bruto-custo-de-fatores": "2026-12-17",
     "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/renda-interna-bruta-real-ganhos-de-comercio-efeito-termos-de-troca-e-efeito-precos-relativos-variacoes-na-renda-real-nao-captadas-pelo-pib/": "2026-12-17",
-    "https://blogdoibre.fgv.br/posts/qual-sera-o-legado-da-nova-geracao-de-economistas-para-o-desenvolvimento-brasileiro": "2026-12-18"
+    "https://blogdoibre.fgv.br/posts/qual-sera-o-legado-da-nova-geracao-de-economistas-para-o-desenvolvimento-brasileiro": "2026-12-18",
+    "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/boletim-de-expectativas-dezembro-de-2026/": "2026-12-18",
+    "https://blogdoibre.fgv.br/posts/confusao-desnecessaria-vista": "2026-12-19"
   }
 }
