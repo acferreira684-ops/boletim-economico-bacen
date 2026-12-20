@@ -104,6 +104,13 @@
       "atualizado_em": "2026-12-19T07:24:55.418385-03:00",
       "principal_link": "https://www12.senado.leg.br/ifi/noticias/divida-publica-pode-chegar-a-109-7-do-pib-em-2037-sinaliza-ifi",
       "principal_titulo": "Dívida pública pode chegar a 109,7% do PIB em 2037 sinaliza IFI"
+    },
+    {
+      "numero": 16,
+      "data": "2026-12-20",
+      "atualizado_em": "2026-12-20T07:26:14.340890-03:00",
+      "principal_link": "https://www.bcb.gov.br/publicacoes/rpm/202612",
+      "principal_titulo": "BC - RPM: dezembro/2026"
     }
   ],
   "principais_usadas": [
@@ -181,6 +188,11 @@
       "data": "2026-12-19",
       "link": "https://www12.senado.leg.br/ifi/noticias/divida-publica-pode-chegar-a-109-7-do-pib-em-2037-sinaliza-ifi",
       "titulo": "Dívida pública pode chegar a 109,7% do PIB em 2037 sinaliza IFI"
+    },
+    {
+      "data": "2026-12-20",
+      "link": "https://www.bcb.gov.br/publicacoes/rpm/202612",
+      "titulo": "BC - RPM: dezembro/2026"
     }
   ],
   "vistos_pela_primeira_vez": {
@@ -213,6 +225,7 @@
     "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/renda-interna-bruta-real-ganhos-de-comercio-efeito-termos-de-troca-e-efeito-precos-relativos-variacoes-na-renda-real-nao-captadas-pelo-pib/": "2026-12-17",
     "https://blogdoibre.fgv.br/posts/qual-sera-o-legado-da-nova-geracao-de-economistas-para-o-desenvolvimento-brasileiro": "2026-12-18",
     "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/boletim-de-expectativas-dezembro-de-2026/": "2026-12-18",
-    "https://blogdoibre.fgv.br/posts/confusao-desnecessaria-vista": "2026-12-19"
+    "https://blogdoibre.fgv.br/posts/confusao-desnecessaria-vista": "2026-12-19",
+    "https://www12.senado.leg.br/ifi/noticias/divida-publica-pode-chegar-a-109-7-do-pib-em-2037-sinaliza-ifi": "2026-12-19"
   }
 }
