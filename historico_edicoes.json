@@ -111,6 +111,13 @@
       "atualizado_em": "2026-12-20T07:26:14.340890-03:00",
       "principal_link": "https://www.bcb.gov.br/publicacoes/rpm/202612",
       "principal_titulo": "BC - RPM: dezembro/2026"
+    },
+    {
+      "numero": 17,
+      "data": "2026-12-21",
+      "atualizado_em": "2026-12-21T07:44:32.274966-03:00",
+      "principal_link": "https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/outros/impulso-do-gasto-primario-do-governo-geral-no-1o-semestre-de-2026-foi",
+      "principal_titulo": "Impulso do gasto primário do Governo Geral no 1º semestre de 2026 foi positivo, mas bem menor do que em 2022, com moderação puxada pelos governos regionais"
     }
   ],
   "principais_usadas": [
@@ -193,6 +200,11 @@
       "data": "2026-12-20",
       "link": "https://www.bcb.gov.br/publicacoes/rpm/202612",
       "titulo": "BC - RPM: dezembro/2026"
+    },
+    {
+      "data": "2026-12-21",
+      "link": "https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/outros/impulso-do-gasto-primario-do-governo-geral-no-1o-semestre-de-2026-foi",
+      "titulo": "Impulso do gasto primário do Governo Geral no 1º semestre de 2026 foi positivo, mas bem menor do que em 2022, com moderação puxada pelos governos regionais"
     }
   ],
   "vistos_pela_primeira_vez": {
@@ -226,6 +238,7 @@
     "https://blogdoibre.fgv.br/posts/qual-sera-o-legado-da-nova-geracao-de-economistas-para-o-desenvolvimento-brasileiro": "2026-12-18",
     "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/boletim-de-expectativas-dezembro-de-2026/": "2026-12-18",
     "https://blogdoibre.fgv.br/posts/confusao-desnecessaria-vista": "2026-12-19",
-    "https://www12.senado.leg.br/ifi/noticias/divida-publica-pode-chegar-a-109-7-do-pib-em-2037-sinaliza-ifi": "2026-12-19"
+    "https://www12.senado.leg.br/ifi/noticias/divida-publica-pode-chegar-a-109-7-do-pib-em-2037-sinaliza-ifi": "2026-12-19",
+    "https://www.bcb.gov.br/publicacoes/rpm/202612": "2026-12-20"
   }
 }
