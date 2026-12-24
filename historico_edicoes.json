@@ -132,6 +132,13 @@
       "atualizado_em": "2026-12-23T07:41:54.582675-03:00",
       "principal_link": "https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/pesquisa-academica/surpresas-de-gastos-surpresas-de-pib-e-o-que-isso-diz-sobre",
       "principal_titulo": "Surpresas de gastos, surpresas de PIB e o que isso diz sobre regras fiscais"
+    },
+    {
+      "numero": 20,
+      "data": "2026-12-24",
+      "atualizado_em": "2026-12-24T07:45:20.284885-03:00",
+      "principal_link": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49166-o-ipca-15-e-de-0-67-em-dezembro.html",
+      "principal_titulo": "O IPCA-15 é de 0,67% em dezembro"
     }
   ],
   "principais_usadas": [
@@ -229,6 +236,11 @@
       "data": "2026-12-23",
       "link": "https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/pesquisa-academica/surpresas-de-gastos-surpresas-de-pib-e-o-que-isso-diz-sobre",
       "titulo": "Surpresas de gastos, surpresas de PIB e o que isso diz sobre regras fiscais"
+    },
+    {
+      "data": "2026-12-24",
+      "link": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49166-o-ipca-15-e-de-0-67-em-dezembro.html",
+      "titulo": "O IPCA-15 é de 0,67% em dezembro"
     }
   ],
   "vistos_pela_primeira_vez": {
@@ -266,6 +278,9 @@
     "https://www.bcb.gov.br/publicacoes/rpm/202612": "2026-12-20",
     "https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/outros/impulso-do-gasto-primario-do-governo-geral-no-1o-semestre-de-2026-foi": "2026-12-21",
     "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49019-ipca-fica-em-0-36-em-novembro.html": "2026-12-22",
-    "https://blogdoibre.fgv.br/posts/o-que-carta-do-ibre-disse-e-qual-e-alternativa-resposta-jose-luis-oreiro": "2026-12-23"
+    "https://blogdoibre.fgv.br/posts/o-que-carta-do-ibre-disse-e-qual-e-alternativa-resposta-jose-luis-oreiro": "2026-12-23",
+    "https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/pesquisa-academica/surpresas-de-gastos-surpresas-de-pib-e-o-que-isso-diz-sobre": "2026-12-23",
+    "https://blogdoibre.fgv.br/posts/resultados-dos-indicadores-de-produtividade-do-trabalho-no-terceiro-trimestre-de-2026": "2026-12-24",
+    "https://blogdoibre.fgv.br/posts/resultados-dos-indicadores-de-ptf-no-terceiro-trimestre-de-2026": "2026-12-24"
   }
 }
