@@ -146,6 +146,13 @@
       "atualizado_em": "2026-12-25T07:38:28.357952-03:00",
       "principal_link": "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/desempenho-recente-do-mercado-de-trabalho-15/",
       "principal_titulo": "Desempenho recente do mercado de trabalho"
+    },
+    {
+      "numero": 22,
+      "data": "2026-12-26",
+      "atualizado_em": "2026-12-26T07:26:53.904243-03:00",
+      "principal_link": "https://blogdoibre.fgv.br/posts/resultados-dos-indicadores-de-produtividade-do-trabalho-no-terceiro-trimestre-de-2026",
+      "principal_titulo": "Resultados dos indicadores de produtividade do trabalho no terceiro trimestre de 2026"
     }
   ],
   "principais_usadas": [
@@ -253,6 +260,11 @@
       "data": "2026-12-25",
       "link": "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/desempenho-recente-do-mercado-de-trabalho-15/",
       "titulo": "Desempenho recente do mercado de trabalho"
+    },
+    {
+      "data": "2026-12-26",
+      "link": "https://blogdoibre.fgv.br/posts/resultados-dos-indicadores-de-produtividade-do-trabalho-no-terceiro-trimestre-de-2026",
+      "titulo": "Resultados dos indicadores de produtividade do trabalho no terceiro trimestre de 2026"
     }
   ],
   "vistos_pela_primeira_vez": {
@@ -294,6 +306,7 @@
     "https://observatorio-politica-fiscal.ibre.fgv.br/politica-economica/pesquisa-academica/surpresas-de-gastos-surpresas-de-pib-e-o-que-isso-diz-sobre": "2026-12-23",
     "https://blogdoibre.fgv.br/posts/resultados-dos-indicadores-de-produtividade-do-trabalho-no-terceiro-trimestre-de-2026": "2026-12-24",
     "https://blogdoibre.fgv.br/posts/resultados-dos-indicadores-de-ptf-no-terceiro-trimestre-de-2026": "2026-12-24",
-    "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49166-o-ipca-15-e-de-0-67-em-dezembro.html": "2026-12-24"
+    "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49166-o-ipca-15-e-de-0-67-em-dezembro.html": "2026-12-24",
+    "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/desempenho-recente-do-mercado-de-trabalho-15/": "2026-12-25"
   }
 }
