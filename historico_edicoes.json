@@ -153,6 +153,13 @@
       "atualizado_em": "2026-12-26T07:26:53.904243-03:00",
       "principal_link": "https://blogdoibre.fgv.br/posts/resultados-dos-indicadores-de-produtividade-do-trabalho-no-terceiro-trimestre-de-2026",
       "principal_titulo": "Resultados dos indicadores de produtividade do trabalho no terceiro trimestre de 2026"
+    },
+    {
+      "numero": 23,
+      "data": "2026-12-27",
+      "atualizado_em": "2026-12-27T07:27:01.488967-03:00",
+      "principal_link": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48968-em-outubro-industria-recua-em-9-dos-15-locais-pesquisados.html",
+      "principal_titulo": "Em outubro, indústria recua em 9 dos 15 locais pesquisados"
     }
   ],
   "principais_usadas": [
@@ -265,6 +272,11 @@
       "data": "2026-12-26",
       "link": "https://blogdoibre.fgv.br/posts/resultados-dos-indicadores-de-produtividade-do-trabalho-no-terceiro-trimestre-de-2026",
       "titulo": "Resultados dos indicadores de produtividade do trabalho no terceiro trimestre de 2026"
+    },
+    {
+      "data": "2026-12-27",
+      "link": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48968-em-outubro-industria-recua-em-9-dos-15-locais-pesquisados.html",
+      "titulo": "Em outubro, indústria recua em 9 dos 15 locais pesquisados"
     }
   ],
   "vistos_pela_primeira_vez": {
