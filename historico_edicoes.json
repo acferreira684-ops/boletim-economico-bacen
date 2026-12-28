@@ -160,6 +160,13 @@
       "atualizado_em": "2026-12-27T07:27:01.488967-03:00",
       "principal_link": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48968-em-outubro-industria-recua-em-9-dos-15-locais-pesquisados.html",
       "principal_titulo": "Em outubro, indústria recua em 9 dos 15 locais pesquisados"
+    },
+    {
+      "numero": 24,
+      "data": "2026-12-28",
+      "atualizado_em": "2026-12-28T07:46:13.954743-03:00",
+      "principal_link": "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/inflacao-por-faixa-de-renda-novembro2026/",
+      "principal_titulo": "Inflação por faixa de renda – Novembro/2026"
     }
   ],
   "principais_usadas": [
@@ -277,6 +284,11 @@
       "data": "2026-12-27",
       "link": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48968-em-outubro-industria-recua-em-9-dos-15-locais-pesquisados.html",
       "titulo": "Em outubro, indústria recua em 9 dos 15 locais pesquisados"
+    },
+    {
+      "data": "2026-12-28",
+      "link": "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/inflacao-por-faixa-de-renda-novembro2026/",
+      "titulo": "Inflação por faixa de renda – Novembro/2026"
     }
   ],
   "vistos_pela_primeira_vez": {
@@ -319,6 +331,7 @@
     "https://blogdoibre.fgv.br/posts/resultados-dos-indicadores-de-produtividade-do-trabalho-no-terceiro-trimestre-de-2026": "2026-12-24",
     "https://blogdoibre.fgv.br/posts/resultados-dos-indicadores-de-ptf-no-terceiro-trimestre-de-2026": "2026-12-24",
     "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49166-o-ipca-15-e-de-0-67-em-dezembro.html": "2026-12-24",
-    "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/desempenho-recente-do-mercado-de-trabalho-15/": "2026-12-25"
+    "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/desempenho-recente-do-mercado-de-trabalho-15/": "2026-12-25",
+    "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48968-em-outubro-industria-recua-em-9-dos-15-locais-pesquisados.html": "2026-12-27"
   }
 }
