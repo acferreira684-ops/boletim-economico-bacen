@@ -174,6 +174,13 @@
       "atualizado_em": "2026-12-29T07:43:54.818523-03:00",
       "principal_link": "https://www.bcb.gov.br/publicacoes/notastecnicas/NT_61%20202612",
       "principal_titulo": "BC - Nota Técnica de dezembro 2026"
+    },
+    {
+      "numero": 26,
+      "data": "2026-12-30",
+      "atualizado_em": "2026-12-30T07:40:01.504265-03:00",
+      "principal_link": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49191-taxa-de-desocupacao-e-de-5-0-e-taxa-de-subutilizacao-e-de-12-7-no-trimestre-encerrado-em-novembro.html",
+      "principal_titulo": "Taxa de desocupação é de 5,0% e taxa de subutilização é de 12,7% no trimestre encerrado em novembro"
     }
   ],
   "principais_usadas": [
@@ -301,6 +308,11 @@
       "data": "2026-12-29",
       "link": "https://www.bcb.gov.br/publicacoes/notastecnicas/NT_61%20202612",
       "titulo": "BC - Nota Técnica de dezembro 2026"
+    },
+    {
+      "data": "2026-12-30",
+      "link": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49191-taxa-de-desocupacao-e-de-5-0-e-taxa-de-subutilizacao-e-de-12-7-no-trimestre-encerrado-em-novembro.html",
+      "titulo": "Taxa de desocupação é de 5,0% e taxa de subutilização é de 12,7% no trimestre encerrado em novembro"
     }
   ],
   "vistos_pela_primeira_vez": {
@@ -345,6 +357,8 @@
     "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49166-o-ipca-15-e-de-0-67-em-dezembro.html": "2026-12-24",
     "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/desempenho-recente-do-mercado-de-trabalho-15/": "2026-12-25",
     "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48968-em-outubro-industria-recua-em-9-dos-15-locais-pesquisados.html": "2026-12-27",
-    "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/inflacao-por-faixa-de-renda-novembro2026/": "2026-12-28"
+    "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/inflacao-por-faixa-de-renda-novembro2026/": "2026-12-28",
+    "https://www.bcb.gov.br/publicacoes/notastecnicas/NT_61%20202612": "2026-12-29",
+    "https://blogdoibre.fgv.br/posts/o-que-tem-de-errado-com-o-salario-minimo-no-brasil": "2026-12-30"
   }
 }
