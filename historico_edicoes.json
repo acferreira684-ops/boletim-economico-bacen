@@ -188,6 +188,13 @@
       "atualizado_em": "2026-12-31T07:43:02.544637-03:00",
       "principal_link": "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/analise-e-projecoes-de-inflacao-22/",
       "principal_titulo": "Análise e projeções de inflação"
+    },
+    {
+      "numero": 28,
+      "data": "2027-01-01",
+      "atualizado_em": "2027-01-01T07:41:02.699049-03:00",
+      "principal_link": "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/indicadores-mensais-de-industria-comercio-e-servicos-12/",
+      "principal_titulo": "Indicadores mensais de indústria, comércio e serviços"
     }
   ],
   "principais_usadas": [
@@ -325,6 +332,11 @@
       "data": "2026-12-31",
       "link": "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/analise-e-projecoes-de-inflacao-22/",
       "titulo": "Análise e projeções de inflação"
+    },
+    {
+      "data": "2027-01-01",
+      "link": "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/indicadores-mensais-de-industria-comercio-e-servicos-12/",
+      "titulo": "Indicadores mensais de indústria, comércio e serviços"
     }
   ],
   "vistos_pela_primeira_vez": {
@@ -372,6 +384,7 @@
     "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/inflacao-por-faixa-de-renda-novembro2026/": "2026-12-28",
     "https://www.bcb.gov.br/publicacoes/notastecnicas/NT_61%20202612": "2026-12-29",
     "https://blogdoibre.fgv.br/posts/o-que-tem-de-errado-com-o-salario-minimo-no-brasil": "2026-12-30",
-    "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49191-taxa-de-desocupacao-e-de-5-0-e-taxa-de-subutilizacao-e-de-12-7-no-trimestre-encerrado-em-novembro.html": "2026-12-30"
+    "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49191-taxa-de-desocupacao-e-de-5-0-e-taxa-de-subutilizacao-e-de-12-7-no-trimestre-encerrado-em-novembro.html": "2026-12-30",
+    "https://www.ipea.gov.br/cartadeconjuntura/index.php/2026/12/analise-e-projecoes-de-inflacao-22/": "2026-12-31"
   }
 }
